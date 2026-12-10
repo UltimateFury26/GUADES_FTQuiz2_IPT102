@@ -1,6 +1,7 @@
 /* ============================================================================
    FTQuiz2_HomeChew.css  —  "You gotta chew" shop banner on the homepage
    Modelled on mogumogumanila.com: tilted bottles on grey, white panel, black pills.
+   The bottles are every flavour in FTQuiz2_Media/Products, drifting sideways in three rows (marquee pattern).
    Scoped to .mm-chew, so no other section changes.
    ========================================================================== */
 
@@ -29,20 +30,49 @@ body.mm-main-page .mm-chew {
 
 .mm-chew__bottles { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 
-body.mm-main-page .mm-chew__bottle {
+/* Three rows of tilted bottles drifting sideways. Rows alternate direction and speed.
+   Each track holds the same set twice, so moving it by -50% loops with no jump. */
+.mm-chew__row {
+    --mm-chew-slot: clamp(150px, 17vw, 250px);   /* space each bottle takes along the row */
     position: absolute;
-    width: clamp(70px, 9vw, 170px);
+    left: 0;
+    width: 100%;
+    height: 0;
+    overflow: visible;
+}
+.mm-chew__row--1 { top: 14%; --mm-chew-time: 90s; }
+.mm-chew__row--2 { top: 50%; --mm-chew-time: 110s; }
+.mm-chew__row--3 { top: 86%; --mm-chew-time: 100s; }
+
+.mm-chew__track {
+    display: flex;
+    width: max-content;
+    animation: mm-chew-drift var(--mm-chew-time, 100s) linear infinite;
+    will-change: transform;
+}
+.mm-chew__row--2 .mm-chew__track { animation-direction: reverse; }
+.mm-chew__row--2 .mm-chew__track { margin-left: calc(var(--mm-chew-slot) / -2); }  /* stagger rows like the original layout */
+
+.mm-chew__set { display: flex; flex: none; }
+
+body.mm-main-page .mm-chew__bottle {
+    flex: none;
+    box-sizing: content-box;
+    width: clamp(62px, 7vw, 112px);
     height: auto;
-    transform: translate(-50%, -50%) rotate(-40deg);
+    margin: 0 calc((var(--mm-chew-slot) - clamp(62px, 7vw, 112px)) / 2);
+    transform: translateY(-50%) rotate(-40deg);
     filter: drop-shadow(8px 10px 10px rgba(0, 0, 0, .15));
 }
-.mm-chew__bottle--1 { left: 26%; top: 11%; }
-.mm-chew__bottle--2 { left: 81%; top: 15%; }
-.mm-chew__bottle--3 { left: 3%;  top: 44%; }
-.mm-chew__bottle--4 { left: 62%; top: 42%; }
-.mm-chew__bottle--5 { left: 44%; top: 70%; }
-.mm-chew__bottle--6 { left: 25%; top: 96%; }
-.mm-chew__bottle--7 { left: 92%; top: 83%; }
+
+@keyframes mm-chew-drift {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(-50%, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mm-chew__track { animation: none; }
+}
 
 .mm-chew__panel {
     width: min(980px, 100%);
@@ -91,5 +121,6 @@ body.mm-main-page a.mm-chew__btn:focus-visible { outline: 3px solid #00b5e2; out
 
 @media (max-width: 600px) {
     .mm-chew__panel { padding: 44px 16px 48px; }
-    .mm-chew__bottle--4, .mm-chew__bottle--5 { opacity: .5; }
+    .mm-chew__row { --mm-chew-slot: 130px; }
+    .mm-chew__track { animation-duration: 70s; }
 }

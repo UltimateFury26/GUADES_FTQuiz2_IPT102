@@ -70,14 +70,34 @@
 
 <!-- YOU GOTTA CHEW (shop banner, after mogumogumanila.com). Styles: FTQuiz2_HomeChew.css -->
 <section class="mm-chew" id="products" aria-labelledby="chewTitle">
+    @* Three tilted rows of bottles drifting sideways (Motion Library: "Marquee ticker" pattern, pure CSS).
+       Every flavour in FTQuiz2_Media/Products appears in each row; each row starts at a different flavour and
+       the set is written twice so the loop is seamless. Respects prefers-reduced-motion. *@
+    @{
+        var chewFlavors = new[] {
+            "mango", "melon", "strawberry", "grape", "peach", "lychee", "pineapple",
+            "coconut", "apple", "blackcurrant", "orange", "pink-guava", "bubblegum", "yogurt"
+        };
+        var chewRowShift = new[] { 0, 5, 10 };
+    }
     <div class="mm-chew__bottles" aria-hidden="true">
-        <img class="mm-chew__bottle mm-chew__bottle--1" src="@Url.Content("~/FTQuiz2_Media/Chew/chew-melon.png")" alt="" loading="lazy" />
-        <img class="mm-chew__bottle mm-chew__bottle--2" src="@Url.Content("~/FTQuiz2_Media/Chew/chew-lychee.png")" alt="" loading="lazy" />
-        <img class="mm-chew__bottle mm-chew__bottle--3" src="@Url.Content("~/FTQuiz2_Media/Chew/chew-peach.png")" alt="" loading="lazy" />
-        <img class="mm-chew__bottle mm-chew__bottle--4" src="@Url.Content("~/FTQuiz2_Media/Chew/chew-peach.png")" alt="" loading="lazy" />
-        <img class="mm-chew__bottle mm-chew__bottle--5" src="@Url.Content("~/FTQuiz2_Media/Chew/chew-mango.png")" alt="" loading="lazy" />
-        <img class="mm-chew__bottle mm-chew__bottle--6" src="@Url.Content("~/FTQuiz2_Media/Chew/chew-mango.png")" alt="" loading="lazy" />
-        <img class="mm-chew__bottle mm-chew__bottle--7" src="@Url.Content("~/FTQuiz2_Media/Chew/chew-lychee.png")" alt="" loading="lazy" />
+        @for (var row = 0; row < chewRowShift.Length; row++)
+        {
+            <div class="mm-chew__row mm-chew__row--@(row + 1)">
+                <div class="mm-chew__track">
+                    @for (var copy = 0; copy < 2; copy++)
+                    {
+                        <div class="mm-chew__set">
+                            @for (var i = 0; i < chewFlavors.Length; i++)
+                            {
+                                var flavor = chewFlavors[(i + chewRowShift[row]) % chewFlavors.Length];
+                                <img class="mm-chew__bottle" src="@Url.Content("~/FTQuiz2_Media/Products/product-" + flavor + ".png")" alt="" loading="lazy" />
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        }
     </div>
     <div class="mm-chew__panel">
         <h2 class="mm-chew__title" id="chewTitle">You gotta chew!</h2>
