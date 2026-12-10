@@ -204,10 +204,12 @@
     <Content Include="FTQuiz2_Content\FTQuiz2_MoguRefresh.css" />
     <Content Include="FTQuiz2_Content\FTQuiz2_Fonts.css" />
     <Content Include="FTQuiz2_Content\FTQuiz2_MoguLogin.css" />
+    <Content Include="FTQuiz2_Content\FTQuiz2_Header.css" />
     <Content Include="FTQuiz2_Media\Fonts\baloo2-variable.woff2" />
     <Content Include="FTQuiz2_Media\Fonts\nunito-variable.woff2" />
     <Content Include="FTQuiz2_Media\Fonts\nunito-italic-variable.woff2" />
     <Content Include="FTQuiz2_Media\Fonts\jost-variable.woff2" />
+    <Content Include="FTQuiz2_Media\Fonts\opensans-variable.woff2" />
     <Content Include="FTQuiz2_Scripts\FTQuiz2_Motion.js" />
     <Content Include="Global.asax" />
     <Content Include="Scripts\jquery-3.7.0.js" />
@@ -270,6 +272,7 @@
     <None Include="FTQuiz2_ViewModels\.gitkeep" />
     <None Include="FTQuiz2_Media\Brand\.gitkeep" />
     <Content Include="FTQuiz2_Media\Brand\mogu-mogu-logo-white.png" />
+    <Content Include="FTQuiz2_Media\Brand\mogu-mogu-logo.svg" />
     <None Include="FTQuiz2_Media\Brand\README.txt" />
     <None Include="FTQuiz2_Media\Products\.gitkeep" />
     <None Include="FTQuiz2_Media\Company\.gitkeep" />

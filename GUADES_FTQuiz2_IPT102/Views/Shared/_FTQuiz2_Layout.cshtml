@@ -11,6 +11,12 @@
     if (brandIcon.Length == 0) { brandIcon = GUADES_FTQuiz2_IPT102.FTQuiz2_Helpers.FTQuiz2_ImagePath.Resolve("FTQuiz2_Media/Brand/mogu-mogu-favicon-32.png"); }
     if (brandIcon.Length == 0) { brandIcon = Url.Content("~/favicon.ico"); }
     string appleIcon = GUADES_FTQuiz2_IPT102.FTQuiz2_Helpers.FTQuiz2_ImagePath.Resolve("FTQuiz2_Media/Brand/mogu-mogu-apple-icon.png");
+
+    // Main pages = everything except the admin and account screens. They get the
+    // mogumogumanila.com-style header (FTQuiz2_Header.css) and the marquee ticker.
+    string bodyClass = ViewBag.FTQuiz2_BodyClass as string;
+    bool isMainPage = !string.Equals(bodyClass, "FTQuiz2_admin", System.StringComparison.OrdinalIgnoreCase)
+        && !string.Equals(bodyClass, "FTQuiz2_account", System.StringComparison.OrdinalIgnoreCase);
 }
 <!DOCTYPE html>
 
@@ -26,6 +32,10 @@
        Preload the two files that paint above the fold so they arrive first. *@
     <link rel="preload" href="@Url.Content("~/FTQuiz2_Media/Fonts/baloo2-variable.woff2")" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="@Url.Content("~/FTQuiz2_Media/Fonts/nunito-variable.woff2")" as="font" type="font/woff2" crossorigin />
+    @if (isMainPage)
+    {
+        <link rel="preload" href="@Url.Content("~/FTQuiz2_Media/Fonts/opensans-variable.woff2")" as="font" type="font/woff2" crossorigin />
+    }
     <link rel="icon" type="image/x-icon" href="@brandIcon" />
     @if (appleIcon.Length > 0)
     {
@@ -37,7 +47,7 @@
     @Styles.Render("~/FTQuiz2_Content/refresh")
     @RenderSection("FTQuiz2_Head", required: false)
 </head>
-<body class="@("mm-site " + (ViewBag.FTQuiz2_BodyClass as string))">
+<body class="@("mm-site " + bodyClass + (isMainPage ? " mm-main-page" : string.Empty))">
     <a class="mm-skip-link" href="#top">Skip to content</a>
 
     @Html.Partial("_FTQuiz2_Chrome", chrome)
@@ -45,8 +55,7 @@
     @* Marquee ticker: the moving brand strip borrowed from the Mogu Mogu look. Hidden on admin/account screens.
        This is the ONLY band on the site. FTQuiz2_Motion.js sets a negative animation-delay from the wall clock,
        so the strip keeps its position across page loads instead of restarting from the left edge. *@
-    @if (!string.Equals(ViewBag.FTQuiz2_BodyClass as string, "FTQuiz2_admin", System.StringComparison.OrdinalIgnoreCase)
-        && !string.Equals(ViewBag.FTQuiz2_BodyClass as string, "FTQuiz2_account", System.StringComparison.OrdinalIgnoreCase))
+    @if (isMainPage)
     {
         <div class="mg-ticker" data-mg-marquee data-mg-duration="34000" aria-hidden="true">
             <div class="mg-ticker__track">

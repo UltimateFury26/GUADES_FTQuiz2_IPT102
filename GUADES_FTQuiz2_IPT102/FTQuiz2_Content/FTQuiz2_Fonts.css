@@ -8,6 +8,7 @@
 
      Baloo 2   wght 400 → 800   (display / headings)
      Nunito    wght 200 → 1000  (body / UI)
+     Open Sans wght 300 → 800   (main-page header navigation)
 
    Files live in  ~/FTQuiz2_Media/Fonts/  and are referenced RELATIVELY, so the
    paths still resolve correctly when this sheet is served from a bundle
@@ -43,6 +44,17 @@
     src: url("../FTQuiz2_Media/Fonts/nunito-italic-variable.woff2") format("woff2");
 }
 
+/* -------------------------------------------------------------- Open Sans */
+/* Header navigation type, matching mogumogumanila.com. Variable, latin subset. */
+@font-face {
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: 300 800;
+    font-stretch: 75% 100%;
+    font-display: swap;
+    src: url("../FTQuiz2_Media/Fonts/opensans-variable.woff2") format("woff2");
+}
+
 /* ----------------------------------------------------------------------------
    Size-adjust fallbacks.
    These are used only while the woff2 is still in flight. Tuning the metrics
@@ -63,5 +75,14 @@
     size-adjust: 100%;
     ascent-override: 100%;
     descent-override: 27%;
+    line-gap-override: 0%;
+}
+
+@font-face {
+    font-family: "Open Sans Fallback";
+    src: local("Segoe UI"), local("Helvetica Neue"), local("Arial"), local("DejaVu Sans");
+    size-adjust: 105%;
+    ascent-override: 102%;
+    descent-override: 28%;
     line-gap-override: 0%;
 }

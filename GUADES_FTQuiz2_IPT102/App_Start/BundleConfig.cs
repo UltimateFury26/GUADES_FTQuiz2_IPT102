@@ -34,8 +34,11 @@ namespace GUADES_FTQuiz2_IPT102
 
             // Final design layer: must render AFTER the base and admin sheets so its tokens,
             // shell and admin-sidebar rules win the cascade.
+            // FTQuiz2_Header.css comes after the refresh layer: it restyles the main-page header
+            // after mogumogumanila.com (Open Sans nav, full-size logo, neater account pill).
             bundles.Add(new StyleBundle("~/FTQuiz2_Content/refresh")
-                        .Include("~/FTQuiz2_Content/FTQuiz2_MoguRefresh.css"));
+                        .Include("~/FTQuiz2_Content/FTQuiz2_MoguRefresh.css",
+                                 "~/FTQuiz2_Content/FTQuiz2_Header.css"));
 
             // Login page look (blue animated background). Every rule is scoped to body.mm-login.
             bundles.Add(new StyleBundle("~/FTQuiz2_Content/login")
