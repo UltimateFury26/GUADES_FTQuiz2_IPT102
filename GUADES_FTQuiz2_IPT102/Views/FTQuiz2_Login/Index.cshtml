@@ -63,6 +63,29 @@
 
 @section FTQuiz2_Scripts {
     @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        // Chrome can keep the fallback font on restored/autofilled inputs after a refresh until the
+        // page repaints (which is why clicking "fixes" it). Re-apply the font once Jost is ready.
+        (function () {
+            function repaint() {
+                var els = document.querySelectorAll(".auth-form .form-input");
+                for (var i = 0; i < els.length; i++) {
+                    var el = els[i];
+                    el.style.setProperty("font-family", "sans-serif", "important");
+                    void el.offsetWidth;                 // force style recalculation
+                    el.style.removeProperty("font-family");
+                }
+            }
+            if (document.fonts && document.fonts.load) {
+                document.fonts.load('600 16px "Jost"').then(repaint, repaint);
+                document.fonts.ready.then(repaint);
+            }
+            window.addEventListener("load", repaint);
+            window.addEventListener("pageshow", repaint);
+            setTimeout(repaint, 150);
+            setTimeout(repaint, 700);
+        })();
+    </script>
     @if (!string.IsNullOrEmpty(focusId))
     {
         <script>

@@ -104,11 +104,12 @@ body.mm-login .login-wrap {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 28px 16px 22px;
+    justify-content: center;
+    padding: 28px 16px 66px;   /* bottom padding balances the logo above the card so the card sits dead-centre */
     box-sizing: border-box;
 }
 body.mm-login .login-logo {
-    margin: 8px 0 26px;
+    margin: 0 0 24px;
     animation: mmLoginRise .7s ease both;
 }
 body.mm-login .login-logo img { display: block; height: 50px; width: auto; max-width: none; margin: 0 auto; }
@@ -244,7 +245,7 @@ body.mm-login .auth-foot a {
 }
 
 body.mm-login .login-copy {
-    margin: auto 0 0; padding-top: 28px;
+    margin: 22px 0 0; padding: 0;
     color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .02em; text-align: center;
 }
 
