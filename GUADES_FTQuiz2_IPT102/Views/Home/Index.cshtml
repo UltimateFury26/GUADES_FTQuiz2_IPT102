@@ -1,8 +1,8 @@
 @model GUADES_FTQuiz2_IPT102.FTQuiz2_ViewModels.FTQuiz2_HomeViewModel
 @{
     // Mogu Mogu homepage. Every piece of content below comes from SQL Server through the controller:
-    // business profile (hero, story, mission/vision), published products, latest news and contact information.
-    // Nothing is hard-coded, and each block hides itself when it has nothing to show.
+    // business profile (hero, story, mission/vision), latest news and contact information.
+    // Apart from the "You gotta chew" shop banner, nothing is hard-coded, and each block hides itself when it has nothing to show.
     ViewBag.Title = "Home";
 }
 
@@ -68,106 +68,75 @@
 
 <div class="mm-home">
 
-<!-- FEATURED PRODUCTS -->
-<section class="mm-section" id="products" aria-labelledby="productsTitle" data-mg-reveal>
-    <div class="mm-section__head">
-        <p class="mm-section__kicker">The line-up</p>
-        <h2 class="mm-section__title" id="productsTitle">Featured products</h2>
+<!-- YOU GOTTA CHEW (shop banner, after mogumogumanila.com). Styles: FTQuiz2_HomeChew.css -->
+<section class="mm-chew" id="products" aria-labelledby="chewTitle">
+    <div class="mm-chew__bottles" aria-hidden="true">
+        <img class="mm-chew__bottle mm-chew__bottle--1" src="@Url.Content("~/FTQuiz2_Media/Chew/chew-melon.png")" alt="" loading="lazy" />
+        <img class="mm-chew__bottle mm-chew__bottle--2" src="@Url.Content("~/FTQuiz2_Media/Chew/chew-lychee.png")" alt="" loading="lazy" />
+        <img class="mm-chew__bottle mm-chew__bottle--3" src="@Url.Content("~/FTQuiz2_Media/Chew/chew-peach.png")" alt="" loading="lazy" />
+        <img class="mm-chew__bottle mm-chew__bottle--4" src="@Url.Content("~/FTQuiz2_Media/Chew/chew-peach.png")" alt="" loading="lazy" />
+        <img class="mm-chew__bottle mm-chew__bottle--5" src="@Url.Content("~/FTQuiz2_Media/Chew/chew-mango.png")" alt="" loading="lazy" />
+        <img class="mm-chew__bottle mm-chew__bottle--6" src="@Url.Content("~/FTQuiz2_Media/Chew/chew-mango.png")" alt="" loading="lazy" />
+        <img class="mm-chew__bottle mm-chew__bottle--7" src="@Url.Content("~/FTQuiz2_Media/Chew/chew-lychee.png")" alt="" loading="lazy" />
     </div>
-
-    @if (Model.FeaturedProducts.Count == 0)
-    {
-        <p class="mm-empty">Our products are being updated. Please check back soon.</p>
-    }
-    else
-    {
-        <div class="mm-product-grid">
-            @foreach (var product in Model.FeaturedProducts)
-            {
-                <article class="mm-product" data-mg-tilt>
-                    <button type="button" class="mm-product__btn" data-modal="@product.ModalId" aria-label="View details of @product.Name">
-                        <span class="mm-product__media">
-                            @if (product.ImageUrl.Length > 0)
-                            {
-                                <img src="@product.ImageUrl" alt="@product.Name" loading="lazy" />
-                            }
-                            else
-                            {
-                                <span class="mm-product__ph" aria-hidden="true">@product.PlaceholderLetter</span>
-                            }
-                        </span>
-                        <span class="mm-product__body">
-                            @if (product.Flavor.Length > 0)
-                            {
-                                <span class="mm-badge">@product.Flavor</span>
-                            }
-                            <span class="mm-product__name">@product.Name</span>
-                            @if (product.ShortDescription.Length > 0)
-                            {
-                                <span class="mm-product__desc">@product.ShortDescription</span>
-                            }
-                            <span class="mm-product__more">View details</span>
-                        </span>
-                    </button>
-                </article>
-            }
+    <div class="mm-chew__panel">
+        <h2 class="mm-chew__title" id="chewTitle">You gotta chew!</h2>
+        <p class="mm-chew__text">Mogu Mogu is available on Shopee and Lazada<br />&mdash; satisfy your cravings and order online today.</p>
+        <div class="mm-chew__actions">
+            <a class="mm-chew__btn" href="https://www.lazada.com.ph/shop/gold-river-ph" target="_blank" rel="noopener noreferrer">Shop Lazada</a>
+            <a class="mm-chew__btn" href="https://shopee.ph/mogumoguonline" target="_blank" rel="noopener noreferrer">Shop Shopee</a>
         </div>
-        <div class="mm-actions">
-            <a class="pill-btn pill-btn-secondary" href="@Url.Action("Index", "FTQuiz2_Products")">View all products</a>
-        </div>
-    }
+    </div>
 </section>
 
-@foreach (var product in Model.FeaturedProducts)
-{
-    @Html.Partial("_FTQuiz2_ProductModal", product)
-}
+<!-- OUR STORY: tile layout after mogumogu.com/products. Styles: FTQuiz2_HomeStory.css -->
+<section class="mm-tales" id="our-story" aria-labelledby="storyTitle" data-mg-reveal>
 
-<!-- OUR STORY (brand introduction + about preview) -->
-<section class="mm-section mm-section--tint mm-story-section" id="our-story" aria-labelledby="storyTitle" data-mg-reveal>
-    <div class="mm-story-section__inner @(Model.AboutImageUrl.Length > 0 ? "" : "mm-story-section--no-media")">
-
-        @if (Model.AboutImageUrl.Length > 0)
-        {
-            <div class="mm-story-section__media">
-                <img src="@Model.AboutImageUrl" alt="About @Model.BusinessName" loading="lazy" />
-            </div>
-        }
-
-        <div class="mm-story-section__text">
-            <span class="mm-story-section__kicker">Our story</span>
-            <h2 class="mm-story-section__title" id="storyTitle">Chewy little bottles of sunshine</h2>
+    <article class="mm-tales__story">
+        <div class="mm-tales__art" aria-hidden="true">
+            <span class="mm-tales__cube mm-tales__cube--big"></span>
+            <span class="mm-tales__cube mm-tales__cube--small"></span>
+            <img class="mm-tales__tilted" src="@Url.Content("~/FTQuiz2_Media/Chew/chew-peach.png")" alt="" loading="lazy" />
+        </div>
+        <div class="mm-tales__copy">
+            <h2 class="mm-tales__title" id="storyTitle">Our story</h2>
             @if (Model.StoryPreview.Length > 0)
             {
-                <p class="mm-story-section__body">@Model.StoryPreview</p>
+                <p>@Model.StoryPreview</p>
             }
             else
             {
-                <p class="mm-empty">The brand story will be added soon.</p>
+                <p>The brand story will be added soon.</p>
             }
-            <a class="pill-btn pill-btn-primary" href="@Url.Action("About", "Home")">Read our full story</a>
+            <a class="mm-tales__btn" href="@Url.Action("About", "Home")">Read our full story</a>
         </div>
+    </article>
 
+    <div class="mm-tales__tile mm-tales__tile--hero">
+        <div class="mm-tales__lineup" aria-hidden="true">
+            <img class="mm-tales__bottle" src="@Url.Content("~/FTQuiz2_Media/Chew/chew-melon.png")" alt="" loading="lazy" />
+            <img class="mm-tales__bottle" src="@Url.Content("~/FTQuiz2_Media/Chew/chew-mango.png")" alt="" loading="lazy" />
+            <img class="mm-tales__bottle" src="@Url.Content("~/FTQuiz2_Media/Chew/chew-lychee.png")" alt="" loading="lazy" />
+            <img class="mm-tales__bottle" src="@Url.Content("~/FTQuiz2_Media/Chew/chew-peach.png")" alt="" loading="lazy" />
+        </div>
+        <h3 class="mm-tales__name">Chewy little bottles of sunshine</h3>
     </div>
 
-    @if (Model.HasHighlights)
+    @if (Model.Mission.Length > 0)
     {
-        <div class="mm-highlights">
-            @if (Model.Mission.Length > 0)
-            {
-                <article class="mm-highlight">
-                    <h3>Our mission</h3>
-                    <p>@Model.Mission</p>
-                </article>
-            }
-            @if (Model.Vision.Length > 0)
-            {
-                <article class="mm-highlight">
-                    <h3>Our vision</h3>
-                    <p>@Model.Vision</p>
-                </article>
-            }
-        </div>
+        <article class="mm-tales__tile mm-tales__tile--half">
+            <img class="mm-tales__single" src="@Url.Content("~/FTQuiz2_Media/Chew/chew-mango.png")" alt="" loading="lazy" />
+            <h3 class="mm-tales__name">Our mission</h3>
+            <p>@Model.Mission</p>
+        </article>
+    }
+    @if (Model.Vision.Length > 0)
+    {
+        <article class="mm-tales__tile mm-tales__tile--half">
+            <img class="mm-tales__single" src="@Url.Content("~/FTQuiz2_Media/Chew/chew-melon.png")" alt="" loading="lazy" />
+            <h3 class="mm-tales__name">Our vision</h3>
+            <p>@Model.Vision</p>
+        </article>
     }
 </section>
 

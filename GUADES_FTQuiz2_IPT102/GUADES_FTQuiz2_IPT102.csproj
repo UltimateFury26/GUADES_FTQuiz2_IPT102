@@ -216,6 +216,13 @@
     <Content Include="FTQuiz2_Media\Fonts\mogu-display.woff2" />
     <Content Include="FTQuiz2_Media\Fonts\mogu-display-OFL.txt" />
     <Content Include="FTQuiz2_Scripts\FTQuiz2_Motion.js" />
+    <Content Include="FTQuiz2_Content\FTQuiz2_HomeChew.css" />
+    <Content Include="FTQuiz2_Media\Fonts\oswald-regular.woff2" />
+    <Content Include="FTQuiz2_Media\Chew\chew-lychee.png" />
+    <Content Include="FTQuiz2_Media\Chew\chew-mango.png" />
+    <Content Include="FTQuiz2_Media\Chew\chew-melon.png" />
+    <Content Include="FTQuiz2_Media\Chew\chew-peach.png" />
+    <Content Include="FTQuiz2_Content\FTQuiz2_HomeStory.css" />
     <Content Include="Global.asax" />
     <Content Include="Scripts\jquery-3.7.0.js" />
     <Content Include="Scripts\jquery-3.7.0.min.js" />

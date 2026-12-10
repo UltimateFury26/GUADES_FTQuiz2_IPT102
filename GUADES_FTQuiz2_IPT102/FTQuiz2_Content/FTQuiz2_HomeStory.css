@@ -1,0 +1,145 @@
+/* ============================================================================
+   FTQuiz2_HomeStory.css  —  homepage "Our story" tiles, after mogumogu.com/products
+   Red story card + large blue bottle tile, then mission and vision tiles.
+   ========================================================================== */
+
+body.mm-main-page .mm-tales {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 1108px;
+    margin: 64px auto;
+    scroll-margin-top: 100px;
+}
+
+.mm-tales__story,
+.mm-tales__tile {
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+/* ------------------------------------------------------------ Red story card */
+.mm-tales__story {
+    grid-column: span 2;
+    display: flex;
+    flex-direction: column;
+    background: #d43b36;
+    color: #fff;
+    text-align: center;
+}
+.mm-tales__art {
+    position: relative;
+    height: 230px;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 40%, #ee8079, #de5650 75%);
+}
+/* slanted red edge and the two round bumps under the bottle */
+.mm-tales__art::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 50px;
+    z-index: 1;
+    background:
+        radial-gradient(circle 22px at 78% 55%, #de5650 98%, transparent),
+        #d43b36;
+    clip-path: polygon(0 55%, 62% 55%, 82% 0, 100% 45%, 100% 100%, 0 100%);
+}
+body.mm-main-page .mm-tales__tilted {
+    position: absolute;
+    left: 50%;
+    top: 18px;
+    width: 120px;
+    transform: translateX(-50%) rotate(14deg);
+    filter: drop-shadow(0 10px 12px rgba(0, 0, 0, .22));
+}
+.mm-tales__cube {
+    position: absolute;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #fff 40%, #cfe6f2);
+}
+.mm-tales__cube--big { width: 56px; height: 56px; left: 13%; top: 30px; transform: rotate(-24deg); }
+.mm-tales__cube--small { width: 24px; height: 24px; right: 18%; top: 62px; transform: rotate(20deg); }
+
+.mm-tales__copy {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 18px 24px 30px;
+}
+body.mm-main-page .mm-tales__title { margin: 0 0 10px; font-size: 28px; color: #fff; text-transform: none; }
+body.mm-main-page .mm-tales__copy p { margin: 0 0 22px; font-size: 15px; line-height: 1.55; color: #fff; }
+
+body.mm-main-page a.mm-tales__btn {
+    margin-top: auto;
+    padding: 16px 30px;
+    border: 1px solid #fff;
+    border-radius: 999px;
+    box-shadow: 3px 3px 0 #fff;
+    color: #fff;
+    font-family: var(--mm-type-display);
+    font-size: 15px;
+    text-decoration: none;
+}
+body.mm-main-page a.mm-tales__btn:hover { background: #fff; color: #d43b36; }
+body.mm-main-page a.mm-tales__btn:focus-visible { outline: 3px solid #151f6d; outline-offset: 4px; }
+
+/* ---------------------------------------------------------------- Blue tiles */
+.mm-tales__tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 36px 28px 40px;
+    background: radial-gradient(circle at 50% 38%, #85d3f0 8%, #2bc0f0 42%, #00a9e4 66%, #0093d3 100%);
+    text-align: center;
+}
+.mm-tales__tile--hero { grid-column: span 4; min-height: 560px; }
+.mm-tales__tile--half { grid-column: span 3; justify-content: flex-start; }
+
+.mm-tales__lineup {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+body.mm-main-page .mm-tales__bottle {
+    width: 23%;
+    max-width: 160px;
+    height: auto;
+    margin: 0 -1%;
+    filter: drop-shadow(18px 8px 10px rgba(0, 60, 110, .28));
+}
+body.mm-main-page .mm-tales__bottle:nth-child(2),
+body.mm-main-page .mm-tales__bottle:nth-child(3) {
+    width: 29%;
+    max-width: 200px;
+    position: relative;
+    z-index: 1;
+}
+body.mm-main-page .mm-tales__single {
+    width: 120px;
+    height: auto;
+    margin-bottom: 24px;
+    filter: drop-shadow(18px 8px 10px rgba(0, 60, 110, .28));
+}
+
+body.mm-main-page .mm-tales__name { margin: 20px 0 0; font-size: 26px; color: #151f6d; text-transform: none; }
+body.mm-main-page .mm-tales__tile p {
+    max-width: 44ch;
+    margin: 10px 0 0;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.55;
+    color: #0b1245;
+}
+
+@media (max-width: 860px) {
+    body.mm-main-page .mm-tales { margin: 40px auto; gap: 16px; }
+    .mm-tales__story,
+    .mm-tales__tile--hero,
+    .mm-tales__tile--half { grid-column: 1 / -1; }
+    .mm-tales__tile--hero { min-height: 420px; }
+}
