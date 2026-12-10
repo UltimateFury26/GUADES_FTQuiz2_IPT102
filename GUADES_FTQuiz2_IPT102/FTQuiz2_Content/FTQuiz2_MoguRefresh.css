@@ -3132,3 +3132,89 @@ body.FTQuiz2_admin .color-chip--auto { color: var(--mg-muted); font-weight: 700;
 .mm-page-hero { padding-top: clamp(24px, 3.5vw, 44px); padding-bottom: 20px; }
 .mm-detail { padding-block: clamp(24px, 3.5vw, 44px); }
 
+
+
+/* ============================================================================
+   22. PRODUCT DETAILS: panel colour + neat flavor tiles
+   ----------------------------------------------------------------------------
+   The square picture panel takes the product's own colour (--detail-bg, set in Details.cshtml),
+   the same colour the Products page uses. The bottle photos have a white background, so they are
+   blended (multiply) into the panel/tile colour instead of showing as a white box.
+   ========================================================================== */
+.mm-product-page .mm-detail { --detail-bg: #ead9e7; }
+
+.mm-product-page .mm-detail__media {
+    background: var(--detail-bg);
+    border: 1px solid rgba(23, 33, 108, .16);
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 4px 12px rgba(16, 24, 40, .05);
+    overflow: hidden;
+}
+.mm-product-page .mm-detail__media img { mix-blend-mode: multiply; background: transparent; }
+/* Dark panel colours: multiply would turn the bottle muddy, so use a white card as the Products page does. */
+.mm-product-page .mm-detail.is-dark .mm-detail__media img { mix-blend-mode: normal; background: #fff; border-radius: 14px; }
+
+/* Explore flavors: fixed, evenly bordered tiles */
+.mm-product-page .mm-detail__flavors { position: relative; z-index: 2; margin: 28px 0 30px; }
+.mm-product-page .mm-detail__flavor-list { gap: 12px; }
+.mm-product-page .mm-detail__flavor-choice {
+    --tile-bg: #f0e2ec;
+    position: relative;
+    display: block;
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    width: 64px;
+    height: 80px;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid #b9c4d4;
+    border-radius: 8px;
+    background: var(--tile-bg);
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .08);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+.mm-product-page .mm-detail__flavor-choice img {
+    position: absolute;
+    inset: 4px;
+    width: calc(100% - 8px);
+    height: calc(100% - 8px);
+    object-fit: contain;
+    mix-blend-mode: multiply;        /* removes the white photo background */
+    background: transparent;
+    pointer-events: none;
+}
+.mm-product-page .mm-detail__flavor-choice > span {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+}
+/* Hover / keyboard focus */
+.mm-product-page a.mm-detail__flavor-choice:hover,
+.mm-product-page a.mm-detail__flavor-choice:focus-visible {
+    border-color: #00aeea;
+    box-shadow: 0 0 0 2px rgba(0, 174, 234, .35), 0 4px 10px rgba(16, 24, 40, .14);
+    transform: translateY(-2px);
+    outline: none;
+}
+/* Pressed: clear dark ring + press-in */
+.mm-product-page a.mm-detail__flavor-choice:active {
+    border-color: #17216c;
+    box-shadow: 0 0 0 3px #17216c;
+    transform: translateY(0) scale(.95);
+}
+/* Selected (current) flavor */
+.mm-product-page .mm-detail__flavor-choice.is-current {
+    border-color: #00aeea;
+    box-shadow: 0 0 0 2px #00aeea;
+    cursor: default;
+}
+
+/* Buttons: visible pressed + keyboard focus states */
+.mm-product-page .mm-detail .mm-actions { position: relative; z-index: 1; padding-top: 4px; }
+.mm-product-page .mm-detail .pill-btn:focus-visible { outline: 3px solid #078ec7; outline-offset: 3px; }
+.mm-product-page .mm-detail .pill-btn-primary:active { background: #b80040; border-color: #b80040; box-shadow: inset 0 3px 8px rgba(0, 0, 0, .3); }
+.mm-product-page .mm-detail .pill-btn-secondary:active { background: #17216c; border-color: #17216c; color: #fff; box-shadow: inset 0 3px 8px rgba(0, 0, 0, .3); }

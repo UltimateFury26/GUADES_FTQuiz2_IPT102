@@ -12,7 +12,7 @@
         <span aria-current="page">@Model.Product.Name</span>
     </nav>
 
-    <section class="mm-detail" aria-labelledby="productTitle">
+    <section class="@("mm-detail" + (Model.Product.HasBackground ? " has-bg" : "") + (Model.Product.IsDarkBackground ? " is-dark" : ""))" aria-labelledby="productTitle" style="@(Model.Product.HasBackground ? "--detail-bg:" + Model.Product.BackgroundColor : null)">
         <div class="mm-detail__media">
             @if (Model.Product.ImageUrl.Length > 0)
             {
@@ -36,7 +36,7 @@
             <div class="mm-detail__flavors" aria-label="Choose another flavor">
                 <span class="mm-detail__field-label">Explore flavors</span>
                 <div class="mm-detail__flavor-list">
-                    <span class="mm-detail__flavor-choice is-current" aria-current="page" aria-label="Current flavor: @Model.Product.Name">
+                    <span class="mm-detail__flavor-choice is-current" aria-current="page" aria-label="Current flavor: @Model.Product.Name" title="@Model.Product.Name" style="@(Model.Product.HasBackground && !Model.Product.IsDarkBackground ? "--tile-bg:" + Model.Product.BackgroundColor : null)">
                         @if (Model.Product.ImageUrl.Length > 0)
                         {
                             <img src="@Model.Product.ImageUrl" alt="" />
@@ -48,7 +48,7 @@
                     </span>
                     @foreach (var product in Model.OtherProducts)
                     {
-                        <a class="mm-detail__flavor-choice" href="@Url.Action("Details", "FTQuiz2_Products", new { id = product.ProductId })" aria-label="View @product.Name">
+                        <a class="mm-detail__flavor-choice" href="@Url.Action("Details", "FTQuiz2_Products", new { id = product.ProductId })" aria-label="View @product.Name" title="@product.Name" style="@(product.HasBackground && !product.IsDarkBackground ? "--tile-bg:" + product.BackgroundColor : null)">
                             @if (product.ImageUrl.Length > 0)
                             {
                                 <img src="@product.ImageUrl" alt="" loading="lazy" />

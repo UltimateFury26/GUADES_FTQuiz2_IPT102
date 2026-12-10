@@ -8,6 +8,10 @@
     if (brandIcon.Length == 0) { brandIcon = GUADES_FTQuiz2_IPT102.FTQuiz2_Helpers.FTQuiz2_ImagePath.Resolve("FTQuiz2_Media/Brand/mogu-mogu-favicon-32.png"); }
     if (brandIcon.Length == 0) { brandIcon = Url.Content("~/favicon.ico"); }
     string appleIcon = GUADES_FTQuiz2_IPT102.FTQuiz2_Helpers.FTQuiz2_ImagePath.Resolve("FTQuiz2_Media/Brand/mogu-mogu-apple-icon.png");
+
+    // Login opts in to the official-site look (blue animated background, white logo on top).
+    bool moguLogin = string.Equals(ViewBag.FTQuiz2_AuthStyle as string, "mogu-login", StringComparison.OrdinalIgnoreCase);
+    string whiteLogo = GUADES_FTQuiz2_IPT102.FTQuiz2_Helpers.FTQuiz2_ImagePath.Resolve("FTQuiz2_Media/Brand/mogu-mogu-logo-white.png");
 }
 <!DOCTYPE html>
 
@@ -23,6 +27,10 @@
        Preload the two files that paint above the fold so they arrive first. *@
     <link rel="preload" href="@Url.Content("~/FTQuiz2_Media/Fonts/baloo2-variable.woff2")" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="@Url.Content("~/FTQuiz2_Media/Fonts/nunito-variable.woff2")" as="font" type="font/woff2" crossorigin />
+    @if (moguLogin)
+    {
+        <link rel="preload" href="@Url.Content("~/FTQuiz2_Media/Fonts/jost-variable.woff2")" as="font" type="font/woff2" crossorigin />
+    }
     <link rel="icon" type="image/x-icon" href="@brandIcon" />
     @if (appleIcon.Length > 0)
     {
@@ -31,17 +39,56 @@
     @Styles.Render("~/FTQuiz2_Content/fonts")
     @Styles.Render("~/FTQuiz2_Content/css")
     @Styles.Render("~/FTQuiz2_Content/refresh")
+    @if (moguLogin)
+    {
+        @* Linked directly (not bundled): the bundle minifier can drop modern CSS. Rendered last so it wins. *@
+        <link rel="stylesheet" href="@Url.Content("~/FTQuiz2_Content/FTQuiz2_MoguLogin.css")?v=4" />
+    }
     @RenderSection("FTQuiz2_Head", required: false)
 </head>
-<body class="mm-site mm-auth">
-    <main class="auth-wrap">
-        <div class="auth-card">
-            <div class="auth-brand mm-auth-brand">
-                @Html.Partial("_FTQuiz2_BrandLogo")
-            </div>
-            @RenderBody()
+<body class="@(moguLogin ? "mm-site mm-auth mm-login" : "mm-site mm-auth")">
+    @if (moguLogin)
+    {
+        <div class="login-bg" aria-hidden="true">
+            <span class="login-bg__blob login-bg__blob--1"></span>
+            <span class="login-bg__blob login-bg__blob--2"></span>
+            <span class="login-bg__blob login-bg__blob--3"></span>
+            <span class="login-bg__blob login-bg__blob--4"></span>
+            @* Bokeh circles + particles that rise and sway (pure CSS, no script). *@
+            @for (int i = 0; i < 22; i++)
+            {
+                string kind = (i % 3 == 0) ? "login-bg__dot login-bg__dot--bokeh" : "login-bg__dot";
+                <span class="@kind" style="--x:@((i * 37 + 11) % 100)%; --s:@(((i % 3 == 0) ? 34 : 6) + (i * 13) % ((i % 3 == 0) ? 40 : 10))px; --d:@(16 + (i * 7) % 18)s; --t:-@((i * 5) % 28)s; --w:@(20 + (i * 11) % 50)px;"></span>
+            }
         </div>
-    </main>
+        <main class="login-wrap">
+            <div class="login-logo">
+                @if (whiteLogo.Length > 0)
+                {
+                    <img src="@whiteLogo" alt="Mogu Mogu" />
+                }
+                else
+                {
+                    <span class="mm-logo-text">Mogu<span class="mm-logo-text__accent">Mogu</span></span>
+                }
+            </div>
+            <div class="auth-card login-card">
+                @RenderBody()
+            </div>
+            <p class="login-copy">&copy; @DateTime.Now.Year MOGUMOGU. All Rights Reserved</p>
+        </main>
+    }
+    else
+    {
+        <main class="auth-wrap">
+            <div class="auth-card">
+                <div class="auth-brand mm-auth-brand">
+                    @Html.Partial("_FTQuiz2_BrandLogo")
+                </div>
+                @RenderBody()
+            </div>
+        </main>
+    }
 
     @Scripts.Render("~/bundles/jquery")
     @Scripts.Render("~/FTQuiz2_Scripts/js")

@@ -1,58 +1,73 @@
 @model GUADES_FTQuiz2_IPT102.FTQuiz2_ViewModels.FTQuiz2_LoginViewModel
 @{
-    // Mogu Mogu sign-in page (Auth layout shell). Class names and attributes are unchanged;
-    // the password input keeps id "txtPassword".
-    ViewBag.Title = "Log in";
+    // Mogu Mogu sign-in page, styled after mogumogu.com/login.
+    // Field names, validation and the password id "txtPassword" are unchanged.
+    ViewBag.Title = "Login";
+    ViewBag.FTQuiz2_AuthStyle = "mogu-login";   // switches the Auth layout to the blue animated look
     string focusId = ViewBag.FTQuiz2_FocusId as string;
 }
 
 <div class="auth-page auth-page--login">
-<h1 class="auth-title">Log in</h1>
-<p class="auth-sub">Use your username or email to enter the Mogu Mogu website.</p>
+    <h1 class="auth-title">Login</h1>
+    <p class="auth-sub">Earn &amp; burn your points here</p>
 
-@Html.Partial("_FTQuiz2_Notices")
+    @Html.Partial("_FTQuiz2_Notices")
 
-@using (Html.BeginForm("Index", "FTQuiz2_Login", new { ReturnUrl = Request.QueryString["ReturnUrl"] }, FormMethod.Post, new { @class = "auth-form" }))
-{
-    @Html.AntiForgeryToken()
+    @using (Html.BeginForm("Index", "FTQuiz2_Login", new { ReturnUrl = Request.QueryString["ReturnUrl"] }, FormMethod.Post, new { @class = "auth-form" }))
+    {
+        @Html.AntiForgeryToken()
 
-    <div class="form-field">
-        <label class="form-label" for="Identifier">Username or email</label>
-        @Html.TextBoxFor(m => m.Identifier, new
-        {
-            @class = "form-input",
-            maxlength = "100",
-            autocomplete = "username",
-            autocapitalize = "none",
-            spellcheck = "false"
-        })
-        @Html.ValidationMessageFor(m => m.Identifier, "", new { @class = "form-error" })
-    </div>
-
-    <div class="form-field">
-        <label class="form-label" for="txtPassword">Password</label>
-        <div class="password-field">
-            @Html.PasswordFor(m => m.Password, new
+        <div class="form-field">
+            <label class="form-label sr-only" for="Identifier">Email or username</label>
+            @Html.TextBoxFor(m => m.Identifier, new
             {
-                id = "txtPassword",
                 @class = "form-input",
+                placeholder = "Email or username",
                 maxlength = "100",
-                autocomplete = "current-password"
+                autocomplete = "username",
+                autocapitalize = "none",
+                spellcheck = "false"
             })
-            <button type="button" class="password-toggle" aria-label="Show password">
-                <svg class="icon icon-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z" /><circle cx="12" cy="12" r="3" /></svg>
-                <svg class="icon icon-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18" /><path d="M10.6 5.2A10.6 10.6 0 0 1 12 5c6.4 0 10 7 10 7a17.7 17.7 0 0 1-3.2 4.1M6.6 6.6C4 8.3 2 12 2 12s3.6 7 10 7c1.4 0 2.7-.3 3.9-.8" /><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" /></svg>
-            </button>
+            @Html.ValidationMessageFor(m => m.Identifier, "", new { @class = "form-error" })
         </div>
-        @Html.ValidationMessageFor(m => m.Password, "", new { @class = "form-error" })
+
+        <div class="form-field">
+            <label class="form-label sr-only" for="txtPassword">Password</label>
+            <div class="password-field">
+                @Html.PasswordFor(m => m.Password, new
+                {
+                    id = "txtPassword",
+                    @class = "form-input",
+                    placeholder = "Password",
+                    maxlength = "100",
+                    autocomplete = "current-password"
+                })
+                <button type="button" class="password-toggle" aria-label="Show password">
+                    <svg class="icon icon-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z" /><circle cx="12" cy="12" r="3" /></svg>
+                    <svg class="icon icon-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18" /><path d="M10.6 5.2A10.6 10.6 0 0 1 12 5c6.4 0 10 7 10 7a17.7 17.7 0 0 1-3.2 4.1M6.6 6.6C4 8.3 2 12 2 12s3.6 7 10 7c1.4 0 2.7-.3 3.9-.8" /><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" /></svg>
+                </button>
+            </div>
+            @Html.ValidationMessageFor(m => m.Password, "", new { @class = "form-error" })
+        </div>
+
+        <p class="login-forgot">Forgot your password ? <a href="#" onclick="return false;" title="Not available in this project">Reset password</a></p>
+
+        <button type="submit" class="pill-btn pill-btn-primary auth-submit">Sign In</button>
+    }
+
+    <p class="login-or">or sign in with</p>
+    <div class="login-social" aria-hidden="true">
+        <span class="login-social__btn login-social__btn--google">G</span>
+        <span class="login-social__btn login-social__btn--facebook">f</span>
+        <span class="login-social__btn login-social__btn--x">
+            <svg viewBox="0 0 24 24" width="16" height="16"><path d="M18.2 2.3h3.3l-7.2 8.3 8.5 11.2h-6.7l-5.2-6.8-6 6.8H1.6l7.7-8.8L1.2 2.3H8l4.7 6.2 5.5-6.2zm-1.2 17.5h1.8L7.1 4.2H5.2L17 19.8z" /></svg>
+        </span>
     </div>
 
-    <button type="submit" class="pill-btn pill-btn-primary auth-submit">Log in</button>
-}
-
-<p class="auth-foot">
-    New here? <a href="~/FTQuiz2_Signup">Create an account</a>
-</p>
+    <p class="auth-foot">
+        Don't have an account ?<br />
+        <a href="~/FTQuiz2_Signup">Sign Up</a>
+    </p>
 </div>
 
 @section FTQuiz2_Scripts {
