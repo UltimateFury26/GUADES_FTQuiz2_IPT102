@@ -222,6 +222,17 @@
     <Content Include="FTQuiz2_Media\Chew\chew-mango.png" />
     <Content Include="FTQuiz2_Media\Chew\chew-melon.png" />
     <Content Include="FTQuiz2_Media\Chew\chew-peach.png" />
+    <Content Include="FTQuiz2_Media\Products\product-apple.png" />
+    <Content Include="FTQuiz2_Media\Products\product-blackcurrant.png" />
+    <Content Include="FTQuiz2_Media\Products\product-bubblegum.png" />
+    <Content Include="FTQuiz2_Media\Products\product-coconut.png" />
+    <Content Include="FTQuiz2_Media\Products\product-cotton-candy.png" />
+    <Content Include="FTQuiz2_Media\Products\product-grape.png" />
+    <Content Include="FTQuiz2_Media\Products\product-pink-guava.png" />
+    <Content Include="FTQuiz2_Media\Products\product-orange.png" />
+    <Content Include="FTQuiz2_Media\Products\product-pineapple.png" />
+    <Content Include="FTQuiz2_Media\Products\product-strawberry.png" />
+    <Content Include="FTQuiz2_Media\Products\product-yogurt.png" />
     <Content Include="FTQuiz2_Content\FTQuiz2_HomeStory.css" />
     <Content Include="FTQuiz2_Content\FTQuiz2_OurStory.css" />
     <Content Include="FTQuiz2_Media\Story\apple.png" />
