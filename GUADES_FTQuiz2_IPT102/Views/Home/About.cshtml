@@ -15,29 +15,39 @@
 
     @* 1. Where it began *@
     <section class="mm-os-story @(Model.ImageUrl.Length > 0 ? "" : "mm-os-story--solo")" aria-labelledby="storyTitle">
+        <span class="mm-os-story__cube mm-os-story__cube--a" aria-hidden="true"></span>
+        <span class="mm-os-story__cube mm-os-story__cube--b" aria-hidden="true"></span>
+        <span class="mm-os-story__cube mm-os-story__cube--c" aria-hidden="true"></span>
+        <span class="mm-os-story__dot" aria-hidden="true"></span>
+
         <div class="mm-os-story__copy" data-mg-reveal>
+            <p class="mm-os-story__eyebrow">Since 2001</p>
             <h1 id="storyTitle">The brand story</h1>
-            @if (Model.HasStory)
-            {
-                <p>@Model.BrandStory</p>
-                if (Model.StoryIsPlaceholder)
+            <div class="mm-os-story__card">
+                @if (Model.HasStory)
                 {
-                    <p class="mm-note">This story is still a placeholder in the content records.</p>
+                    <p>@Model.BrandStory</p>
+                    if (Model.StoryIsPlaceholder)
+                    {
+                        <p class="mm-note">This story is still a placeholder in the content records.</p>
+                    }
                 }
-            }
-            else
-            {
-                <p>The brand story will be added soon.</p>
-            }
+                else
+                {
+                    <p>The brand story will be added soon.</p>
+                }
+            </div>
             @if (Model.Tagline.Length > 0)
             {
-                <p><strong>@Model.Tagline</strong></p>
+                <p class="mm-os-story__tagline">@Model.Tagline</p>
             }
         </div>
         @if (Model.ImageUrl.Length > 0)
         {
             <div class="mm-os-story__media" data-mg-reveal>
-                <img src="@Model.ImageUrl" alt="@Model.BusinessName brand story" decoding="async" />
+                <div class="mm-os-story__frame">
+                    <img src="@Model.ImageUrl" alt="@Model.BusinessName brand story" decoding="async" />
+                </div>
             </div>
         }
     </section>
