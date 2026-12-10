@@ -18,8 +18,7 @@
     flex-wrap: wrap;
     justify-content: center;
     gap: var(--pg-gap);
-    max-width: 1240px;
-    margin: 0 auto;
+    margin: 0;
     padding: 0;
 }
 
@@ -361,72 +360,186 @@
 
 
 /* ============================================================================
-   Top banner (mogumogu.com/products hero): blue gradient, intro text, "Pick your flavor" and a bottle row.
-   The bottles are transparent PNG cut-outs and purely decorative, like on mogumogu.com.
+   Top banner: full-width split header and a non-stop bottle parade on a white shelf
+   ("Kinetic marquee", BrewedOps Motion Library). Same navy outline + offset shadow language as Our Story.
    ========================================================================== */
 .mm-pbanner {
+    --pb-navy: #17216c;
     position: relative;
     overflow: hidden;
-    margin: 0 0 clamp(26px, 3.5vw, 46px);
-    padding: clamp(26px, 3.5vw, 44px) clamp(16px, 4vw, 56px) 0;
-    background: linear-gradient(120deg, #55c4f4 0%, #1fa4df 55%, #0b8fd0 100%);
+    margin: 0 0 clamp(36px, 4.5vw, 64px);
+    padding: clamp(40px, 5vw, 76px) 0 0;
+    border-radius: 32px;
+    background:
+        radial-gradient(circle, rgba(255, 255, 255, .16) 1.5px, transparent 1.6px) 0 0 / 24px 24px,
+        linear-gradient(135deg, #5bcbf6 0%, #1fa8e2 50%, #0a8ccd 100%);
     color: #fff;
-    text-align: center;
 }
-.mm-pbanner__intro { position: relative; z-index: 2; text-align: left; max-width: 1240px; margin: 0 auto; }
-body.mm-main-page .mm-pbanner__eyebrow {
-    margin: 0 0 6px;
-    font-family: var(--mm-type-display);
+.mm-pbanner__ring {
+    position: absolute;
+    border: 2px dashed rgba(255, 255, 255, .35);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: mmPbSpin 60s linear infinite;
+}
+.mm-pbanner__ring--a { right: -140px; top: -170px; width: 480px; height: 480px; }
+.mm-pbanner__ring--b { left: 34%; bottom: 90px; width: 180px; height: 180px; animation-direction: reverse; }
+@keyframes mmPbSpin { to { transform: rotate(360deg); } }
+
+.mm-pbanner__head {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: end;
+    gap: clamp(24px, 4vw, 72px);
+    padding: 0 clamp(24px, 5vw, 80px);
+}
+body.mm-main-page .mm-pbanner__eyebrow,
+body.mm-main-page .mm-flavors-heading__eyebrow {
+    display: inline-block;
+    margin: 0 0 14px;
+    padding: 6px 16px;
+    border: 2px solid var(--pb-navy, #17216c);
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 3px 3px 0 var(--pb-navy, #17216c);
+    font-family: inherit;
     font-size: 13px;
-    letter-spacing: .06em;
+    font-weight: 700;
+    letter-spacing: .12em;
     text-transform: uppercase;
+    color: var(--pb-navy, #17216c);
 }
 body.mm-main-page .mm-pbanner__title {
     margin: 0;
-    font-size: clamp(30px, 4.4vw, 56px);
-    line-height: 1;
+    font-size: clamp(44px, 6.6vw, 112px);
+    line-height: .92;
     text-transform: uppercase;
     color: #fff;
-    transform: rotate(-2deg);
+    transform: rotate(-2.5deg);
     transform-origin: left center;
-    text-shadow: 3px 3px 0 rgba(21, 31, 109, .25);
+    text-shadow: 4px 4px 0 var(--pb-navy);
 }
-body.mm-main-page .mm-pbanner__sub { margin: 12px 0 0; font-size: clamp(13px, 1.3vw, 17px); font-weight: 500; }
 body.mm-main-page .mm-pbanner__pick {
-    position: relative;
-    z-index: 2;
-    margin: clamp(-34px, -2.4vw, -12px) 0 0;
-    font-size: clamp(24px, 3.2vw, 42px);
+    margin: 0;
+    font-family: var(--mm-type-display);
+    font-size: clamp(28px, 3vw, 48px);
     line-height: 1;
     text-transform: uppercase;
-    color: #17216c;
+    color: var(--pb-navy);
 }
-.mm-pbanner__row {
+body.mm-main-page .mm-pbanner__sub {
+    margin: 12px 0 0;
+    color: #fff;
+    font-size: clamp(16px, 1.45vw, 21px);
+    font-weight: 500;
+    line-height: 1.5;
+}
+.mm-pbanner__chips {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0 0;
+    padding: 0;
     list-style: none;
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
-    gap: clamp(6px, 1.2vw, 18px);
-    max-width: 1240px;
-    margin: clamp(14px, 2vw, 26px) auto 0;
-    padding: 0 0 clamp(18px, 2.4vw, 30px);
-    overflow-x: auto;
-    scrollbar-width: none;
-    pointer-events: none;                /* decoration only, like mogumogu.com */
 }
-.mm-pbanner__row::-webkit-scrollbar { display: none; }
-.mm-pbanner__row li { flex: 0 0 clamp(56px, 6.6vw, 84px); }
-.mm-pbanner__row img {
+.mm-pbanner__chips li {
+    padding: 10px 8px;
+    border: 2px solid var(--pb-navy);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 4px 4px 0 var(--pb-navy);
+    text-align: center;
+}
+.mm-pbanner__chips strong {
     display: block;
-    width: 100%;
-    height: auto;
-    filter: drop-shadow(0 8px 8px rgba(21, 31, 109, .25));
+    font-family: var(--mm-type-display);
+    font-size: clamp(20px, 1.9vw, 30px);
+    line-height: 1.1;
+    color: var(--pb-navy);
 }
-@media (max-width: 780px) {
-    .mm-pbanner__row { justify-content: flex-start; pointer-events: auto; }
-    .mm-pbanner__intro { text-align: center; }
+.mm-pbanner__chips span { font-size: 13px; font-weight: 600; color: #2b3a7a; }
+
+.mm-pbanner__parade {
+    position: relative;
+    margin-top: clamp(8px, 3vw, 36px);
+    padding-top: 24px;                   /* room for the raised (even) bottles so their caps are not clipped */
+    padding-bottom: clamp(20px, 2.4vw, 32px);
+    overflow: hidden;
+    pointer-events: none;                /* decoration only; it never pauses */
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.mm-pbanner__track {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: max-content;
+    animation: mmPbSlide 60s linear infinite;
+}
+.mm-pbanner__set {
+    display: flex;
+    align-items: flex-end;
+    gap: clamp(26px, 3.2vw, 52px);
+    padding-right: clamp(26px, 3.2vw, 52px);
+}
+.mm-pbanner__set img {
+    display: block;
+    width: auto;
+    height: clamp(170px, 17vw, 250px);
+    filter: drop-shadow(0 12px 10px rgba(21, 31, 109, .3));
+}
+.mm-pbanner__set img:nth-child(even) { transform: translateY(-14px); }
+.mm-pbanner__shelf {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: clamp(40px, 4.3vw, 60px);
+    border-top: 3px solid var(--pb-navy);
+    background: #fff;
+}
+@keyframes mmPbSlide { to { transform: translateX(-50%); } }
+
+/* Section heading above the grid: full-width split row (title left, lead right) with a rule under it. */
+body.mm-main-page .mm-flavors-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 16px clamp(24px, 4vw, 72px);
+    margin: 0 0 clamp(26px, 3vw, 40px);
+    padding: 0 0 clamp(20px, 2.2vw, 28px);
+    border-bottom: 3px dashed rgba(23, 33, 108, .2);
+    text-align: left;
+}
+body.mm-main-page .mm-flavors-heading__title { font-size: clamp(36px, 4.4vw, 68px); }
+body.mm-main-page .mm-flavors-heading__lead {
+    max-width: none;
+    margin: 0;
+    font-size: clamp(16px, 1.45vw, 21px);
+    font-weight: 500;
+    line-height: 1.55;
+    color: #3d4670;
+}
+@media (min-width: 1500px) {
+    .mm-pcard { flex-basis: calc((100% - var(--pg-gap) * 4) / 5); }
+}
+
+@media (max-width: 900px) {
+    .mm-pbanner__head,
+    body.mm-main-page .mm-flavors-heading { grid-template-columns: minmax(0, 1fr); text-align: center; }
     body.mm-main-page .mm-pbanner__title { transform: none; }
-    body.mm-main-page .mm-pbanner__pick { margin-top: 18px; }
+    .mm-pbanner__ring--b { display: none; }
+}
+@media (max-width: 520px) {
+    .mm-pbanner { border-radius: 22px; }
+    .mm-pbanner__chips { gap: 8px; }
+    .mm-pbanner__chips li { padding: 8px 4px; }
+    .mm-pbanner__chips strong { font-size: 17px; white-space: nowrap; }
+    .mm-pbanner__chips span { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .mm-pbanner__track, .mm-pbanner__ring { animation: none; }
+    .mm-pbanner__parade { overflow-x: auto; pointer-events: auto; }
 }
 
 /* ============================================================================

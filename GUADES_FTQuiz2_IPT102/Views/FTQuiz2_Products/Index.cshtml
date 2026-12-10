@@ -8,36 +8,58 @@
 }
 
 <div class="mm-flavors-page mm-pg-page" data-mg-product-grid>
-    @* Top banner, like the mogumogu.com/products hero: intro text, "Pick your flavor" and a row of bottles on a blue gradient.
-       As on mogumogu.com the bottles are just decoration (not links). They are the transparent bottle cut-outs already in
-       FTQuiz2_Media/Story and FTQuiz2_Media/Chew, so they sit cleanly on the blue; the cards below are what opens a product. *@
+    @* Top banner: full-width split header (title left, "Pick your flavor" + chips right) and a non-stop bottle
+       parade standing on a white shelf. The bottles are decoration only; the cards below open a product.
+       They are the full-shot cut-outs in FTQuiz2_Media/Story (melon from FTQuiz2_Media/Chew). *@
     @{
         string[] bannerBottles =
         {
-            "Story/apple.png", "Story/blackcurrant.png", "Story/strawberry.png", "Chew/chew-lychee.png",
-            "Story/guava.png", "Story/pineapple.png", "Story/orange.png", "Chew/chew-peach.png",
-            "Chew/chew-mango.png", "Chew/chew-melon.png", "Story/yogurt.png", "Story/bubblegum.png", "Story/cotton-candy.png"
+            "Story/apple.png", "Story/blackcurrant.png", "Story/strawberry.png", "Story/lychee.png", "Story/guava.png",
+            "Story/pineapple.png", "Story/orange.png", "Story/peach.png", "Story/mango.png", "Chew/chew-melon.png",
+            "Story/yogurt.png", "Story/bubblegum.png", "Story/cotton-candy.png", "Story/coconut.png", "Story/grape.png"
         };
+        int flavorCount = Model.Products.Count;
     }
-    <section class="mm-pbanner" aria-label="Pick your flavor">
-        <div class="mm-pbanner__intro">
-            <p class="mm-pbanner__eyebrow">Our products</p>
-            <h2 class="mm-pbanner__title">Discover your taste</h2>
-            <p class="mm-pbanner__sub">Available in @Model.Products.Count different @(Model.Products.Count == 1 ? "flavor" : "flavors")</p>
+    <section class="mm-pbanner" aria-labelledby="pbannerTitle">
+        <span class="mm-pbanner__ring mm-pbanner__ring--a" aria-hidden="true"></span>
+        <span class="mm-pbanner__ring mm-pbanner__ring--b" aria-hidden="true"></span>
+        <div class="mm-pbanner__head">
+            <div class="mm-pbanner__intro">
+                <p class="mm-pbanner__eyebrow">Our products</p>
+                <h2 class="mm-pbanner__title" id="pbannerTitle">Discover<br />your taste</h2>
+            </div>
+            <div class="mm-pbanner__aside">
+                <p class="mm-pbanner__pick">Pick your flavor</p>
+                <p class="mm-pbanner__sub">Fruity juice, chewy nata de coco, one bottle at a time. Scroll down and tap a flavor to see it up close.</p>
+                <ul class="mm-pbanner__chips">
+                    <li><strong>@flavorCount</strong><span>@(flavorCount == 1 ? "flavor" : "flavors")</span></li>
+                    <li><strong>320/500</strong><span>mL bottles</span></li>
+                    <li><strong>100%</strong><span>chewy fun</span></li>
+                </ul>
+            </div>
         </div>
-        <h2 class="mm-pbanner__pick">Pick your flavor</h2>
-        <ul class="mm-pbanner__row" aria-hidden="true">
-            @foreach (string bottle in bannerBottles)
-            {
-                <li><img src="@Url.Content("~/FTQuiz2_Media/" + bottle)" alt="" loading="lazy" decoding="async" /></li>
-            }
-        </ul>
+        <div class="mm-pbanner__parade" aria-hidden="true">
+            <div class="mm-pbanner__track">
+                @for (int copy = 0; copy < 2; copy++)
+                {
+                    <div class="mm-pbanner__set">
+                        @foreach (string bottle in bannerBottles)
+                        {
+                            <img src="@Url.Content("~/FTQuiz2_Media/" + bottle)" alt="" loading="lazy" decoding="async" />
+                        }
+                    </div>
+                }
+            </div>
+            <span class="mm-pbanner__shelf"></span>
+        </div>
     </section>
 
     <header class="mm-flavors-heading">
-        <p class="mm-flavors-heading__eyebrow">Find your favourite</p>
-        <h1 class="mm-flavors-heading__title">Mogu Mogu Flavors</h1>
-        <p class="mm-flavors-heading__lead">Real fruit flavour, chewy nata de coco, and a little something to make every sip more fun.</p>
+        <div class="mm-flavors-heading__main">
+            <p class="mm-flavors-heading__eyebrow">Find your favourite</p>
+            <h1 class="mm-flavors-heading__title">Mogu Mogu Flavors</h1>
+        </div>
+        <p class="mm-flavors-heading__lead">Real fruit flavour, chewy nata de coco, and a little something to make every sip more fun. Hover or tap a bottle to see what makes it special.</p>
     </header>
 
     @if (Model.Products.Count == 0)
