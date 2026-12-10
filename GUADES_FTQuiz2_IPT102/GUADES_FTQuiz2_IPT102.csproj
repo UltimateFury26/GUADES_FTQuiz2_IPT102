@@ -232,7 +232,13 @@
     <Content Include="FTQuiz2_Media\Products\product-orange.png" />
     <Content Include="FTQuiz2_Media\Products\product-pineapple.png" />
     <Content Include="FTQuiz2_Media\Products\product-strawberry.png" />
+    <Content Include="FTQuiz2_Media\Products\product-lychee.png" />
+    <Content Include="FTQuiz2_Media\Products\product-mango.png" />
+    <Content Include="FTQuiz2_Media\Products\product-melon.png" />
+    <Content Include="FTQuiz2_Media\Products\product-peach.png" />
     <Content Include="FTQuiz2_Media\Products\product-yogurt.png" />
+    <Content Include="FTQuiz2_Media\Products\500ml\*.png" />
+    <Content Include="FTQuiz2_Media\Products\500ml\README.txt" />
     <Content Include="FTQuiz2_Content\FTQuiz2_HomeStory.css" />
     <Content Include="FTQuiz2_Content\FTQuiz2_OurStory.css" />
     <Content Include="FTQuiz2_Media\Story\apple.png" />

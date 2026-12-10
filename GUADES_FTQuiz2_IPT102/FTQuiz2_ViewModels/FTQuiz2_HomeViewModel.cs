@@ -14,10 +14,13 @@ namespace GUADES_FTQuiz2_IPT102.FTQuiz2_ViewModels
         public string Flavor { get; set; }              // empty when the product has no flavor
         public string ShortDescription { get; set; }    // empty when there is none
         public string FullDescription { get; set; }     // empty when there is none
-        public string ImageUrl { get; set; }            // empty when there is no image on disk
+        public string ImageUrl { get; set; }            // empty when there is no image on disk (the 320 ML bottle)
+        public string Image500Url { get; set; }         // 500 ML bottle (Products/500ml/<same file name>); empty when not on disk
         public string BackgroundColor { get; set; }     // safe "#RRGGBB" chosen by the admin; empty = automatic
 
         public bool HasBackground { get { return !string.IsNullOrEmpty(BackgroundColor); } }
+        /// <summary>True when a genuine 500 ML picture of this flavour is on disk.</summary>
+        public bool Has500Image { get { return !string.IsNullOrEmpty(Image500Url); } }
 
         /// <summary>True when the chosen background is dark enough that the slide needs light text.</summary>
         public bool IsDarkBackground

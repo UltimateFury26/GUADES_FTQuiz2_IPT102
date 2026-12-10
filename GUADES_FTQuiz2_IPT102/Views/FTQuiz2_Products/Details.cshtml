@@ -1,71 +1,113 @@
 @model GUADES_FTQuiz2_IPT102.FTQuiz2_ViewModels.FTQuiz2_ProductDetailsViewModel
 @{
-    // Product information is limited to the published fields stored for this product.
-    // No sizes, prices or checkout options are shown because the catalogue has no such data.
+    // Layout copies the mogumogu.com product page: picture gallery on the left, and on the right the
+    // flavour name, the Flavor picker (every published product), the Size switch (320 ML / 500 ML) and a
+    // Checkout button that opens the Lazada store. 500 ML pictures live in FTQuiz2_Media/Products/500ml/
+    // under the same file name as the 320 ML picture; flavours without a 500 ML picture simply do not offer the 500 ML button.
     ViewBag.Title = Model.Product.Name;
+    string title = Model.Product.Flavor.Length > 0 ? Model.Product.Flavor : Model.Product.Name;
 }
 
-<div class="mm-product-page" data-mg-reveal>
-    <nav class="mm-crumbs" aria-label="Breadcrumb">
+<div class="mm-pd" data-mg-reveal style="--pd-main:@Model.MainPanelColor; --pd-deep:@Model.DeepPanelColor;">
+    <nav class="mm-pd__crumbs" aria-label="Breadcrumb">
         <a href="@Url.Action("Index", "FTQuiz2_Products")">Products</a>
         <span aria-hidden="true">/</span>
         <span aria-current="page">@Model.Product.Name</span>
     </nav>
 
-    <section class="@("mm-detail" + (Model.Product.HasBackground ? " has-bg" : "") + (Model.Product.IsDarkBackground ? " is-dark" : ""))" aria-labelledby="productTitle" style="@(Model.Product.HasBackground ? "--detail-bg:" + Model.Product.BackgroundColor : null)">
-        <div class="mm-detail__media">
-            @if (Model.Product.ImageUrl.Length > 0)
+    <section class="mm-pd__layout" aria-labelledby="productTitle">
+        @* ---------------- Gallery ---------------- *@
+        <div class="mm-pd__gallery">
+            <figure class="mm-pd__tile mm-pd__tile--main">
+                @if (Model.Product.ImageUrl.Length > 0)
+                {
+                    <img class="mm-pd__bottle" src="@Model.Product.ImageUrl" alt="@Model.Product.Name 320 ML bottle" decoding="async"
+                         data-pd-main-image
+                         data-src-320="@Model.Product.ImageUrl"
+                         data-alt-320="@Model.Product.Name 320 ML bottle"
+                         data-src-500="@Model.Product.Image500Url"
+                         data-alt-500="@Model.Product.Name 500 ML bottle" />
+                }
+                else
+                {
+                    <span class="mm-pd__ph" aria-hidden="true">@Model.Product.PlaceholderLetter</span>
+                }
+            </figure>
+
+            <div class="mm-pd__tile mm-pd__tile--flavor" aria-hidden="true">
+                <span class="mm-pd__ghost">@title</span>
+                @if (Model.Product.ImageUrl.Length > 0)
+                {
+                    <img src="@Model.Product.ImageUrl" alt="" loading="lazy" />
+                }
+            </div>
+
+            <div class="mm-pd__tile mm-pd__tile--cold">
+                <p class="mm-pd__cold">Enjoy<br />me cold!</p>
+                <span class="mm-pd__ice" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
+
+            @if (Model.LifestyleImageUrl.Length > 0)
             {
-                <img src="@Model.Product.ImageUrl" alt="@Model.Product.Name bottle" decoding="async" />
-            }
-            else
-            {
-                <span class="mm-product__ph" aria-hidden="true">@Model.Product.PlaceholderLetter</span>
+                <figure class="mm-pd__tile mm-pd__tile--wide">
+                    <img src="@Model.LifestyleImageUrl" alt="Friends enjoying Mogu Mogu" loading="lazy" decoding="async" />
+                </figure>
             }
         </div>
 
-        <div class="mm-detail__body">
-            <p class="mm-detail__eyebrow">Mogu Mogu Flavors</p>
-            <h1 class="mm-detail__title" id="productTitle">@(Model.Product.Flavor.Length > 0 ? Model.Product.Flavor : Model.Product.Name)</h1>
-            <p class="mm-detail__subheading">WITH NATA DE COCO</p>
+        @* ---------------- Buy box ---------------- *@
+        <div class="mm-pd__info">
+            <p class="mm-pd__eyebrow">With nata de coco</p>
+            <h1 class="mm-pd__title" id="productTitle">@title</h1>
             @if (Model.Description.Length > 0)
             {
-                <p class="mm-detail__text">@Model.Description</p>
+                <p class="mm-pd__desc">@Model.Description</p>
             }
 
-            <div class="mm-detail__flavors" aria-label="Choose another flavor">
-                <span class="mm-detail__field-label">Explore flavors</span>
-                <div class="mm-detail__flavor-list">
-                    <span class="mm-detail__flavor-choice is-current" aria-current="page" aria-label="Current flavor: @Model.Product.Name" title="@Model.Product.Name" style="@(Model.Product.HasBackground && !Model.Product.IsDarkBackground ? "--tile-bg:" + Model.Product.BackgroundColor : null)">
-                        @if (Model.Product.ImageUrl.Length > 0)
-                        {
-                            <img src="@Model.Product.ImageUrl" alt="" />
-                        }
-                        else
-                        {
-                            <span>@Model.Product.PlaceholderLetter</span>
-                        }
-                    </span>
-                    @foreach (var product in Model.OtherProducts)
+            <div class="mm-pd__field">
+                <span class="mm-pd__label" id="flavorLabel">Flavor</span>
+                <div class="mm-pd__flavors" role="list" aria-labelledby="flavorLabel" data-pd-flavors>
+                    @foreach (var p in Model.AllProducts)
                     {
-                        <a class="mm-detail__flavor-choice" href="@Url.Action("Details", "FTQuiz2_Products", new { id = product.ProductId })" aria-label="View @product.Name" title="@product.Name" style="@(product.HasBackground && !product.IsDarkBackground ? "--tile-bg:" + product.BackgroundColor : null)">
-                            @if (product.ImageUrl.Length > 0)
+                        bool current = p.ProductId == Model.Product.ProductId;
+                        <a role="listitem"
+                           class="@(current ? "mm-pd__flavor is-current" : "mm-pd__flavor")"
+                           href="@Url.Action("Details", "FTQuiz2_Products", new { id = p.ProductId })"
+                           title="@p.Name"
+                           aria-label="@(current ? "Current flavor: " + p.Name : "View " + p.Name)"
+                           @(current ? Html.Raw("aria-current=\"page\"") : null)>
+                            @if (p.ImageUrl.Length > 0)
                             {
-                                <img src="@product.ImageUrl" alt="" loading="lazy" />
+                                <img src="@p.ImageUrl" alt="" loading="lazy" decoding="async" />
                             }
                             else
                             {
-                                <span>@product.PlaceholderLetter</span>
+                                <span>@p.PlaceholderLetter</span>
                             }
                         </a>
                     }
                 </div>
             </div>
 
-            <div class="mm-actions">
-                <a class="pill-btn pill-btn-primary" href="@Url.Action("Index", "FTQuiz2_Products")">Browse all flavors</a>
-                <a class="pill-btn pill-btn-secondary" href="@Url.Action("AboutUs", "Home")">Contact us</a>
+            <div class="mm-pd__field">
+                <span class="mm-pd__label" id="sizeLabel">Size</span>
+                <div class="mm-pd__sizes" role="radiogroup" aria-labelledby="sizeLabel" data-pd-sizes>
+                    <button type="button" class="mm-pd__size is-active" role="radio" aria-checked="true" data-size="320">320 ML</button>
+                    @if (Model.Has500Picture)
+                    {
+                        <button type="button" class="mm-pd__size" role="radio" aria-checked="false" data-size="500">500 ML</button>
+                    }
+                </div>
             </div>
+
+            <a class="mm-pd__checkout" href="@GUADES_FTQuiz2_IPT102.FTQuiz2_ViewModels.FTQuiz2_ProductDetailsViewModel.LazadaUrl"
+               target="_blank" rel="noopener noreferrer" aria-label="Checkout on Lazada (opens in a new tab)">
+                <span class="mm-pd__checkout-text">Checkout</span>
+                <span class="mm-pd__checkout-store">
+                    <small>available at</small>
+                    <b>Lazada</b>
+                </span>
+            </a>
         </div>
     </section>
 

@@ -43,3 +43,56 @@
         });
     });
 })();
+
+/* Product details page: the Size switch (320 ML / 500 ML) swaps the big bottle picture,
+   and the Flavor picker scrolls so the current flavour is in view. */
+(function () {
+    "use strict";
+
+    function ready(fn) {
+        if (document.readyState !== "loading") { fn(); }
+        else { document.addEventListener("DOMContentLoaded", fn); }
+    }
+
+    ready(function () {
+        var sizes = document.querySelector("[data-pd-sizes]");
+        var image = document.querySelector("[data-pd-main-image]");
+
+        if (sizes) {
+            var buttons = Array.prototype.slice.call(sizes.querySelectorAll("[data-size]"));
+
+            buttons.forEach(function (button) {
+                button.addEventListener("click", function () {
+                    var size = button.getAttribute("data-size");
+
+                    buttons.forEach(function (b) {
+                        var on = b === button;
+                        b.classList.toggle("is-active", on);
+                        b.setAttribute("aria-checked", on ? "true" : "false");
+                    });
+
+                    if (!image) { return; }
+                    var next = image.getAttribute("data-src-" + size);
+                    var alt = image.getAttribute("data-alt-" + size);
+                    if (!next) { return; }
+                    if (alt) { image.setAttribute("alt", alt); }
+                    if (image.getAttribute("src") === next) { return; }
+
+                    image.classList.add("is-swapping");
+                    var preload = new Image();
+                    preload.onload = preload.onerror = function () {
+                        image.setAttribute("src", next);
+                        image.classList.remove("is-swapping");
+                    };
+                    preload.src = next;
+                });
+            });
+        }
+
+        var strip = document.querySelector("[data-pd-flavors]");
+        var current = strip && strip.querySelector(".is-current");
+        if (strip && current) {
+            strip.scrollLeft = Math.max(0, current.offsetLeft - strip.offsetLeft - 8);
+        }
+    });
+})();

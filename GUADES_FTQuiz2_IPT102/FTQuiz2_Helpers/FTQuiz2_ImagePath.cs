@@ -40,5 +40,21 @@ namespace GUADES_FTQuiz2_IPT102.FTQuiz2_Helpers
                 return string.Empty;
             }
         }
+
+        /// <summary>
+        /// The stored path of the same picture in a size sub-folder, e.g. "FTQuiz2_Media/Products/product-grape.png"
+        /// with "500ml" gives "FTQuiz2_Media/Products/500ml/product-grape.png". "" when there is no stored path.
+        /// Pass the result to Resolve, which returns "" when that file is not on disk.
+        /// </summary>
+        public static string SizeVariant(string relativePath, string sizeFolder)
+        {
+            if (string.IsNullOrWhiteSpace(relativePath) || string.IsNullOrWhiteSpace(sizeFolder)) { return string.Empty; }
+
+            string clean = relativePath.Trim().Replace('\\', '/');
+            int slash = clean.LastIndexOf('/');
+            return slash < 0
+                ? sizeFolder + "/" + clean
+                : clean.Substring(0, slash + 1) + sizeFolder + "/" + clean.Substring(slash + 1);
+        }
     }
 }

@@ -10,7 +10,7 @@ namespace GUADES_FTQuiz2_IPT102.Controllers
     /// <summary>
     /// Product catalogue for signed-in users (route /Products and /Products/{id}).
     /// Only published products are ever shown: an unpublished, deleted or invalid id gets the same
-    /// friendly "not found" page with a 404 status. There is no cart or checkout, by design.
+    /// friendly "not found" page with a 404 status. Checkout sends the visitor to the Lazada store; there is no cart on this site.
     /// Same login rule as the homepage (FTQuiz2_RequireLogin re-checks that the account is Active).
     /// </summary>
     [FTQuiz2_RequireLogin]
@@ -60,11 +60,16 @@ namespace GUADES_FTQuiz2_IPT102.Controllers
 
                 foreach (FTQuiz2_Product other in products.GetPublishedProducts())
                 {
+                    // Flavor picker: every published product, current one included, in display order.
+                    model.AllProducts.Add(other.ProductId == productId ? model.Product : FTQuiz2_BusinessFormat.ToCard(other));
+
                     if (other.ProductId == productId) { continue; }
-                    if (model.OtherProducts.Count >= FTQuiz2_ProductDetailsViewModel.OtherProductLimit) { break; }
-                    model.OtherProducts.Add(FTQuiz2_BusinessFormat.ToCard(other));
+                    if (model.OtherProducts.Count >= FTQuiz2_ProductDetailsViewModel.OtherProductLimit) { continue; }
+                    model.OtherProducts.Add(model.AllProducts[model.AllProducts.Count - 1]);
                 }
             }
+
+            model.LifestyleImageUrl = FTQuiz2_Helpers.FTQuiz2_ImagePath.Resolve("FTQuiz2_Media/Brand/mogu-mogu-hero.jpg");
 
             ViewBag.Title = model.Product.Name;
             return View(model);
