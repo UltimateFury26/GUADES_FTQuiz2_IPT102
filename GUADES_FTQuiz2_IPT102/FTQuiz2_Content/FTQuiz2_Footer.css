@@ -19,11 +19,11 @@ body .mm-footer a { color: #fff !important; text-decoration: none; }
 
 .mm-footer__inner {
     display: grid;
-    grid-template-columns: minmax(0, 1.9fr) minmax(150px, .5fr) minmax(150px, .5fr);
+    grid-template-columns: minmax(0, 2.4fr) minmax(160px, .5fr) minmax(160px, .5fr);
     column-gap: clamp(28px, 5vw, 80px);
     row-gap: 40px;
-    max-width: 1320px;
-    margin: 0 auto;
+    max-width: none;          /* full width: logo lines up with the header logo, columns with the account pill */
+    margin: 0;
 }
 
 /* ---- brand column ---- */
@@ -65,7 +65,7 @@ body .mm-footer__social a:hover { background: #ffd23f; transform: translateY(-3p
 /* ---- bottom row ---- */
 .mm-footer__bottom {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
-    max-width: 1320px; margin: 40px auto 0; padding: 22px 0 0;
+    max-width: none; margin: 40px 0 0; padding: 22px 0 0;
     border-top: 1px solid rgba(255, 255, 255, .25);
 }
 .mm-footer__lang { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; }

@@ -1,0 +1,68 @@
+/* ============================================================================
+   FTQuiz2_Scrollbar.css  —  scroll bars in the Mogu Mogu colours
+   ----------------------------------------------------------------------------
+   Last sheet in the "refresh" bundle, so it applies to every page that bundle
+   loads: home, products, about, admin, account, login and sign-up.
+
+     track : cream (the page background), so the bar blends into the page
+     thumb : Mogu Mogu navy, with a cream rim so it looks slim and rounded
+     hover : cyan, the same accent as the buttons and the active nav link
+     press : red, the same accent as the ticker
+
+   Chrome / Edge / Safari use the ::-webkit-scrollbar rules (they can show the
+   hover and press colours). Firefox has no such pseudo-elements, so it gets the
+   standard scrollbar-color / scrollbar-width pair instead.
+   ========================================================================== */
+
+:root {
+    --mm-sb-track: #fef9f3;
+    --mm-sb-thumb: #151f6d;
+    --mm-sb-hover: #00b5e2;
+    --mm-sb-press: #e40046;
+    --mm-sb-size: 14px;
+}
+
+/* ---- Firefox and anything without ::-webkit-scrollbar ---- */
+* {
+    scrollbar-width: auto;
+    scrollbar-color: var(--mm-sb-thumb) var(--mm-sb-track);
+}
+
+/* ---- Chrome / Edge / Safari ---- */
+@supports selector(::-webkit-scrollbar) {
+    /* Chrome ignores ::-webkit-scrollbar whenever scrollbar-color is set, so switch it off here. */
+    * {
+        scrollbar-width: auto;
+        scrollbar-color: auto;
+    }
+
+    ::-webkit-scrollbar {
+        width: var(--mm-sb-size);
+        height: var(--mm-sb-size);
+    }
+    ::-webkit-scrollbar-track {
+        background: var(--mm-sb-track);
+        border-left: 1px solid #efe6d8;
+    }
+    ::-webkit-scrollbar-thumb {
+        min-height: 48px;
+        min-width: 48px;
+        border: 3px solid var(--mm-sb-track);   /* cream rim = slimmer, rounded look */
+        border-radius: 999px;
+        background: var(--mm-sb-thumb);
+    }
+    ::-webkit-scrollbar-thumb:hover { background: var(--mm-sb-hover); }
+    ::-webkit-scrollbar-thumb:active { background: var(--mm-sb-press); }
+    ::-webkit-scrollbar-corner { background: var(--mm-sb-track); }
+}
+
+/* The Reports chart in the admin area set its own pink scroll bar; use the site one instead. */
+body.FTQuiz2_admin .reports-chart-scroll {
+    scrollbar-color: auto;
+    scrollbar-width: auto;
+}
+@supports not selector(::-webkit-scrollbar) {
+    body.FTQuiz2_admin .reports-chart-scroll {
+        scrollbar-color: var(--mm-sb-thumb) var(--mm-sb-track);
+    }
+}

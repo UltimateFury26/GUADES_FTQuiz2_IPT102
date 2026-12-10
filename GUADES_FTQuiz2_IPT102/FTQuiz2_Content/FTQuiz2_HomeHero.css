@@ -252,7 +252,15 @@ body.mm-main-page .mm-hero--blue .mm-hero__visual img {
     .mm-hero__dot { display: none; }
 }
 
+/* Shared home-page rhythm. The hero, the "You gotta chew" banner, the story tiles and the news card
+   all use these two values, so the gap between blocks and the corner radius are identical. */
+body.mm-main-page {
+    --mm-home-gap: clamp(32px, 4vw, 64px);
+    --mm-home-radius: 32px;
+}
+
 /* Breathing room between the red moving banner and this first card. */
 body.mm-main-page .mm-hero.mm-hero--blue {
     margin-top: clamp(16px, 2.4vw, 30px);
+    border-radius: var(--mm-home-radius);
 }

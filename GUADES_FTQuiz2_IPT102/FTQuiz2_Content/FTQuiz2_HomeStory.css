@@ -6,15 +6,15 @@
 body.mm-main-page .mm-tales {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 24px;
-    max-width: 1108px;
-    margin: 64px auto;
+    gap: clamp(16px, 1.6vw, 24px);
+    max-width: none;
+    margin: var(--mm-home-gap) 0;
     scroll-margin-top: 100px;
 }
 
 .mm-tales__story,
 .mm-tales__tile {
-    border-radius: 14px;
+    border-radius: var(--mm-home-radius, 32px);
     overflow: hidden;
 }
 
@@ -29,7 +29,8 @@ body.mm-main-page .mm-tales {
 }
 .mm-tales__art {
     position: relative;
-    height: 230px;
+    flex: 1 1 auto;          /* soaks up any extra height so the card matches the big tile beside it */
+    min-height: 280px;
     overflow: hidden;
     background: radial-gradient(circle at 50% 40%, #ee8079, #de5650 75%);
 }
@@ -48,8 +49,8 @@ body.mm-main-page .mm-tales {
 body.mm-main-page .mm-tales__tilted {
     position: absolute;
     left: 50%;
-    top: 18px;
-    width: 120px;
+    top: 22px;
+    width: clamp(120px, 9vw, 160px);
     transform: translateX(-50%) rotate(14deg);
     filter: drop-shadow(0 10px 12px rgba(0, 0, 0, .22));
 }
@@ -62,11 +63,11 @@ body.mm-main-page .mm-tales__tilted {
 .mm-tales__cube--small { width: 24px; height: 24px; right: 18%; top: 62px; transform: rotate(20deg); }
 
 .mm-tales__copy {
-    flex: 1;
+    flex: 0 0 auto;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 18px 24px 30px;
+    padding: 18px clamp(24px, 2.4vw, 40px) 36px;
 }
 body.mm-main-page .mm-tales__title { margin: 0 0 10px; font-size: 28px; color: #fff; text-transform: none; }
 body.mm-main-page .mm-tales__copy p { margin: 0 0 22px; font-size: 15px; line-height: 1.55; color: #fff; }
@@ -95,7 +96,7 @@ body.mm-main-page a.mm-tales__btn:focus-visible { outline: 3px solid #151f6d; ou
     background: radial-gradient(circle at 50% 38%, #85d3f0 8%, #2bc0f0 42%, #00a9e4 66%, #0093d3 100%);
     text-align: center;
 }
-.mm-tales__tile--hero { grid-column: span 4; min-height: 560px; }
+.mm-tales__tile--hero { grid-column: span 4; min-height: clamp(560px, 38vw, 700px); }
 .mm-tales__tile--half { grid-column: span 3; justify-content: flex-start; }
 
 .mm-tales__lineup {
@@ -107,7 +108,7 @@ body.mm-main-page a.mm-tales__btn:focus-visible { outline: 3px solid #151f6d; ou
 }
 body.mm-main-page .mm-tales__bottle {
     width: 23%;
-    max-width: 160px;
+    max-width: 175px;
     height: auto;
     margin: 0 -1%;
     filter: drop-shadow(18px 8px 10px rgba(0, 60, 110, .28));
@@ -115,12 +116,12 @@ body.mm-main-page .mm-tales__bottle {
 body.mm-main-page .mm-tales__bottle:nth-child(2),
 body.mm-main-page .mm-tales__bottle:nth-child(3) {
     width: 29%;
-    max-width: 200px;
+    max-width: 235px;
     position: relative;
     z-index: 1;
 }
 body.mm-main-page .mm-tales__single {
-    width: 120px;
+    width: clamp(120px, 10vw, 180px);
     height: auto;
     margin-bottom: 24px;
     filter: drop-shadow(18px 8px 10px rgba(0, 60, 110, .28));
@@ -128,16 +129,25 @@ body.mm-main-page .mm-tales__single {
 
 body.mm-main-page .mm-tales__name { margin: 20px 0 0; font-size: 26px; color: #151f6d; text-transform: none; }
 body.mm-main-page .mm-tales__tile p {
-    max-width: 44ch;
+    max-width: 58ch;
     margin: 10px 0 0;
-    font-size: 16px;
+    font-size: clamp(16px, 1.1vw, 18px);
     font-weight: 500;
     line-height: 1.55;
     color: #0b1245;
 }
 
+/* Latest news: same width as the tiles above it, same radius, same gap */
+body.mm-main-page .mm-home .mm-section { padding: 0; margin: 0 0 var(--mm-home-gap); }
+body.mm-main-page .mm-home .mm-news {
+    max-width: none;
+    padding: clamp(24px, 2.4vw, 40px) clamp(24px, 3vw, 48px);
+    border-radius: var(--mm-home-radius, 32px);
+}
+
 @media (max-width: 860px) {
-    body.mm-main-page .mm-tales { margin: 40px auto; gap: 16px; }
+    body.mm-main-page .mm-tales { gap: 16px; }
+    .mm-tales__art { flex: 0 0 auto; }
     .mm-tales__story,
     .mm-tales__tile--hero,
     .mm-tales__tile--half { grid-column: 1 / -1; }

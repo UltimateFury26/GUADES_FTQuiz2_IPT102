@@ -18,10 +18,11 @@ body.mm-main-page .mm-chew {
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: clamp(560px, 66vw, 830px);
-    /* full width of the window, whatever the parent's padding is */
-    margin: 0 calc(50% - 50vw);
-    padding: 80px 20px;
+    min-height: clamp(520px, 40vw, 700px);
+    /* same width and corner radius as the hero card above it, with an even gap between the two */
+    margin: var(--mm-home-gap) 0 0;
+    padding: 64px 20px;
+    border-radius: var(--mm-home-radius);
     background: #e5e5e5;
     scroll-margin-top: 100px;
 }
@@ -30,7 +31,7 @@ body.mm-main-page .mm-chew {
 
 body.mm-main-page .mm-chew__bottle {
     position: absolute;
-    width: clamp(70px, 9.5vw, 140px);
+    width: clamp(70px, 9vw, 170px);
     height: auto;
     transform: translate(-50%, -50%) rotate(-40deg);
     filter: drop-shadow(8px 10px 10px rgba(0, 0, 0, .15));
@@ -44,8 +45,8 @@ body.mm-main-page .mm-chew__bottle {
 .mm-chew__bottle--7 { left: 92%; top: 83%; }
 
 .mm-chew__panel {
-    width: min(965px, 100%);
-    padding: 76px 24px 100px;
+    width: min(980px, 100%);
+    padding: 68px 24px 80px;
     background: rgba(255, 255, 255, .86);
     text-align: center;
 }
@@ -92,6 +93,3 @@ body.mm-main-page a.mm-chew__btn:focus-visible { outline: 3px solid #00b5e2; out
     .mm-chew__panel { padding: 44px 16px 48px; }
     .mm-chew__bottle--4, .mm-chew__bottle--5 { opacity: .5; }
 }
-
-/* 100vw includes the Windows scrollbar: stop it causing sideways scrolling. */
-body.mm-main-page .site-body:has(.mm-chew) { overflow-x: clip; }

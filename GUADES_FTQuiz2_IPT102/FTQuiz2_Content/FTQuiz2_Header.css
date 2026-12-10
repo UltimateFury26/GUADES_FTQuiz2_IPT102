@@ -57,10 +57,14 @@ body.mm-main-page .mm-header.is-scrolled {
     background: #fff;
     box-shadow: 0 2px 10px rgba(0, 0, 0, .08);
 }
+/* Full width: logo sits on the left gutter, account pill on the right gutter. The gutter is the same
+   --mg-gutter the hero, tiles and footer use, so every edge on the page lines up. */
 body.mm-main-page .mm-header__inner {
-    max-width: 1280px;
+    width: 100%;
+    max-width: none;
+    margin: 0;
     gap: 0;
-    padding-inline: clamp(18px, 4vw, 48px);
+    padding-inline: var(--mg-gutter);
 }
 
 /* ----------------------------------------------------------------- Logo */
