@@ -8,7 +8,8 @@
 
     string media = Url.Content("~/FTQuiz2_Media/Story/");
     string chew = Url.Content("~/FTQuiz2_Media/Chew/");
-    string[] lineup = { "cotton-candy", "bubblegum", "lychee", "strawberry", "mango" };
+    // Whole-bottle pictures only. Lychee and mango come from Chew/ (the old Story/ ones were cut off).
+    string[] lineup = { "Story/cotton-candy", "Story/bubblegum", "Chew/chew-lychee", "Story/strawberry", "Chew/chew-mango" };
 }
 
 <div class="mm-ab">
@@ -167,7 +168,7 @@
         <div class="mm-ab-lineup" aria-hidden="true">
             @foreach (string flavor in lineup)
             {
-                <img src="@(media + flavor).png" alt="" loading="lazy" />
+                <img src="@(Url.Content("~/FTQuiz2_Media/") + flavor).png" alt="" loading="lazy" />
             }
         </div>
     </section>

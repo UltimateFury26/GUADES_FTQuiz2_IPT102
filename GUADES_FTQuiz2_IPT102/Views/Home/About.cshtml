@@ -8,7 +8,8 @@
     ViewBag.Title = "Our Story";
 
     string media = Url.Content("~/FTQuiz2_Media/Story/");
-    string[] parade = { "cotton-candy", "bubblegum", "lychee", "strawberry", "mango", "peach", "pineapple", "blackcurrant", "yogurt", "orange", "apple", "guava" };
+    // Whole-bottle pictures only. Story/ holds the 320 ML cut-outs; Chew/ the larger lychee, mango and melon.
+    string[] parade = { "Story/cotton-candy", "Story/bubblegum", "Chew/chew-lychee", "Story/strawberry", "Chew/chew-mango", "Story/peach", "Story/pineapple", "Story/blackcurrant", "Story/yogurt", "Story/orange", "Story/apple", "Story/guava", "Chew/chew-melon" };
 }
 
 <div class="mm-os">
@@ -118,7 +119,7 @@
                     <div class="mm-os-parade__set">
                         @foreach (string flavor in parade)
                         {
-                            <img src="@(media + flavor).png" alt="" loading="lazy" />
+                            <img src="@(Url.Content("~/FTQuiz2_Media/") + flavor).png" alt="" loading="lazy" />
                         }
                     </div>
                 }
