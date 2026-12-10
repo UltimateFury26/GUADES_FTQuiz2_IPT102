@@ -42,10 +42,9 @@
         </nav>
 
         <details class="account-menu" id="accountMenu">
-            <summary class="account-toggle" aria-label="@("Account menu: " + Model.AccountName)">
-                <span class="account-initial" aria-hidden="true">@Model.AccountInitial</span>
-                <span class="account-name">@Model.AccountName</span>
-                <svg class="icon account-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" /></svg>
+            <summary class="account-toggle" aria-label="@("Account menu: " + Model.AccountName)" title="@Model.AccountName">
+                @* Icon only, like mogumogu.com. The name stays in the aria-label, the tooltip and the dropdown. *@
+                <svg class="account-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4.5 20.5v-1.2a5.8 5.8 0 0 1 5.8-5.8h3.4a5.8 5.8 0 0 1 5.8 5.8v1.2" /></svg>
             </summary>
             <div class="account-dropdown">
                 <p class="account-role">Signed in as @Model.AccountName (@Model.AccountRole)</p>

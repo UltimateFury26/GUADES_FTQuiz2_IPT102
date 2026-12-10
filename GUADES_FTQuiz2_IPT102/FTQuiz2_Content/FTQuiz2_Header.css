@@ -9,23 +9,42 @@
      - Clean white bar, full-size logo on the left, nav pushed to the right
      - Open Sans nav links: title case, grey, sky-blue active link, no pills
      - Simple dropdowns with a blue top rule (the Divi look of the reference)
-     - A neater account pill: avatar, name, caret, divider before it
+     - Account menu is a plain person icon (like mogumogu.com); name lives in the tooltip and dropdown
    ========================================================================== */
 
-/* Shared: the caret inside the account pill exists on every page, so it is
-   sized here without the main-page scope (otherwise an unsized SVG can blow up). */
-.mm-header .account-caret {
-    width: 14px;
-    height: 14px;
+/* Shared by every page: the account menu is just an outline person icon.
+   Sized here without the main-page scope (otherwise an unsized SVG can blow up). */
+.mm-header .account-menu .account-icon {
+    width: 26px;
+    height: 26px;
     flex: 0 0 auto;
     fill: none;
     stroke: currentColor;
-    stroke-width: 2;
+    stroke-width: 1.7;
     stroke-linecap: round;
     stroke-linejoin: round;
-    transition: transform .2s ease;
 }
-.mm-header .account-menu[open] .account-caret { transform: rotate(180deg); }
+.mm-header .account-menu .account-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow: none;
+    color: #151f6d;
+    cursor: pointer;
+    list-style: none;
+    transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+.mm-header .account-menu .account-toggle::-webkit-details-marker { display: none; }
+.mm-header .account-menu .account-toggle:hover,
+.mm-header .account-menu[open] .account-toggle { background: rgba(46, 163, 242, .12); color: #1f8fd6; }
+.mm-header .account-menu .account-toggle:active { transform: scale(.94); }
+.mm-header .account-menu .account-toggle:focus-visible { outline: 2px solid #2ea3f2; outline-offset: 2px; }
 
 /* --------------------------------------------------------------- Tokens */
 body.mm-main-page {
@@ -173,70 +192,14 @@ body.mm-main-page .mm-header .account-role {
     color: #8a8f99;
 }
 
-/* --------------------------------------------------------- Account pill */
+/* ------------------------------------------------------- Account icon */
 body.mm-main-page .mm-header .account-menu {
     position: relative;
     display: flex;
     align-items: center;
     flex: 0 0 auto;
-    margin-left: 18px;
-    padding-left: 18px;
-}
-body.mm-main-page .mm-header .account-menu::before {   /* thin divider between nav and pill */
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 50%;
-    width: 1px;
-    height: 26px;
-    transform: translateY(-50%);
-    background: var(--hd-line);
-}
-body.mm-main-page .mm-header .account-toggle {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    height: 42px;
-    padding: 4px 12px 4px 4px;
-    border: 1px solid var(--hd-line);
-    border-radius: 999px;
-    background: #fff;
-    box-shadow: 0 1px 2px rgba(16, 29, 104, .06);
-    color: #9aa1ad;
-    transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
-}
-body.mm-main-page .mm-header .account-toggle:hover,
-body.mm-main-page .mm-header .account-menu[open] .account-toggle {
-    border-color: rgba(46, 163, 242, .55);
-    background: #f7fbfe;
-    box-shadow: 0 2px 8px rgba(46, 163, 242, .15);
-}
-body.mm-main-page .mm-header .account-toggle:focus-visible {
-    outline: 2px solid var(--hd-accent);
-    outline-offset: 2px;
-}
-body.mm-main-page .mm-header .account-initial {
-    width: 32px;
-    height: 32px;
-    flex: 0 0 auto;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--hd-accent), var(--hd-accent-deep));
-    color: #fff;
-    font-family: var(--hd-font);
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 1;
-    text-transform: uppercase;
-}
-body.mm-main-page .mm-header .account-name {
-    max-width: 140px;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    font-family: var(--hd-font);
-    font-size: 14px;
-    font-weight: 600;
-    color: #444;
+    margin-left: 10px;
+    padding-left: 0;
 }
 body.mm-main-page .mm-header .account-dropdown {
     right: 0;
@@ -262,7 +225,6 @@ body.mm-main-page .mm-header .account-dropdown {
         margin-left: auto;
         padding-left: 0;
     }
-    body.mm-main-page .mm-header .account-menu::before { display: none; }
     body.mm-main-page .mm-nav-toggle {
         margin-left: 10px;
         border: 1px solid var(--hd-line);
@@ -298,11 +260,6 @@ body.mm-main-page .mm-header .account-dropdown {
         border: 0;
         box-shadow: none;
     }
-}
-
-@media (max-width: 520px) {
-    body.mm-main-page .mm-header .account-name { display: none; }
-    body.mm-main-page .mm-header .account-toggle { padding-right: 8px; gap: 6px; }
 }
 
 /* ------------------------------------------------------- Moving banner */
