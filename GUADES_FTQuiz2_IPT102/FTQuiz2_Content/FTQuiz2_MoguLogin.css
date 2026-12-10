@@ -173,7 +173,6 @@ body.mm-login .auth-form .form-input:-webkit-autofill:focus {
     border-radius: 8px;
     background-color: #fff;
     color: var(--lg-navy);
-    -webkit-text-fill-color: var(--lg-navy);
     font-family: "Jost", "Nunito", "Segoe UI", Arial, sans-serif !important;
     font-size: 16px;
     font-weight: 600;
@@ -188,7 +187,9 @@ body.mm-login .auth-form input[type="password"].form-input:not(:placeholder-show
     font-size: 18px;
     letter-spacing: .14em;
 }
-body.mm-login .auth-form .form-input::placeholder { color: var(--lg-placeholder); font-family: "Jost", "Nunito", sans-serif; font-size: 16px; letter-spacing: 0; font-weight: 600; opacity: 1; }
+body.mm-login .auth-form .form-input:-webkit-autofill { -webkit-text-fill-color: var(--lg-navy); }
+body.mm-login .auth-form .form-input::placeholder {
+    -webkit-text-fill-color: var(--lg-placeholder); color: var(--lg-placeholder); font-family: "Jost", "Nunito", sans-serif; font-size: 16px; letter-spacing: 0; font-weight: 600; opacity: 1; }
 body.mm-login .auth-form .form-input:focus {
     border-color: var(--lg-cyan);
     box-shadow: 0 0 0 3px rgba(0, 181, 226, .18);
@@ -259,3 +260,40 @@ body.mm-login :where(a, button, input):focus-visible { outline: 3px solid rgba(0
 @media (prefers-reduced-motion: reduce) {
     body.mm-login .login-bg__blob, body.mm-login .login-bg__dot, body.mm-login .login-logo, body.mm-login .login-card { animation: none !important; }
 }
+
+/* ============================================================================
+   SIGN UP (body.mm-signup) - same look as Login, left-aligned form like mogumogu.com/signup
+   ========================================================================== */
+body.mm-signup .auth-card.login-card { width: min(100%, 540px); padding: 40px clamp(20px, 7vw, 64px) 32px; }
+body.mm-signup .auth-title { margin-bottom: 22px; }
+body.mm-signup .auth-form { gap: 14px; }
+body.mm-signup .signup-section {
+    margin: 10px 0 -2px;
+    color: var(--lg-navy);
+    font-family: "Jost", "Nunito", sans-serif;
+    font-size: 16px; font-weight: 700; line-height: 1.2; text-align: left;
+    text-transform: none; letter-spacing: 0;
+}
+body.mm-signup .signup-section:first-of-type { margin-top: 0; }
+
+/* strength bar + checklist */
+body.mm-signup .pwd-strength { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+body.mm-signup .pwd-strength-track { flex: 1 1 auto; height: 6px; border-radius: 999px; background: #e6e8f3; overflow: hidden; }
+body.mm-signup .pwd-strength-fill { border-radius: 999px; }
+body.mm-signup .pwd-strength-label { min-width: 70px; text-align: right; color: var(--lg-navy); font-size: 12px; font-weight: 700; }
+body.mm-signup .pwd-rules-title { margin: 12px 0 2px; color: var(--lg-navy); font-size: 12px; font-weight: 700; }
+body.mm-signup .pwd-rules { display: block; margin: 0; padding: 0; list-style: none; }
+body.mm-signup .pwd-rules li {
+    display: block; margin: 0; padding: 0;
+    color: #d6264f; font-size: 12px; font-weight: 600; line-height: 1.55;
+}
+body.mm-signup .pwd-rules li::before,
+body.mm-signup .pwd-rules li::after { content: none !important; display: none !important; }
+body.mm-signup .pwd-rules li.is-met { color: #1e8a4a; font-weight: 700; }
+body.mm-signup .pwd-match-note { margin: 6px 0 0; font-size: 12px; font-weight: 700; }
+body.mm-signup .pwd-match-note.is-ok { color: #1e8a4a; }
+body.mm-signup .pwd-match-note.is-bad { color: #d6264f; }
+body.mm-signup .pwd-caps { right: 52px; }
+
+body.mm-signup .auth-submit { margin-top: 10px; }
+body.mm-signup .auth-foot { margin-top: 22px; }
