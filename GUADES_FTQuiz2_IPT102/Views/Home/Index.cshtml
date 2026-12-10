@@ -14,6 +14,10 @@
         <span class="mm-hero__blob mm-hero__blob--2"></span>
         <span class="mm-hero__blob mm-hero__blob--3"></span>
         <span class="mm-hero__blob mm-hero__blob--4"></span>
+        @* Moving light flare (after mogumogu.com): a soft glow drifting across the stage and two light beams sweeping through it. *@
+        <span class="mm-hero__flare mm-hero__flare--glow"></span>
+        <span class="mm-hero__flare mm-hero__flare--beam"></span>
+        <span class="mm-hero__flare mm-hero__flare--beam mm-hero__flare--beam2"></span>
         <span class="mm-hero__deco mm-hero__deco--frame"></span>
         <span class="mm-hero__deco mm-hero__deco--cyan"></span>
         <span class="mm-hero__deco mm-hero__deco--cube1"></span>
@@ -40,11 +44,6 @@
                 <a class="pill-btn pill-btn-primary" href="@Url.Action("Index", "FTQuiz2_Products")">See our products</a>
                 <a class="pill-btn pill-btn-secondary" href="#our-story">Our story</a>
             </div>
-            <ul class="mm-hero__facts">
-                <li>Real nata de coco</li>
-                <li>Six fruity flavours</li>
-                <li>Bottled in Manila</li>
-            </ul>
         </div>
 
         @if (Model.HeroUrl.Length > 0)
@@ -62,6 +61,13 @@
                 <span class="mm-bubble mm-bubble--sm"></span>
             </div>
         }
+
+        @* Three short facts, spread across the full width under both columns. *@
+        <ul class="mm-hero__facts">
+            <li>Real nata de coco</li>
+            <li>Six fruity flavours</li>
+            <li>Bottled in Manila</li>
+        </ul>
 
     </div>
 </section>

@@ -248,8 +248,147 @@ body.mm-main-page .mm-hero--blue .mm-hero__visual img {
 @media (prefers-reduced-motion: reduce) {
     .mm-hero__blob,
     .mm-hero__deco,
+    .mm-hero__flare,
+    body.mm-main-page .mm-hero--blue .mm-hero__visual,
     .mm-hero__dot { animation: none; }
     .mm-hero__dot { display: none; }
+}
+
+/* ================================================================ LAYOUT (neater, balanced)
+   Two even columns with both blocks centred on the same line, then one strip of three facts
+   spread across the whole width, so nothing is piled up on the left. */
+body.mm-main-page .mm-hero--blue .mm-hero__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+    grid-template-areas:
+        "text visual"
+        "facts facts";
+    align-items: center;
+    column-gap: clamp(28px, 4.5vw, 72px);
+    row-gap: clamp(26px, 3vw, 44px);
+    padding: clamp(36px, 4.4vw, 64px) clamp(28px, 4.5vw, 72px) clamp(22px, 2.6vw, 34px);
+}
+body.mm-main-page .mm-hero--blue .mm-hero__text {
+    grid-area: text;
+    max-width: 560px;
+    justify-self: start;
+}
+body.mm-main-page .mm-hero--blue .mm-hero__visual { grid-area: visual; }
+body.mm-main-page .mm-hero--blue .mm-hero__eyebrow { margin-bottom: clamp(14px, 1.6vw, 22px); }
+body.mm-main-page .mm-hero--blue .mm-hero__title {
+    margin: 0 0 clamp(14px, 1.6vw, 22px);
+    font-size: clamp(38px, 4.5vw, 66px);
+    line-height: 1.02;
+}
+body.mm-main-page .mm-hero--blue .mm-hero__lead {
+    max-width: 44ch;
+    margin: 0 0 clamp(22px, 2.4vw, 32px);
+    font-size: clamp(15px, 1.25vw, 18px);
+    line-height: 1.6;
+}
+body.mm-main-page .mm-hero--blue .mm-hero__actions { gap: 16px; }
+
+/* picture: soft glass rim, gentle float, glow behind it */
+body.mm-main-page .mm-hero--blue .mm-hero__visual { position: relative; animation: mmHeroCard 9s ease-in-out infinite alternate; }
+body.mm-main-page .mm-hero--blue .mm-hero__visual::before {
+    content: "";
+    position: absolute;
+    inset: -7% -5%;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(110, 190, 255, .38), rgba(110, 190, 255, 0));
+    pointer-events: none;
+}
+body.mm-main-page .mm-hero--blue .mm-hero__visual img {
+    border-radius: 26px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .35), 0 0 0 8px rgba(255, 255, 255, .08);
+}
+body.mm-main-page .mm-hero--blue .mm-hero__sticker { z-index: 3; }
+@keyframes mmHeroCard { from { transform: translateY(0); } to { transform: translateY(-8px); } }
+
+/* facts strip */
+body.mm-main-page .mm-hero--blue .mm-hero__facts {
+    grid-area: facts;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    margin: 0;
+    padding: 18px 0 0;
+    border-top: 1px solid rgba(255, 255, 255, .22);
+}
+body.mm-main-page .mm-hero--blue .mm-hero__facts li {
+    justify-content: center;
+    padding: 4px 12px;
+    font-size: 12px;
+    text-align: center;
+}
+body.mm-main-page .mm-hero--blue .mm-hero__facts li + li { border-left: 1px solid rgba(255, 255, 255, .22); }
+
+/* keep the small white cube clear of the facts strip */
+.mm-hero__deco--cube2 { bottom: auto; top: 66%; left: 41%; }
+
+/* ================================================================ LIGHT FLARE (after mogumogu.com)
+   Glow: a big soft light drifting across the stage with a thin horizontal streak through it.
+   Beams: two slanted bands of light that sweep left to right, then rest. */
+.mm-hero__flare { position: absolute; display: block; pointer-events: none; mix-blend-mode: screen; will-change: transform; }
+
+.mm-hero__flare--glow {
+    width: 46vw; height: 46vw; max-width: 880px; max-height: 880px;
+    left: 4%; top: -22%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, .5) 0%, rgba(150, 205, 255, .3) 14%, rgba(90, 130, 255, .14) 34%, rgba(90, 130, 255, 0) 62%);
+    animation: mmHeroGlow 16s ease-in-out infinite alternate;
+}
+.mm-hero__flare--glow::after {              /* thin anamorphic streak through the glow */
+    content: "";
+    position: absolute;
+    left: -30%; right: -30%; top: 50%;
+    height: 3px;
+    transform: translateY(-50%);
+    border-radius: 3px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .6) 50%, rgba(255, 255, 255, 0));
+    filter: blur(2px);
+}
+@keyframes mmHeroGlow {
+    0%   { transform: translate(0, 0) scale(.9); opacity: .55; }
+    50%  { transform: translate(52vw, 12%) scale(1.08); opacity: .9; }
+    100% { transform: translate(18vw, 46%) scale(.95); opacity: .6; }
+}
+
+.mm-hero__flare--beam {
+    top: -30%; bottom: -30%; left: 0;
+    width: 15%;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .17) 50%, rgba(255, 255, 255, 0));
+    filter: blur(10px);
+    transform: translateX(-150%) skewX(-22deg);
+    animation: mmHeroBeam 11s ease-in-out infinite;
+}
+.mm-hero__flare--beam2 {
+    width: 6%;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .22) 50%, rgba(255, 255, 255, 0));
+    animation-delay: .5s;
+}
+@keyframes mmHeroBeam {
+    0%, 22% { transform: translateX(-150%) skewX(-22deg); opacity: 0; }
+    30%     { opacity: 1; }
+    72%     { opacity: 1; }
+    80%, 100% { transform: translateX(780%) skewX(-22deg); opacity: 0; }
+}
+
+/* ------------------------------------------------------------ responsive */
+@media (max-width: 900px) {
+    body.mm-main-page .mm-hero--blue .mm-hero__inner {
+        grid-template-columns: 1fr;
+        grid-template-areas: "text" "visual" "facts";
+        text-align: center;
+    }
+    body.mm-main-page .mm-hero--blue .mm-hero__text { max-width: 600px; justify-self: center; }
+    body.mm-main-page .mm-hero--blue .mm-hero__lead { margin-inline: auto; }
+    body.mm-main-page .mm-hero--blue .mm-hero__actions { justify-content: center; }
+}
+@media (max-width: 560px) {
+    body.mm-main-page .mm-hero--blue .mm-hero__facts { grid-template-columns: 1fr; gap: 6px; }
+    body.mm-main-page .mm-hero--blue .mm-hero__facts li + li { border-left: 0; }
+    .mm-hero__flare--glow { width: 90vw; height: 90vw; }
 }
 
 /* Shared home-page rhythm. The hero, the "You gotta chew" banner, the story tiles and the news card
