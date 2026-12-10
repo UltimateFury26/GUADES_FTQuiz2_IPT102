@@ -14,30 +14,48 @@
 
 <div class="mm-ab">
 
-    @* 1. Blue opener: tilted title, tagline and the hero picture *@
+    @* 1. Blue opener: full-width split hero. Left: pill label, big title, tagline, fact chips and two buttons.
+       Right: the hero picture in a tilted navy-outlined frame with a spinning sticker, a bottle popping out of the
+       corner and floating nata de coco cubes. Background: dot grid, dashed rings and bubbles (same as Our Story). *@
     <section class="mm-ab-hero" aria-labelledby="aboutusTitle">
+        <span class="mm-ab-hero__ring mm-ab-hero__ring--a" aria-hidden="true"></span>
+        <span class="mm-ab-hero__ring mm-ab-hero__ring--b" aria-hidden="true"></span>
+        <span class="mm-ab-hero__bubble mm-ab-hero__bubble--a" aria-hidden="true"></span>
+        <span class="mm-ab-hero__bubble mm-ab-hero__bubble--b" aria-hidden="true"></span>
         <div class="mm-ab-hero__copy">
-            <p class="mm-ab-eyebrow">The people and company behind the brand</p>
+            <p class="mm-ab-pill">The people and company behind the brand</p>
             <h1 class="mm-ab-tilt" id="aboutusTitle">About<br />@Model.BusinessName</h1>
             @if (Model.Tagline.Length > 0)
             {
                 <p class="mm-ab-hero__tagline">@Model.Tagline</p>
             }
-            <a class="mm-ab-btn" href="#aboutus-contact">Get in touch</a>
+            <ul class="mm-ab-hero__facts">
+                <li><strong>2001</strong><span>first sip</span></li>
+                <li><strong>90+</strong><span>countries</span></li>
+                <li><strong>Real</strong><span>nata de coco</span></li>
+            </ul>
+            <div class="mm-ab-hero__actions">
+                <a class="mm-ab-hero__btn" href="#aboutus-contact">Get in touch <span aria-hidden="true">&rarr;</span></a>
+                <a class="mm-ab-hero__btn mm-ab-hero__btn--ghost" href="@Url.Action("Index", "FTQuiz2_Products")">See the flavors</a>
+            </div>
         </div>
         <div class="mm-ab-hero__visual">
+            <span class="mm-ab-hero__cube mm-ab-hero__cube--a" aria-hidden="true"></span>
+            <span class="mm-ab-hero__cube mm-ab-hero__cube--b" aria-hidden="true"></span>
             @if (Model.HeroImageUrl.Length > 0)
             {
                 <div class="mm-ab-frame"><img src="@Model.HeroImageUrl" alt="Mogu Mogu drinks" decoding="async" /></div>
             }
             else
             {
-                <div class="mm-ab-hero__bottles" aria-hidden="true">
+                <div class="mm-ab-frame mm-ab-frame--bottles" aria-hidden="true">
                     <img src="@(chew)chew-melon.png" alt="" />
                     <img src="@(chew)chew-lychee.png" alt="" />
                     <img src="@(chew)chew-mango.png" alt="" />
                 </div>
             }
+            <span class="mm-ab-hero__sticker" aria-hidden="true"><span>You gotta chew!</span></span>
+            <img class="mm-ab-hero__pop" src="@(media)strawberry.png" alt="" aria-hidden="true" />
         </div>
     </section>
 
