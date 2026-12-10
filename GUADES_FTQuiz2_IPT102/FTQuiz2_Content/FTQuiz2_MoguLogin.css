@@ -7,7 +7,7 @@
     font-family: "Jost";
     font-style: normal;
     font-weight: 100 900;
-    font-display: swap;
+    font-display: block;
     src: url("../FTQuiz2_Media/Fonts/jost-variable.woff2") format("woff2");
 }
 
@@ -36,23 +36,23 @@ body.mm-login .login-bg {
 body.mm-login .login-bg__blob {
     position: absolute;
     border-radius: 50%;
-    filter: blur(70px);
-    opacity: .75;
+    filter: blur(90px);
+    opacity: .95;
     will-change: transform;
 }
 body.mm-login .login-bg__blob--1 {
-    width: 46vw; height: 46vw; left: -14vw; bottom: -16vw;
-    background: radial-gradient(circle, #5a2d8c 0%, rgba(90,45,140,0) 70%);
+    width: 56vw; height: 56vw; left: -14vw; bottom: -16vw;
+    background: radial-gradient(circle, #6a34a0 0%, rgba(90,45,140,0) 72%);
     animation: mmLoginDrift1 18s ease-in-out infinite alternate;
 }
 body.mm-login .login-bg__blob--2 {
-    width: 40vw; height: 40vw; right: -12vw; top: -10vw;
-    background: radial-gradient(circle, #4a5fc4 0%, rgba(74,95,196,0) 70%);
+    width: 50vw; height: 50vw; right: -12vw; top: -10vw;
+    background: radial-gradient(circle, #5a70d8 0%, rgba(74,95,196,0) 70%);
     animation: mmLoginDrift2 22s ease-in-out infinite alternate;
 }
 body.mm-login .login-bg__blob--3 {
-    width: 34vw; height: 34vw; right: -8vw; bottom: 6vw;
-    background: radial-gradient(circle, #3f57b8 0%, rgba(63,87,184,0) 70%);
+    width: 44vw; height: 44vw; right: -8vw; bottom: 6vw;
+    background: radial-gradient(circle, #4d66cc 0%, rgba(63,87,184,0) 70%);
     animation: mmLoginDrift3 26s ease-in-out infinite alternate;
 }
 body.mm-login .login-bg__blob--4 {
@@ -71,20 +71,21 @@ body.mm-login .login-bg__blob--4 {
 body.mm-login .login-bg__dot {
     position: absolute;
     left: var(--x);
-    bottom: -90px;
+    bottom: -120px;
     width: var(--s);
     height: var(--s);
     border-radius: 50%;
-    background: rgba(255, 255, 255, .55);
-    box-shadow: 0 0 12px rgba(150, 190, 255, .55);
+    background: rgba(255, 255, 255, .5);
+    filter: blur(2px);
     opacity: 0;
     animation: mmLoginRise2 var(--d) linear var(--t) infinite;
     will-change: transform, opacity;
 }
 body.mm-login .login-bg__dot--bokeh {
-    background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.28), rgba(120,170,255,.10) 60%, rgba(120,170,255,0) 72%);
-    border: 1px solid rgba(255, 255, 255, .22);
-    box-shadow: none;
+    width: calc(var(--s) * 1.6);
+    height: calc(var(--s) * 1.6);
+    background: radial-gradient(circle, rgba(170,200,255,.45) 0%, rgba(120,160,255,.18) 55%, rgba(120,160,255,0) 72%);
+    filter: blur(6px);
 }
 @keyframes mmLoginRise2 {
     0%   { transform: translate3d(0, 0, 0); opacity: 0; }
@@ -156,30 +157,45 @@ body.mm-login .sr-only {
 /* ------------------------------------------------ inputs */
 body.mm-login .auth-form { display: grid; gap: 20px; text-align: left; }
 body.mm-login .auth-form .form-field { margin: 0; }
-body.mm-login .auth-form .form-input {
+body.mm-login .auth-form .form-input,
+body.mm-login .auth-form .form-input:-webkit-autofill,
+body.mm-login .auth-form .form-input:-webkit-autofill:hover,
+body.mm-login .auth-form .form-input:-webkit-autofill:focus {
     display: block;
     width: 100%;
-    min-height: 46px;
-    padding: 10px 16px;
+    height: 50px;
+    min-height: 50px;
+    margin: 0;
+    padding: 0 16px;
     box-sizing: border-box;
     border: 1px solid var(--lg-line);
     border-radius: 8px;
-    background: #fff;
+    background-color: #fff;
     color: var(--lg-navy);
-    font-family: inherit;
+    -webkit-text-fill-color: var(--lg-navy);
+    font-family: "Jost", "Nunito", "Segoe UI", Arial, sans-serif !important;
     font-size: 16px;
     font-weight: 600;
+    line-height: normal;
     box-shadow: none;
+    -webkit-box-shadow: 0 0 0 1000px #fff inset;
     transition: border-color .2s, box-shadow .2s;
 }
-body.mm-login .auth-form .form-input::placeholder { color: var(--lg-placeholder); font-weight: 600; opacity: 1; }
+/* password bullets sit high in Jost; use a neutral face for the dots only, keep Jost for the placeholder */
+body.mm-login .auth-form input[type="password"].form-input:not(:placeholder-shown) {
+    font-family: Arial, "Segoe UI", sans-serif !important;
+    font-size: 18px;
+    letter-spacing: .14em;
+}
+body.mm-login .auth-form .form-input::placeholder { color: var(--lg-placeholder); font-family: "Jost", "Nunito", sans-serif; font-size: 16px; letter-spacing: 0; font-weight: 600; opacity: 1; }
 body.mm-login .auth-form .form-input:focus {
     border-color: var(--lg-cyan);
     box-shadow: 0 0 0 3px rgba(0, 181, 226, .18);
+    -webkit-box-shadow: 0 0 0 1000px #fff inset, 0 0 0 3px rgba(0, 181, 226, .18);
     outline: 0;
 }
 body.mm-login .password-field { position: relative; }
-body.mm-login .password-field .form-input { padding-right: 52px; }
+body.mm-login .password-field .form-input { padding-right: 52px !important; }
 body.mm-login .password-toggle {
     position: absolute; top: 50%; bottom: auto; right: 6px; left: auto;
     width: 40px; height: 40px; margin: 0; padding: 0;
@@ -216,20 +232,7 @@ body.mm-login .auth-submit {
 body.mm-login .auth-submit:hover { background: #00a3cd; transform: translateY(-2px); box-shadow: 0 12px 22px rgba(0, 181, 226, .42); }
 body.mm-login .auth-submit:active { transform: translateY(0); }
 
-/* ------------------------------------------------ social + sign up */
-body.mm-login .login-or { margin: 26px 0 14px; color: var(--lg-navy); font-size: 16px; font-weight: 600; }
-body.mm-login .login-social { display: flex; justify-content: center; gap: 12px; }
-body.mm-login .login-social__btn {
-    width: 38px; height: 38px; border-radius: 50%;
-    display: grid; place-items: center;
-    color: #fff; font-size: 17px; font-weight: 700; line-height: 1;
-    user-select: none;
-}
-body.mm-login .login-social__btn--google { background: #ea4335; }
-body.mm-login .login-social__btn--facebook { background: #1877f2; font-size: 20px; }
-body.mm-login .login-social__btn--x { background: #000; }
-body.mm-login .login-social__btn svg { width: 16px; height: 16px; fill: #fff; }
-
+/* ------------------------------------------------ sign up */
 body.mm-login .auth-foot {
     margin: 28px 0 0; padding: 0; border: 0;
     color: var(--lg-navy); font-size: 16px; font-weight: 600; line-height: 1.5; text-align: center;
