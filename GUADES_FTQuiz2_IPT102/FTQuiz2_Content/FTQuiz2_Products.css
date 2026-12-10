@@ -219,3 +219,80 @@
     .mm-pcard__panel,
     .mm-pcard__btn { transition: none; }
 }
+
+
+/* ============================================================================
+   Top banner (mogumogu.com/products hero): blue gradient, intro text, "Pick your flavor" and a bottle row
+   ========================================================================== */
+.mm-pbanner {
+    position: relative;
+    overflow: hidden;
+    margin: 0 0 clamp(26px, 3.5vw, 46px);
+    padding: clamp(26px, 3.5vw, 44px) clamp(16px, 4vw, 56px) 0;
+    background: linear-gradient(120deg, #55c4f4 0%, #1fa4df 55%, #0b8fd0 100%);
+    color: #fff;
+    text-align: center;
+}
+.mm-pbanner__intro { text-align: left; max-width: 1240px; margin: 0 auto; }
+.mm-pbanner__eyebrow {
+    margin: 0 0 6px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+.mm-pbanner__title {
+    margin: 0;
+    font-family: var(--mg-font-display);
+    font-size: clamp(30px, 4.4vw, 56px);
+    line-height: 1;
+    text-transform: uppercase;
+    color: #fff;
+    transform: rotate(-2deg);
+    transform-origin: left center;
+    text-shadow: 3px 3px 0 rgba(21, 31, 109, .25);
+}
+.mm-pbanner__sub { margin: 12px 0 0; font-size: clamp(13px, 1.3vw, 16px); font-weight: 600; }
+.mm-pbanner__pick {
+    margin: clamp(-30px, -2vw, -10px) 0 0;
+    font-family: var(--mg-font-display);
+    font-size: clamp(22px, 3vw, 38px);
+    line-height: 1;
+    text-transform: uppercase;
+    color: #17216c;
+}
+.mm-pbanner__row {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: clamp(8px, 1.4vw, 20px);
+    max-width: 1240px;
+    margin: clamp(14px, 2vw, 24px) auto 0;
+    padding: 0 0 clamp(18px, 2.4vw, 30px);
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+.mm-pbanner__row::-webkit-scrollbar { display: none; }
+.mm-pbanner__row li { flex: 0 0 clamp(64px, 8.6vw, 104px); }
+.mm-pbanner__row a { display: block; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+.mm-pbanner__row a:hover,
+.mm-pbanner__row a:focus-visible { transform: translateY(-8px) scale(1.06); outline: none; }
+.mm-pbanner__row img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 2.4;
+    object-fit: contain;
+    mix-blend-mode: multiply;            /* the photos have a white background: let the blue show through */
+    filter: drop-shadow(0 8px 8px rgba(21, 31, 109, .25));
+}
+@media (max-width: 780px) {
+    .mm-pbanner__row { justify-content: flex-start; }
+    .mm-pbanner__intro { text-align: center; }
+    .mm-pbanner__title { transform: none; }
+    .mm-pbanner__pick { margin-top: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .mm-pbanner__row a { transition: none; }
+}
