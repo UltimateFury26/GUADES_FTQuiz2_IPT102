@@ -83,55 +83,70 @@
 
         </div>
 
-        <!-- FOOTER: sits outside .page-inner so it spans the full width of the page -->
-        <footer class="mm-footer">
-            <div class="mm-footer__brand">
-                @Html.Partial("_FTQuiz2_BrandLogo")
-                <p class="mm-footer__tagline">Nata de coco fruit drinks. Chewy little bottles of sunshine, bottled in Manila.</p>
-                <div class="mm-footer__social">
-                    <a href="@Url.Action("AboutUs", "Home")" aria-label="About Mogu Mogu">
-                        <svg data-mg-icon viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 11v6" /><path d="M12 7.5h.01" /></svg>
+        <!-- FOOTER: sits outside .page-inner so it spans the full width of the page.
+             Layout follows mogumogu.com: white logo + copy on the left, link columns on the right,
+             CONNECT row, then the small print. Styles: FTQuiz2_Content/FTQuiz2_Footer.css -->
+        <footer class="mm-footer" id="siteFooter">
+            <div class="mm-footer__inner">
+
+                <div class="mm-footer__brand">
+                    <a class="mm-footer__logo" href="@Url.Content("~/")" aria-label="Mogu Mogu home">
+                        <img src="@Url.Content("~/FTQuiz2_Media/Brand/mogu-mogu-logo-white.png")" alt="Mogu Mogu" />
                     </a>
-                    <a href="@Url.Action("Index", "FTQuiz2_Products")" aria-label="Our products">
-                        <svg data-mg-icon viewBox="0 0 24 24"><path d="M8 3h8v3l2 3v10a2 2 0 01-2 2H8a2 2 0 01-2-2V9l2-3z" /><path d="M6 12h12" /></svg>
-                    </a>
-                    <a href="@Url.Content("~/FTQuiz2_MyAccount")" aria-label="My account">
-                        <svg data-mg-icon viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4" /><path d="M5 20c0-3.6 3.1-5.6 7-5.6s7 2 7 5.6" /></svg>
-                    </a>
+                    <p class="mm-footer__copy">&copy; @DateTime.Now.Year MOGUMOGU. Academic project; brand names and images belong to their respective owners.</p>
+                    <p class="mm-footer__campaign">Chewy little bottles of sunshine</p>
+                    <p class="mm-footer__tagline">Nata de coco fruit drinks, bottled in Manila. Every bottle is filled with refreshing fruit flavours and chewy goodness. Sip, chew and have fun with Mogu Mogu today!</p>
                 </div>
+
+                <nav class="mm-footer__col" aria-label="About us">
+                    <h2>About us</h2>
+                    <ul>
+                        <li><a href="@Url.Action("Index", "FTQuiz2_Products")">Products</a></li>
+                        <li><a href="@Url.Action("About", "Home")">Our Story</a></li>
+                        <li><a href="@Url.Action("AboutUs", "Home")">About Us</a></li>
+                        <li><a href="@Url.Action("AboutUs", "Home")#aboutus-contact">Contact Us</a></li>
+                    </ul>
+                </nav>
+
+                <nav class="mm-footer__col" aria-label="Fun-filled zone">
+                    <h2>Fun-filled zone</h2>
+                    <ul>
+                        <li><a href="@Url.Content("~/")#products">#MOGUMOGU</a></li>
+                        <li><a href="@Url.Content("~/FTQuiz2_MyAccount")">My account</a></li>
+                    </ul>
+                </nav>
+
+                <div class="mm-footer__connect">
+                    <h2>Connect</h2>
+                    <div class="mm-footer__social">
+                        @if (chrome.InstagramUrl.Length > 0)
+                        {
+                            <a href="@chrome.InstagramUrl" target="_blank" rel="noopener noreferrer" aria-label="Mogu Mogu on Instagram">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="1" class="mm-fill" /></svg>
+                            </a>
+                        }
+                        @if (chrome.FacebookUrl.Length > 0)
+                        {
+                            <a href="@chrome.FacebookUrl" target="_blank" rel="noopener noreferrer" aria-label="Mogu Mogu on Facebook">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V7c0-.8.4-1.2 1.2-1.2H17V3h-2.6C11.7 3 10.5 4.6 10.5 6.8v1.7H8V11.5h2.5V21H14v-9.5h2.6l.4-3z" class="mm-fill" /></svg>
+                            </a>
+                        }
+                        @if (chrome.Email.Length > 0)
+                        {
+                            <a href="@("mailto:" + chrome.Email)" aria-label="Email Mogu Mogu">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="M4 7l8 6 8-6" /></svg>
+                            </a>
+                        }
+                    </div>
+                </div>
+
             </div>
 
-            <nav class="mm-footer__col" aria-label="Explore">
-                <h2>Explore</h2>
-                <ul>
-                    <li><a href="@Url.Content("~/")">Home</a></li>
-                    <li><a href="@Url.Action("About", "Home")">Our Story</a></li>
-                    <li><a href="@Url.Action("Index", "FTQuiz2_Products")">Products</a></li>
-                    <li><a href="@Url.Action("AboutUs", "Home")">About Us</a></li>
-                </ul>
-            </nav>
-
-            <nav class="mm-footer__col" aria-label="Products">
-                <h2>Products</h2>
-                <ul>
-                    <li><a href="@Url.Action("Index", "FTQuiz2_Products")">All flavours</a></li>
-                    <li><a href="@Url.Content("~/")#products">Featured</a></li>
-                    <li><a href="@Url.Content("~/")#our-story">Our story</a></li>
-                </ul>
-            </nav>
-
-            <nav class="mm-footer__col" aria-label="Account">
-                <h2>Account</h2>
-                <ul>
-                    <li><a href="@Url.Content("~/FTQuiz2_MyAccount")">My account</a></li>
-                    <li><a href="@Url.Action("AboutUs", "Home")">About Us / Contact</a></li>
-                </ul>
-            </nav>
-
             <div class="mm-footer__bottom">
-                <p class="mm-footer__copy">
-                    &copy; @DateTime.Now.Year Mogu Mogu. Academic project; brand names and images belong to their respective owners.
-                </p>
+                <span class="mm-footer__lang">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18" /><path d="M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z" /></svg>
+                    EN
+                </span>
                 <a class="mm-footer__top" href="#top">Back to top</a>
             </div>
         </footer>

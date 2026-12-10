@@ -1,0 +1,89 @@
+/* ==========================================================================
+   FOOTER: mogumogu.com style
+   Navy band, white wordmark logo, mogumogu.com type sizes, link columns on the right,
+   CONNECT row with round white social buttons. Loaded last in the refresh bundle so it wins the cascade.
+   ========================================================================== */
+body .mm-footer {
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: clamp(24px, 3vw, 40px) 0 0;
+    padding: clamp(36px, 5vw, 56px) var(--mg-gutter, 48px) 28px;
+    background: #151f6d !important;
+    color: #fff !important;
+    border: 0;
+    border-radius: 0;
+    font-family: "Jost", "Nunito", "Segoe UI", system-ui, sans-serif;
+}
+body .mm-footer a { color: #fff !important; text-decoration: none; }
+
+.mm-footer__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.9fr) minmax(150px, .5fr) minmax(150px, .5fr);
+    column-gap: clamp(28px, 5vw, 80px);
+    row-gap: 40px;
+    max-width: 1320px;
+    margin: 0 auto;
+}
+
+/* ---- brand column ---- */
+.mm-footer__logo { display: inline-block; }
+.mm-footer__logo img { display: block; width: clamp(180px, 18vw, 232px); height: auto; }
+.mm-footer__copy { margin: 18px 0 0; font-size: 13px; font-weight: 600; line-height: 1.5; max-width: 62ch; }
+.mm-footer__campaign { margin: 28px 0 0; font-size: 13px; font-weight: 600; }
+.mm-footer__tagline { margin: 12px 0 0; font-size: 13px; font-weight: 500; line-height: 1.6; max-width: 62ch; color: #fff; }
+
+/* ---- link columns ---- */
+.mm-footer__col h2,
+.mm-footer__connect h2 {
+    margin: 0 0 22px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: #fff;
+}
+.mm-footer__col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+body .mm-footer__col a { font-size: 14px; font-weight: 600; line-height: 1.3; transition: color .2s; }
+body .mm-footer__col a:hover,
+body .mm-footer__col a:focus-visible { color: #ffd23f !important; }
+
+/* ---- connect row (spans under the brand column like the reference) ---- */
+.mm-footer__connect { grid-column: 1 / -1; }
+.mm-footer__social { display: flex; gap: 24px; }
+body .mm-footer__social a {
+    display: grid; place-items: center;
+    width: 40px; height: 40px; border-radius: 50%;
+    background: #fff; color: #151f6d !important;
+    transition: transform .2s, background .2s;
+}
+body .mm-footer__social a:hover { background: #ffd23f; transform: translateY(-3px); }
+.mm-footer__social svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.mm-footer__social svg .mm-fill { fill: currentColor; stroke: none; }
+
+/* ---- bottom row ---- */
+.mm-footer__bottom {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    max-width: 1320px; margin: 40px auto 0; padding: 22px 0 0;
+    border-top: 1px solid rgba(255, 255, 255, .25);
+}
+.mm-footer__lang { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; }
+.mm-footer__lang svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+body .mm-footer .mm-footer__top {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 12px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase;
+}
+.mm-footer__top::after { content: ""; border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 7px solid currentColor; }
+body .mm-footer .mm-footer__top:hover { color: #ffd23f !important; }
+
+/* ---- responsive ---- */
+@media (max-width: 900px) {
+    .mm-footer__inner { grid-template-columns: 1fr 1fr; }
+    .mm-footer__brand { grid-column: 1 / -1; }
+}
+@media (max-width: 520px) {
+    .mm-footer__inner { grid-template-columns: 1fr; }
+    .mm-footer__bottom { flex-direction: column; align-items: flex-start; }
+}
+@media print { .mm-footer { display: none !important; } }

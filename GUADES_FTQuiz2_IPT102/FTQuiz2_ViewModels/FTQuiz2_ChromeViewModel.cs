@@ -2,6 +2,7 @@ using System;
 using System.Text.RegularExpressions;
 using System.Web;
 using GUADES_FTQuiz2_IPT102.FTQuiz2_Data;
+using GUADES_FTQuiz2_IPT102.FTQuiz2_Helpers;
 using GUADES_FTQuiz2_IPT102.FTQuiz2_Models;
 using GUADES_FTQuiz2_IPT102.FTQuiz2_Security;
 
@@ -22,6 +23,9 @@ namespace GUADES_FTQuiz2_IPT102.FTQuiz2_ViewModels
         public string Email { get; private set; }
         public string PhoneDisplay { get; private set; }
         public string Address { get; private set; }
+        public string PhoneHref { get; private set; }      // digits and + only, for tel:
+        public string FacebookUrl { get; private set; }    // http/https only, else ""
+        public string InstagramUrl { get; private set; }   // http/https only, else ""
 
         public string AccountName { get { return FTQuiz2_CurrentUser.Username; } }
         public string AccountRole { get { return FTQuiz2_CurrentUser.Role; } }
@@ -33,6 +37,9 @@ namespace GUADES_FTQuiz2_IPT102.FTQuiz2_ViewModels
             Email = string.Empty;
             PhoneDisplay = string.Empty;
             Address = string.Empty;
+            PhoneHref = string.Empty;
+            FacebookUrl = string.Empty;
+            InstagramUrl = string.Empty;
         }
 
         /// <summary>The shared model for this request (loaded on first use).</summary>
@@ -67,6 +74,9 @@ namespace GUADES_FTQuiz2_IPT102.FTQuiz2_ViewModels
                 model.Email = contact.Email ?? string.Empty;
                 model.PhoneDisplay = FormatPhone(contact.Phone);
                 model.Address = contact.Address ?? string.Empty;
+                model.PhoneHref = FTQuiz2_HomeViewModel.ToPhoneHref(contact.Phone) ?? string.Empty;
+                model.FacebookUrl = FTQuiz2_UrlGuard.SafeHttpUrl(contact.FacebookUrl) ?? string.Empty;
+                model.InstagramUrl = FTQuiz2_UrlGuard.SafeHttpUrl(contact.InstagramUrl) ?? string.Empty;
             }
             return model;
         }

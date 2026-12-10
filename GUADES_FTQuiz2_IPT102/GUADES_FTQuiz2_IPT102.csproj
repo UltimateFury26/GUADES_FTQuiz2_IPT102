@@ -223,6 +223,7 @@
     <Content Include="FTQuiz2_Media\Chew\chew-melon.png" />
     <Content Include="FTQuiz2_Media\Chew\chew-peach.png" />
     <Content Include="FTQuiz2_Content\FTQuiz2_HomeStory.css" />
+    <Content Include="FTQuiz2_Content\FTQuiz2_Footer.css" />
     <Content Include="Global.asax" />
     <Content Include="Scripts\jquery-3.7.0.js" />
     <Content Include="Scripts\jquery-3.7.0.min.js" />
