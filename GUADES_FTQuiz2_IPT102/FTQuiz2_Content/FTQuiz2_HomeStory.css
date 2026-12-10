@@ -1,6 +1,6 @@
 /* ============================================================================
    FTQuiz2_HomeStory.css  —  homepage "Our story" tiles, after mogumogu.com/products
-   Red story card + large blue bottle tile, then mission and vision tiles.
+   Story card (plain blue, red card revealed by the pointer) + large blue bottle tile, then mission and vision tiles.
    ========================================================================== */
 
 body.mm-main-page .mm-tales {
@@ -18,15 +18,83 @@ body.mm-main-page .mm-tales {
     overflow: hidden;
 }
 
-/* ------------------------------------------------------------ Red story card */
+/* ------------------------------------------------------------ Story card
+   Two layers: a blue base with floating shapes, and the red card on top.
+   With .is-live (set by FTQuiz2_Motion.js) the red card is clipped to a circle that follows the pointer;
+   --sx / --sy is the circle's centre and --sr its radius. Without .is-live the red card is fully shown. */
 .mm-tales__story {
     grid-column: span 2;
+    position: relative;
+    isolation: isolate;
     display: flex;
     flex-direction: column;
-    background: #d43b36;
     color: #fff;
     text-align: center;
 }
+.mm-tales__red {
+    position: relative;
+    z-index: 1;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    background: #d43b36;
+}
+.mm-tales__story.is-live .mm-tales__red {
+    clip-path: circle(var(--sr, 0px) at var(--sx, 50%) var(--sy, 50%));
+    -webkit-clip-path: circle(var(--sr, 0px) at var(--sx, 50%) var(--sy, 50%));
+}
+/* a keyboard user tabbing to the link always gets the whole card */
+.mm-tales__story.is-live:focus-within .mm-tales__red { clip-path: none; -webkit-clip-path: none; }
+.mm-tales__story.is-live:not(.is-open) .mm-tales__red a { visibility: hidden; }
+.mm-tales__story.is-live:not(.is-open):focus-within .mm-tales__red a { visibility: visible; }
+
+/* blue base: same blue as the other tiles, with shapes drifting slowly */
+.mm-tales__base {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 38%, #85d3f0 8%, #2bc0f0 42%, #00a9e4 66%, #0093d3 100%);
+}
+.mm-tales__shape { position: absolute; display: block; animation: mm-tales-bob 9s ease-in-out infinite alternate; }
+.mm-tales__shape--cube1, .mm-tales__shape--cube2, .mm-tales__shape--cube3 {
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, .95) 35%, rgba(207, 230, 242, .7));
+    box-shadow: 0 10px 18px rgba(0, 70, 120, .18);
+}
+.mm-tales__shape--cube1 { width: 58px; height: 58px; left: 12%; top: 11%; --r: -22deg; transform: rotate(-22deg); }
+.mm-tales__shape--cube2 { width: 34px; height: 34px; right: 14%; top: 24%; --r: 18deg; transform: rotate(18deg); animation-delay: -3s; }
+.mm-tales__shape--cube3 { width: 44px; height: 44px; left: 70%; bottom: 14%; --r: 30deg; transform: rotate(30deg); animation-delay: -6s; }
+.mm-tales__shape--ring1, .mm-tales__shape--ring2 { border: 3px solid rgba(255, 255, 255, .55); border-radius: 50%; }
+.mm-tales__shape--ring1 { width: 92px; height: 92px; left: -26px; bottom: 22%; animation-delay: -2s; }
+.mm-tales__shape--ring2 { width: 60px; height: 60px; right: 10%; bottom: 36%; animation-delay: -5s; }
+.mm-tales__shape--dot1, .mm-tales__shape--dot2, .mm-tales__shape--dot3 { border-radius: 50%; background: rgba(255, 255, 255, .5); }
+.mm-tales__shape--dot1 { width: 16px; height: 16px; left: 30%; top: 24%; animation-delay: -1s; }
+.mm-tales__shape--dot2 { width: 10px; height: 10px; left: 22%; bottom: 12%; animation-delay: -4s; }
+.mm-tales__shape--dot3 { width: 22px; height: 22px; right: 26%; top: 8%; animation-delay: -7s; }
+
+.mm-tales__hint {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    padding: 12px 22px;
+    border: 1px solid rgba(255, 255, 255, .85);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .16);
+    color: #fff;
+    font-family: var(--mm-type-display);
+    font-size: 15px;
+    white-space: nowrap;
+    box-shadow: 3px 3px 0 rgba(255, 255, 255, .85);
+}
+.mm-tales__story:not(.is-live) .mm-tales__hint { display: none; }
+
+@keyframes mm-tales-bob {
+    from { transform: translateY(0) rotate(var(--r, 0deg)); }
+    to   { transform: translateY(-14px) rotate(calc(var(--r, 0deg) + 6deg)); }
+}
+
 .mm-tales__art {
     position: relative;
     flex: 1 1 auto;          /* soaks up any extra height so the card matches the big tile beside it */
@@ -96,6 +164,33 @@ body.mm-main-page a.mm-tales__btn:focus-visible { outline: 3px solid #151f6d; ou
     background: radial-gradient(circle at 50% 38%, #85d3f0 8%, #2bc0f0 42%, #00a9e4 66%, #0093d3 100%);
     text-align: center;
 }
+/* decoration: dot grid fading toward the middle, soft rings, and a light wave along the bottom */
+.mm-tales__tile { position: relative; isolation: isolate; }
+.mm-tales__tile::before,
+.mm-tales__tile::after { content: ""; position: absolute; z-index: -1; pointer-events: none; }
+.mm-tales__tile::before {
+    inset: 0;
+    background:
+        radial-gradient(circle, rgba(255, 255, 255, .5) 2px, transparent 2.6px) 0 0 / 30px 30px;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 45%, transparent 28%, #000 92%);
+    mask-image: radial-gradient(ellipse at 50% 45%, transparent 28%, #000 92%);
+    opacity: .55;
+}
+.mm-tales__tile::after {
+    inset: -24px;
+    background:
+        radial-gradient(circle 46px at 9% 20%, transparent 41px, rgba(255, 255, 255, .45) 42px 44px, transparent 45px),
+        radial-gradient(circle 30px at 92% 16%, transparent 26px, rgba(255, 255, 255, .45) 27px 29px, transparent 30px),
+        radial-gradient(circle 60px at 94% 74%, transparent 55px, rgba(255, 255, 255, .35) 56px 58px, transparent 59px),
+        radial-gradient(circle 22px at 6% 78%, rgba(255, 255, 255, .3) 20px, transparent 21px),
+        linear-gradient(to top, rgba(255, 255, 255, .16), transparent 22%);
+    animation: mm-tales-float 12s ease-in-out infinite alternate;
+}
+@keyframes mm-tales-float {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-12px); }
+}
+
 .mm-tales__tile--hero { grid-column: span 4; min-height: clamp(560px, 38vw, 700px); }
 .mm-tales__tile--half { grid-column: span 3; justify-content: flex-start; }
 
@@ -113,6 +208,9 @@ body.mm-main-page .mm-tales__bottle {
     margin: 0 -1%;
     filter: drop-shadow(18px 8px 10px rgba(0, 60, 110, .28));
 }
+body.mm-main-page .mm-tales__bottle { transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+body.mm-main-page .mm-tales__tile--hero:hover .mm-tales__bottle:nth-child(odd) { transform: translateY(-10px) rotate(-3deg); }
+body.mm-main-page .mm-tales__tile--hero:hover .mm-tales__bottle:nth-child(even) { transform: translateY(-10px) rotate(3deg); }
 body.mm-main-page .mm-tales__bottle:nth-child(2),
 body.mm-main-page .mm-tales__bottle:nth-child(3) {
     width: 29%;
@@ -143,6 +241,12 @@ body.mm-main-page .mm-home .mm-news {
     max-width: none;
     padding: clamp(24px, 2.4vw, 40px) clamp(24px, 3vw, 48px);
     border-radius: var(--mm-home-radius, 32px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mm-tales__shape, .mm-tales__tile::after { animation: none; }
+    body.mm-main-page .mm-tales__bottle { transition: none; }
+    body.mm-main-page .mm-tales__tile--hero:hover .mm-tales__bottle { transform: none; }
 }
 
 @media (max-width: 860px) {

@@ -155,6 +155,83 @@
         });
     }
 
+    /* ------------------------------------------------------ story card reveal
+       Motion Library pattern: cursor spotlight / mask reveal.
+       The blue story card shows a red "Our story" card through a circle that grows out of the pointer:
+       a small peek while the mouse is near, the whole card once it is over it. Touch screens (no hover),
+       and anyone without JavaScript, just get the red card. */
+    function initStoryReveal() {
+        var card = document.querySelector("[data-story-reveal]");
+        if (!card || !window.matchMedia || !window.matchMedia("(hover: hover)").matches) { return; }
+
+        var NEAR = 150;      // px around the card where the peek starts
+        var PEEK = 120;      // biggest peek radius
+        var x = 0, y = 0, r = 0;           // current circle (card coordinates)
+        var tx = 0, ty = 0, tr = 0;        // target circle
+        var running = false, hasPointer = false, inside = false;
+
+        card.classList.add("is-live");
+        card.style.setProperty("--sr", "0px");
+
+        function setTarget(e) {
+            var b = card.getBoundingClientRect();
+            var cx = Math.min(Math.max(e.clientX, b.left), b.right);
+            var cy = Math.min(Math.max(e.clientY, b.top), b.bottom);
+            var d = Math.sqrt(Math.pow(e.clientX - cx, 2) + Math.pow(e.clientY - cy, 2));
+            tx = cx - b.left;
+            ty = cy - b.top;
+            inside = d === 0;
+            if (inside) {
+                // big enough to cover the farthest corner, so the whole card shows
+                tr = Math.sqrt(Math.pow(Math.max(tx, b.width - tx), 2) + Math.pow(Math.max(ty, b.height - ty), 2)) + 4;
+            } else if (d < NEAR) {
+                tr = PEEK * (1 - d / NEAR);
+            } else {
+                tr = 0;
+            }
+            card.classList.toggle("is-open", inside && tr > 0);
+        }
+
+        function paint() {
+            card.style.setProperty("--sx", x.toFixed(1) + "px");
+            card.style.setProperty("--sy", y.toFixed(1) + "px");
+            card.style.setProperty("--sr", Math.max(r, 0).toFixed(1) + "px");
+        }
+
+        function frame() {
+            var ease = reduceMotion ? 1 : 0.16;
+            if (r < 2 && tr > 0 && !hasPointer) { x = tx; y = ty; }
+            hasPointer = true;
+            x += (tx - x) * (r < 2 ? 1 : 0.35);
+            y += (ty - y) * (r < 2 ? 1 : 0.35);
+            r += (tr - r) * ease;
+            paint();
+            if (Math.abs(tr - r) > 0.5 || Math.abs(tx - x) > 0.5 || Math.abs(ty - y) > 0.5) {
+                requestAnimationFrame(frame);
+            } else {
+                r = tr; x = tx; y = ty; paint();
+                running = false;
+                if (tr === 0) { hasPointer = false; }
+            }
+        }
+
+        function kick() {
+            if (!running) { running = true; requestAnimationFrame(frame); }
+        }
+
+        document.addEventListener("pointermove", function (e) {
+            if (e.pointerType === "touch") { return; }
+            setTarget(e);
+            kick();
+        }, { passive: true });
+
+        document.documentElement.addEventListener("mouseleave", function () {
+            tr = 0; inside = false;
+            card.classList.remove("is-open");
+            kick();
+        });
+    }
+
     /* -------------------------------------------------------- magnetic buttons */
     function initMagnetic() {
         if (reduceMotion || window.matchMedia("(hover: none)").matches) { return; }
@@ -543,6 +620,7 @@
         initChrome();
         initMarquees();
         initReveal();
+        initStoryReveal();
         initMagnetic();
         initTilt();
         initCounters();

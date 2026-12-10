@@ -112,23 +112,39 @@
 <!-- OUR STORY: tile layout after mogumogu.com/products. Styles: FTQuiz2_HomeStory.css -->
 <section class="mm-tales" id="our-story" aria-labelledby="storyTitle" data-mg-reveal>
 
-    <article class="mm-tales__story">
-        <div class="mm-tales__art" aria-hidden="true">
-            <span class="mm-tales__cube mm-tales__cube--big"></span>
-            <span class="mm-tales__cube mm-tales__cube--small"></span>
-            <img class="mm-tales__tilted" src="@Url.Content("~/FTQuiz2_Media/Chew/chew-peach.png")" alt="" loading="lazy" />
+    @* The story card starts as a plain blue tile with floating shapes. The red "Our story" card sits on top of it and is
+       revealed by FTQuiz2_Motion.js (initStoryReveal) from the pointer: a small peek as the mouse comes near, the full card when it
+       is over it. Without JavaScript, on touch screens and for keyboard focus the red card is simply shown. *@
+    <article class="mm-tales__story" data-story-reveal>
+        <div class="mm-tales__base" aria-hidden="true">
+            <span class="mm-tales__shape mm-tales__shape--cube1"></span>
+            <span class="mm-tales__shape mm-tales__shape--cube2"></span>
+            <span class="mm-tales__shape mm-tales__shape--cube3"></span>
+            <span class="mm-tales__shape mm-tales__shape--ring1"></span>
+            <span class="mm-tales__shape mm-tales__shape--ring2"></span>
+            <span class="mm-tales__shape mm-tales__shape--dot1"></span>
+            <span class="mm-tales__shape mm-tales__shape--dot2"></span>
+            <span class="mm-tales__shape mm-tales__shape--dot3"></span>
+            <span class="mm-tales__hint">Come closer to see our story</span>
         </div>
-        <div class="mm-tales__copy">
-            <h2 class="mm-tales__title" id="storyTitle">Our story</h2>
-            @if (Model.StoryPreview.Length > 0)
-            {
-                <p>@Model.StoryPreview</p>
-            }
-            else
-            {
-                <p>The brand story will be added soon.</p>
-            }
-            <a class="mm-tales__btn" href="@Url.Action("About", "Home")">Read our full story</a>
+        <div class="mm-tales__red">
+            <div class="mm-tales__art" aria-hidden="true">
+                <span class="mm-tales__cube mm-tales__cube--big"></span>
+                <span class="mm-tales__cube mm-tales__cube--small"></span>
+                <img class="mm-tales__tilted" src="@Url.Content("~/FTQuiz2_Media/Chew/chew-peach.png")" alt="" loading="lazy" />
+            </div>
+            <div class="mm-tales__copy">
+                <h2 class="mm-tales__title" id="storyTitle">Our story</h2>
+                @if (Model.StoryPreview.Length > 0)
+                {
+                    <p>@Model.StoryPreview</p>
+                }
+                else
+                {
+                    <p>The brand story will be added soon.</p>
+                }
+                <a class="mm-tales__btn" href="@Url.Action("About", "Home")">Read our full story</a>
+            </div>
         </div>
     </article>
 
