@@ -86,22 +86,41 @@
     @if (Model.HasHighlights)
     {
         <section class="mm-os-purpose" aria-labelledby="purposeTitle">
+            <span class="mm-os-purpose__bubble mm-os-purpose__bubble--a" aria-hidden="true"></span>
+            <span class="mm-os-purpose__bubble mm-os-purpose__bubble--b" aria-hidden="true"></span>
+            <span class="mm-os-purpose__bubble mm-os-purpose__bubble--c" aria-hidden="true"></span>
+            <p class="mm-os-purpose__eyebrow" data-mg-reveal>Our purpose</p>
             <h2 id="purposeTitle" data-mg-reveal>What we stand for</h2>
+            <p class="mm-os-purpose__lead" data-mg-reveal>Two promises behind every sip-and-chew bottle.</p>
             <div class="mm-os-cards">
                 @if (Model.Mission.Length > 0)
                 {
-                    <article class="mm-os-card" data-mg-reveal>
-                        <div class="mm-os-card__shot"><img src="@(media)coconut.png" alt="Coconut Mogu Mogu bottle" loading="lazy" /></div>
-                        <h3>Our mission</h3>
-                        <p>@Model.Mission</p>
+                    <article class="mm-os-card mm-os-card--coconut" data-mg-reveal>
+                        <div class="mm-os-card__shot">
+                            <span class="mm-os-card__num" aria-hidden="true">01</span>
+                            <span class="mm-os-card__cube mm-os-card__cube--a" aria-hidden="true"></span>
+                            <span class="mm-os-card__cube mm-os-card__cube--b" aria-hidden="true"></span>
+                            <img src="@(media)coconut.png" alt="Coconut Mogu Mogu bottle" loading="lazy" />
+                        </div>
+                        <div class="mm-os-card__body">
+                            <h3>Our mission</h3>
+                            <p>@Model.Mission</p>
+                        </div>
                     </article>
                 }
                 @if (Model.Vision.Length > 0)
                 {
-                    <article class="mm-os-card" data-mg-reveal>
-                        <div class="mm-os-card__shot"><img src="@(media)grape.png" alt="Grape Mogu Mogu bottle" loading="lazy" /></div>
-                        <h3>Our vision</h3>
-                        <p>@Model.Vision</p>
+                    <article class="mm-os-card mm-os-card--grape" data-mg-reveal>
+                        <div class="mm-os-card__shot">
+                            <span class="mm-os-card__num" aria-hidden="true">02</span>
+                            <span class="mm-os-card__cube mm-os-card__cube--a" aria-hidden="true"></span>
+                            <span class="mm-os-card__cube mm-os-card__cube--b" aria-hidden="true"></span>
+                            <img src="@(media)grape.png" alt="Grape Mogu Mogu bottle" loading="lazy" />
+                        </div>
+                        <div class="mm-os-card__body">
+                            <h3>Our vision</h3>
+                            <p>@Model.Vision</p>
+                        </div>
                     </article>
                 }
             </div>

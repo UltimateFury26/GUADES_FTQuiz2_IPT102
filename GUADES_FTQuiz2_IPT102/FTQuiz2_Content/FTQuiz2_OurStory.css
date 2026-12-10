@@ -251,60 +251,166 @@ body.mm-main-page .mm-os-zest__copy p {
 .mm-os-zest__copy[data-mg-reveal],
 .mm-os-zest__copy[data-mg-reveal].is-in { transform: rotate(-4deg); }
 
-/* ------------------------------------------------- 3. Mission and vision */
+/* ------------------------------------------------- 3. Mission and vision
+   Sky panel with drifting bubbles; two bordered cards (same navy outline + offset shadow as the story card),
+   each with a flavour-tinted stage where the full-shot bottle floats ("Product float", BrewedOps Motion Library)
+   among nata de coco cubes. Both bottles share one fixed height so the cards always match. */
 body.mm-main-page .mm-os .mm-os-purpose {
-    padding: clamp(32px, 4.5vw, 64px) clamp(16px, 4vw, 64px);
-    background: #fff;
+    position: relative;
+    overflow: hidden;
+    padding: clamp(40px, 5vw, 72px) clamp(16px, 4vw, 64px) clamp(48px, 5.5vw, 80px);
+    background:
+        radial-gradient(circle, rgba(0, 169, 228, .16) 1.5px, transparent 1.6px) 0 0 / 22px 22px,
+        linear-gradient(180deg, #eaf8ff 0%, #d4f0fd 100%);
     text-align: center;
 }
-body.mm-main-page .mm-os .mm-os-purpose h2 { color: var(--os-navy); }
+body.mm-main-page .mm-os .mm-os-purpose h2 { position: relative; color: var(--os-navy); }
+body.mm-main-page .mm-os-purpose__eyebrow {
+    position: relative;
+    display: inline-block;
+    margin: 0 0 10px;
+    padding: 6px 16px;
+    border: 2px solid var(--os-navy);
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 3px 3px 0 var(--os-navy);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--os-navy);
+}
+body.mm-main-page .mm-os-purpose__lead {
+    position: relative;
+    margin: 10px auto 0;
+    max-width: 40ch;
+    font-size: clamp(16px, 1.3vw, 19px);
+    font-weight: 500;
+    color: #2b3a7a;
+}
+.mm-os-purpose__bubble {
+    position: absolute;
+    border: 2px solid rgba(255, 255, 255, .9);
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, .85), rgba(255, 255, 255, .15) 60%);
+    animation: mm-os-bubble 9s ease-in-out infinite;
+    pointer-events: none;
+}
+.mm-os-purpose__bubble--a { left: 4%;  top: 18%; width: 90px;  height: 90px; }
+.mm-os-purpose__bubble--b { right: 6%; top: 10%; width: 56px;  height: 56px; animation-delay: -3s; }
+.mm-os-purpose__bubble--c { right: 3%; bottom: 8%; width: 130px; height: 130px; animation-delay: -6s; }
+@keyframes mm-os-bubble {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-18px); }
+}
+
 .mm-os-cards {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--os-gap);
-    margin-top: 32px;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(24px, 3vw, 44px);
+    max-width: 1040px;
+    margin: clamp(32px, 4vw, 52px) auto 0;
 }
 .mm-os-card {
-    flex: 1 1 280px;
-    max-width: 440px;
+    --tint: #e3f4d3; --tint-deep: #8cc63f;
     display: flex;
     flex-direction: column;
-    align-items: center;
     overflow: hidden;
-    padding-bottom: 28px;
-    border-radius: 16px;
-    background: #00a9e4;
+    border: 2px solid var(--os-navy);
+    border-radius: 28px;
+    background: #fff;
+    box-shadow: 8px 8px 0 var(--os-navy);
+    text-align: left;
+    transition: transform .25s ease, box-shadow .25s ease;
 }
-/* Full-shot bottle on the Mogu blue: the whole bottle shows (no crop) and floats gently ("Product float", BrewedOps Motion Library). */
+.mm-os-card--grape { --tint: #f3e2f4; --tint-deep: #a54aa6; }
+.mm-os-card:nth-child(1) { margin-bottom: 28px; }   /* staggered pair: second card sits lower */
+.mm-os-card:nth-child(2) { margin-top: 28px; }
+.mm-os-card[data-mg-reveal].is-in:hover,
+.mm-os-card:hover { transform: translateY(-6px); box-shadow: 12px 14px 0 var(--os-navy); }
+
 .mm-os-card__shot {
+    position: relative;
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: center;
-    width: 100%;
-    aspect-ratio: 31 / 24;
-    padding: 22px 0 14px;
-    background: radial-gradient(ellipse at 50% 45%, #6fd3f7 0%, #1fb5ec 45%, #0796d6 100%);
+    height: clamp(260px, 26vw, 330px);
+    padding-top: 24px;
+    border-bottom: 2px solid var(--os-navy);
+    background:
+        radial-gradient(circle at 50% 62%, var(--tint-deep) 0 34%, transparent 34.5%),
+        var(--tint);
+}
+.mm-os-card__shot::after {             /* soft floor shadow under the bottle */
+    content: "";
+    position: absolute;
+    bottom: 14px; left: 50%;
+    width: 120px; height: 14px;
+    border-radius: 50%;
+    background: rgba(11, 18, 69, .18);
+    transform: translateX(-50%);
 }
 body.mm-main-page .mm-os-card__shot img {
+    position: relative;
+    z-index: 1;
     display: block;
-    height: 100%;
+    height: 88%;
     width: auto;
-    max-width: 70%;
-    object-fit: contain;
-    filter: drop-shadow(0 14px 14px rgba(4, 52, 110, .28));
+    margin-bottom: 18px;
+    filter: drop-shadow(0 12px 12px rgba(11, 18, 69, .25));
     animation: mm-os-float 5s ease-in-out infinite;
 }
 .mm-os-card:nth-child(2) .mm-os-card__shot img { animation-delay: -2.5s; }
+.mm-os-card__num {
+    position: absolute;
+    top: 16px; left: 18px;
+    font-family: "Righteous", "Jost", sans-serif;
+    font-size: clamp(40px, 4vw, 58px);
+    line-height: 1;
+    color: #fff;
+    -webkit-text-stroke: 2px var(--os-navy);
+    text-shadow: 3px 3px 0 var(--os-navy);
+}
+.mm-os-card__cube {                     /* nata de coco cubes */
+    position: absolute;
+    width: 26px; height: 26px;
+    border: 2px solid var(--os-navy);
+    border-radius: 7px;
+    background: rgba(255, 255, 255, .9);
+    animation: mm-os-cube 6s ease-in-out infinite;
+}
+.mm-os-card__cube--a { right: 18%; top: 22%; transform: rotate(18deg); }
+.mm-os-card__cube--b { left: 20%; bottom: 26%; width: 18px; height: 18px; animation-delay: -3s; }
 @keyframes mm-os-float {
-    0%, 100% { transform: translateY(0) rotate(-1.5deg); }
-    50%      { transform: translateY(-10px) rotate(1.5deg); }
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50%      { transform: translateY(-10px) rotate(2deg); }
+}
+@keyframes mm-os-cube {
+    0%, 100% { translate: 0 0; rotate: 0deg; }
+    50%      { translate: 0 -12px; rotate: 25deg; }
+}
+.mm-os-card__body { padding: 22px clamp(20px, 2.4vw, 32px) 28px; }
+body.mm-main-page .mm-os .mm-os-card h3 {
+    display: inline-block;
+    margin: 0 0 10px;
+    padding-bottom: 4px;
+    border-bottom: 4px solid var(--tint-deep);
+    font-size: clamp(24px, 2.2vw, 30px);
+    color: var(--os-navy);
+    text-transform: none;
+}
+body.mm-main-page .mm-os-card p { margin: 0; font-size: 16px; font-weight: 500; line-height: 1.6; color: #0b1245; }
+
+@media (max-width: 760px) {
+    .mm-os-cards { grid-template-columns: minmax(0, 1fr); max-width: 460px; }
+    .mm-os-card:nth-child(1), .mm-os-card:nth-child(2) { margin: 0; }
+    .mm-os-purpose__bubble--a, .mm-os-purpose__bubble--b { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-    body.mm-main-page .mm-os-card__shot img { animation: none; }
+    body.mm-main-page .mm-os-card__shot img, .mm-os-card__cube, .mm-os-purpose__bubble { animation: none; }
+    .mm-os-card, .mm-os-card:hover { transition: none; }
 }
-body.mm-main-page .mm-os .mm-os-card h3 { margin: 18px 20px 8px; font-size: 26px; color: var(--os-navy); text-transform: none; }
-body.mm-main-page .mm-os-card p { margin: 0 24px; font-size: 16px; font-weight: 500; line-height: 1.55; color: #0b1245; }
 
 /* --------------------------------------------- 4. Reach + flavour parade */
 body.mm-main-page .mm-os .mm-os-world {
