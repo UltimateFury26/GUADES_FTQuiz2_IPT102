@@ -91,7 +91,7 @@
                 @if (Model.Mission.Length > 0)
                 {
                     <article class="mm-os-card" data-mg-reveal>
-                        <img src="@(media)card-coconut.jpg" alt="" loading="lazy" />
+                        <div class="mm-os-card__shot"><img src="@(media)coconut.png" alt="Coconut Mogu Mogu bottle" loading="lazy" /></div>
                         <h3>Our mission</h3>
                         <p>@Model.Mission</p>
                     </article>
@@ -99,7 +99,7 @@
                 @if (Model.Vision.Length > 0)
                 {
                     <article class="mm-os-card" data-mg-reveal>
-                        <img src="@(media)card-grape.jpg" alt="" loading="lazy" />
+                        <div class="mm-os-card__shot"><img src="@(media)grape.png" alt="Grape Mogu Mogu bottle" loading="lazy" /></div>
                         <h3>Our vision</h3>
                         <p>@Model.Vision</p>
                     </article>

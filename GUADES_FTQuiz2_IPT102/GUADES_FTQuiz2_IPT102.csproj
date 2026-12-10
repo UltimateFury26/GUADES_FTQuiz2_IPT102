@@ -246,8 +246,10 @@
     <Content Include="FTQuiz2_Media\Story\blackcurrant.png" />
     <Content Include="FTQuiz2_Media\Story\bubblegum.png" />
     <Content Include="FTQuiz2_Media\Story\card-coconut.jpg" />
+    <Content Include="FTQuiz2_Media\Story\coconut.png" />
     <Content Include="FTQuiz2_Media\Story\card-grape.jpg" />
     <Content Include="FTQuiz2_Media\Story\card-grapefruit.jpg" />
+    <Content Include="FTQuiz2_Media\Story\grape.png" />
     <Content Include="FTQuiz2_Media\Story\cotton-candy.png" />
     <Content Include="FTQuiz2_Media\Story\guava.png" />
     <Content Include="FTQuiz2_Media\Story\hand-passionfruit.png" />

@@ -276,7 +276,33 @@ body.mm-main-page .mm-os .mm-os-purpose h2 { color: var(--os-navy); }
     border-radius: 16px;
     background: #00a9e4;
 }
-body.mm-main-page .mm-os-card img { display: block; width: 100%; aspect-ratio: 31 / 24; object-fit: cover; }
+/* Full-shot bottle on the Mogu blue: the whole bottle shows (no crop) and floats gently ("Product float", BrewedOps Motion Library). */
+.mm-os-card__shot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 31 / 24;
+    padding: 22px 0 14px;
+    background: radial-gradient(ellipse at 50% 45%, #6fd3f7 0%, #1fb5ec 45%, #0796d6 100%);
+}
+body.mm-main-page .mm-os-card__shot img {
+    display: block;
+    height: 100%;
+    width: auto;
+    max-width: 70%;
+    object-fit: contain;
+    filter: drop-shadow(0 14px 14px rgba(4, 52, 110, .28));
+    animation: mm-os-float 5s ease-in-out infinite;
+}
+.mm-os-card:nth-child(2) .mm-os-card__shot img { animation-delay: -2.5s; }
+@keyframes mm-os-float {
+    0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+    50%      { transform: translateY(-10px) rotate(1.5deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+    body.mm-main-page .mm-os-card__shot img { animation: none; }
+}
 body.mm-main-page .mm-os .mm-os-card h3 { margin: 18px 20px 8px; font-size: 26px; color: var(--os-navy); text-transform: none; }
 body.mm-main-page .mm-os-card p { margin: 0 24px; font-size: 16px; font-weight: 500; line-height: 1.55; color: #0b1245; }
 
