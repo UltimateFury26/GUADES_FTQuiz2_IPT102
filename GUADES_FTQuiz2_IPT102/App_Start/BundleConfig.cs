@@ -36,9 +36,13 @@ namespace GUADES_FTQuiz2_IPT102
             // shell and admin-sidebar rules win the cascade.
             // FTQuiz2_Header.css comes after the refresh layer: it restyles the main-page header
             // after mogumogumanila.com (Open Sans nav, full-size logo, neater account pill).
+            // FTQuiz2_HomeHero.css puts the homepage hero on the mogumogu.com blue background.
+            // FTQuiz2_Typography.css switches the main pages to the mogumogu.com type (Righteous + Jost).
             bundles.Add(new StyleBundle("~/FTQuiz2_Content/refresh")
                         .Include("~/FTQuiz2_Content/FTQuiz2_MoguRefresh.css",
-                                 "~/FTQuiz2_Content/FTQuiz2_Header.css"));
+                                 "~/FTQuiz2_Content/FTQuiz2_Header.css",
+                                 "~/FTQuiz2_Content/FTQuiz2_HomeHero.css",
+                                 "~/FTQuiz2_Content/FTQuiz2_Typography.css"));
 
             // Login page look (blue animated background). Every rule is scoped to body.mm-login.
             bundles.Add(new StyleBundle("~/FTQuiz2_Content/login")

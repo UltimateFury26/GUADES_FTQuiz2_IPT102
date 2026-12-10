@@ -6,8 +6,27 @@
     ViewBag.Title = "Home";
 }
 
-<!-- HERO: one full-bleed stage. The picture is a layer of a fixed-height panel, so it always fills it. -->
-<section class="mm-hero" aria-labelledby="heroTitle">
+<!-- HERO: one full-bleed stage on the mogumogu.com blue background (same moving layer as the login page,
+     plus the floating cubes and balls of the "Join the Mogu Mogu fun" section). Styles: FTQuiz2_HomeHero.css -->
+<section class="mm-hero mm-hero--blue" aria-labelledby="heroTitle">
+    <div class="mm-hero__bg" aria-hidden="true">
+        <span class="mm-hero__blob mm-hero__blob--1"></span>
+        <span class="mm-hero__blob mm-hero__blob--2"></span>
+        <span class="mm-hero__blob mm-hero__blob--3"></span>
+        <span class="mm-hero__blob mm-hero__blob--4"></span>
+        <span class="mm-hero__deco mm-hero__deco--frame"></span>
+        <span class="mm-hero__deco mm-hero__deco--cyan"></span>
+        <span class="mm-hero__deco mm-hero__deco--cube1"></span>
+        <span class="mm-hero__deco mm-hero__deco--cube2"></span>
+        <span class="mm-hero__deco mm-hero__deco--ball1"></span>
+        <span class="mm-hero__deco mm-hero__deco--ball2"></span>
+        <span class="mm-hero__deco mm-hero__deco--ball3"></span>
+        @for (int i = 0; i < 18; i++)
+        {
+            string kind = (i % 3 == 0) ? "mm-hero__dot mm-hero__dot--bokeh" : "mm-hero__dot";
+            <span class="@kind" style="--x:@((i * 37 + 11) % 100)%; --s:@(((i % 3 == 0) ? 30 : 5) + (i * 13) % ((i % 3 == 0) ? 34 : 8))px; --d:@(14 + (i * 7) % 16)s; --t:-@((i * 5) % 26)s; --w:@(16 + (i * 11) % 40)px;"></span>
+        }
+    </div>
     <div class="mm-hero__inner">
 
         <div class="mm-hero__text">

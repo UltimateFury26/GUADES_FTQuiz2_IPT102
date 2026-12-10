@@ -1,0 +1,96 @@
+/* ============================================================================
+   FTQuiz2_Typography.css  —  mogumogu.com type for the main pages
+   ----------------------------------------------------------------------------
+   Loaded LAST (see BundleConfig "refresh"). Scoped to body.mm-main-page, so the
+   admin and account screens keep their own type.
+
+     Mogu Display — headlines, eyebrows, buttons, the red moving banner
+                    (custom cut font copying the mogumogu.com letters;
+                    Righteous is its fallback)
+     Jost       — body copy, leads, lists, cards, footer
+
+   Both are self-hosted in FTQuiz2_Media/Fonts (see FTQuiz2_Fonts.css).
+   The header nav keeps Open Sans (mogumogumanila.com header, FTQuiz2_Header.css).
+   ========================================================================== */
+
+body.mm-main-page {
+    --mm-type-display: "Mogu Display", "Righteous", "Jost", "Trebuchet MS", system-ui, sans-serif;
+    --mm-type-body: "Jost", "Nunito", "Segoe UI", system-ui, sans-serif;
+
+    /* Repoint every font token the older layers use. */
+    --mg-font-display: var(--mm-type-display);
+    --mg-font-body: var(--mm-type-body);
+    --mm-font-display: var(--mm-type-display);
+    --mm-display-face: var(--mm-type-display);
+    --mm-body-face: var(--mm-type-body);
+    --font: var(--mm-type-body);
+
+    font-family: var(--mm-type-body);
+}
+
+/* ------------------------------------------------------------ Headlines */
+/* Mogu Display has one weight: no faux bold, no condensing, no tight tracking. */
+body.mm-main-page h1,
+body.mm-main-page h2,
+body.mm-main-page h3,
+body.mm-main-page h4,
+body.mm-main-page .mm-hero__title,
+body.mm-main-page .mm-section__title,
+body.mm-main-page .mm-page-head__title,
+body.mm-main-page .mm-detail__title,
+body.mm-main-page .mm-story-page__title,
+body.mm-main-page .mm-story-section__title,
+body.mm-main-page .mm-flavors-heading__title,
+body.mm-main-page .mm-contact-hero__title,
+body.mm-main-page .mm-owners-hero__title,
+body.mm-main-page .mm-product__name,
+body.mm-main-page .mm-aboutus-person__name,
+body.mm-main-page .announcement-title {
+    font-family: var(--mm-type-display);
+    font-weight: 400;
+    font-stretch: normal;
+    font-synthesis: none;
+    letter-spacing: .005em;
+}
+body.mm-main-page .mm-hero__title {
+    font-size: clamp(44px, 5.6vw, 78px);
+    line-height: .98;
+}
+body.mm-main-page .mm-page-head__title,
+body.mm-main-page .mm-detail__title,
+body.mm-main-page .mm-contact-hero__title,
+body.mm-main-page .mm-owners-hero__title { line-height: 1.02; }
+
+/* ----------------------------------------------- Small display labels */
+body.mm-main-page .mm-hero__eyebrow,
+body.mm-main-page .mm-section__kicker,
+body.mm-main-page .mm-eyebrow,
+body.mm-main-page .mm-hero__sticker,
+body.mm-main-page .mg-ticker__item {
+    font-family: var(--mm-type-display);
+    font-weight: 400;
+    font-synthesis: none;
+}
+body.mm-main-page .mm-hero__eyebrow { letter-spacing: .08em; font-size: 12px; }
+body.mm-main-page .mg-ticker__item { letter-spacing: .06em; font-size: 13px; }
+
+/* -------------------------------------------------------------- Buttons */
+/* mogumogu.com buttons: display face, sentence case ("Join Now"). */
+body.mm-main-page .pill-btn {
+    font-family: var(--mm-type-display);
+    font-weight: 400;
+    font-synthesis: none;
+    letter-spacing: .02em;
+    text-transform: none;
+    font-size: 16px;
+}
+
+/* ---------------------------------------------------------------- Body */
+body.mm-main-page p,
+body.mm-main-page li,
+body.mm-main-page .mm-hero__lead,
+body.mm-main-page .mm-hero__facts li {
+    font-family: var(--mm-type-body);
+}
+body.mm-main-page .mm-hero__lead { font-weight: 500; }
+body.mm-main-page .mm-hero__facts li { font-weight: 600; letter-spacing: .06em; }

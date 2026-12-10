@@ -300,3 +300,21 @@ body.mm-main-page .mm-header .account-dropdown {
     body.mm-main-page .mm-header .account-name { display: none; }
     body.mm-main-page .mm-header .account-toggle { padding-right: 8px; gap: 6px; }
 }
+
+/* ------------------------------------------------------- Moving banner */
+/* Red strip with white text and white dots, like the mogumogu.com ticker. */
+body.mm-main-page .mg-ticker {
+    background: #e40046;
+    color: #fff;
+    border-top: 0;
+    border-bottom: 0;
+    box-shadow: 0 2px 0 rgba(150, 0, 45, .25);
+}
+body.mm-main-page .mg-ticker__item {
+    color: #fff;
+    font-weight: 900;
+}
+body.mm-main-page .mg-ticker__item::after {
+    background: #fff;
+    opacity: .9;
+}

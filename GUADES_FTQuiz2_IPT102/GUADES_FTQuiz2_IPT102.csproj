@@ -205,11 +205,16 @@
     <Content Include="FTQuiz2_Content\FTQuiz2_Fonts.css" />
     <Content Include="FTQuiz2_Content\FTQuiz2_MoguLogin.css" />
     <Content Include="FTQuiz2_Content\FTQuiz2_Header.css" />
+    <Content Include="FTQuiz2_Content\FTQuiz2_HomeHero.css" />
+    <Content Include="FTQuiz2_Content\FTQuiz2_Typography.css" />
     <Content Include="FTQuiz2_Media\Fonts\baloo2-variable.woff2" />
     <Content Include="FTQuiz2_Media\Fonts\nunito-variable.woff2" />
     <Content Include="FTQuiz2_Media\Fonts\nunito-italic-variable.woff2" />
     <Content Include="FTQuiz2_Media\Fonts\jost-variable.woff2" />
     <Content Include="FTQuiz2_Media\Fonts\opensans-variable.woff2" />
+    <Content Include="FTQuiz2_Media\Fonts\righteous-regular.woff2" />
+    <Content Include="FTQuiz2_Media\Fonts\mogu-display.woff2" />
+    <Content Include="FTQuiz2_Media\Fonts\mogu-display-OFL.txt" />
     <Content Include="FTQuiz2_Scripts\FTQuiz2_Motion.js" />
     <Content Include="Global.asax" />
     <Content Include="Scripts\jquery-3.7.0.js" />

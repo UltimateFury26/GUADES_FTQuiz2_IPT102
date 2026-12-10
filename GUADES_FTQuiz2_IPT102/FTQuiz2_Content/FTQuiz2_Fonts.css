@@ -9,6 +9,9 @@
      Baloo 2   wght 400 → 800   (display / headings)
      Nunito    wght 200 → 1000  (body / UI)
      Open Sans wght 300 → 800   (main-page header navigation)
+     Mogu Display 400           (main-page headlines, mogumogu.com cut letters)
+     Righteous 400              (fallback for Mogu Display)
+     Jost      wght 100 → 900   (main-page body text, mogumogu.com look)
 
    Files live in  ~/FTQuiz2_Media/Fonts/  and are referenced RELATIVELY, so the
    paths still resolve correctly when this sheet is served from a bundle
@@ -53,6 +56,34 @@
     font-stretch: 75% 100%;
     font-display: swap;
     src: url("../FTQuiz2_Media/Fonts/opensans-variable.woff2") format("woff2");
+}
+
+/* ------------------------------------------------- Righteous + Jost */
+/* mogumogu.com look for the main pages (FTQuiz2_Typography.css):
+   Righteous = chunky geometric display face, Jost = body / UI face. */
+/* Mogu Display: custom cut of Outfit Black made to copy the mogumogu.com
+   headline letters (detached E/F/H bars with round ends, stemmed G).
+   License: FTQuiz2_Media/Fonts/mogu-display-OFL.txt */
+@font-face {
+    font-family: "Mogu Display";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../FTQuiz2_Media/Fonts/mogu-display.woff2") format("woff2");
+}
+@font-face {
+    font-family: "Righteous";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../FTQuiz2_Media/Fonts/righteous-regular.woff2") format("woff2");
+}
+@font-face {
+    font-family: "Jost";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("../FTQuiz2_Media/Fonts/jost-variable.woff2") format("woff2");
 }
 
 /* ----------------------------------------------------------------------------

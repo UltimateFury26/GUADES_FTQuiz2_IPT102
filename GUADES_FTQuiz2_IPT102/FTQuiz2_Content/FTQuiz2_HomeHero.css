@@ -1,0 +1,258 @@
+/* ============================================================================
+   FTQuiz2_HomeHero.css  —  homepage hero on the mogumogu.com blue background
+   ----------------------------------------------------------------------------
+   Loaded LAST (after FTQuiz2_Header.css, see BundleConfig "refresh").
+   Scoped to .mm-hero--blue (Views/Home/Index.cshtml), so no other page changes.
+
+   Layers, back to front:
+     1. Deep blue gradient (same colours as the login / signup background)
+     2. Four slow drifting glow blobs (login page animation)
+     3. Floating decorations from the "Join the Mogu Mogu fun" section:
+        a blurred glass frame, a cyan cube, white nata cubes, glossy red balls
+     4. Rising bokeh + particles (login page animation)
+     5. The hero text and banner card
+   Pure CSS, no images to download. Motion stops for prefers-reduced-motion.
+   ========================================================================== */
+
+body.mm-main-page .mm-hero.mm-hero--blue {
+    --hb-navy: #1b2585;
+    --hb-navy-2: #232d92;
+    --hb-navy-3: #1e3c8f;
+    --hb-cyan: #00b5e2;
+    --hb-red: #e40046;
+    --hb-text: #ffffff;
+    --hb-soft: rgba(255, 255, 255, .82);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: linear-gradient(160deg, var(--hb-navy) 0%, var(--hb-navy-2) 45%, var(--hb-navy-3) 100%);
+    border-bottom: 0;
+}
+
+/* --------------------------------------------------- background layer */
+.mm-hero--blue .mm-hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+.mm-hero--blue .mm-hero__inner {
+    position: relative;
+    z-index: 1;
+}
+
+/* Glow blobs (login page) */
+.mm-hero__blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: .95;
+    will-change: transform;
+}
+.mm-hero__blob--1 {
+    width: 52vw; height: 52vw; left: -14vw; bottom: -22vw;
+    background: radial-gradient(circle, #6a34a0 0%, rgba(90, 45, 140, 0) 72%);
+    animation: mmHeroDrift1 18s ease-in-out infinite alternate;
+}
+.mm-hero__blob--2 {
+    width: 46vw; height: 46vw; right: -12vw; top: -18vw;
+    background: radial-gradient(circle, #5a70d8 0%, rgba(74, 95, 196, 0) 70%);
+    animation: mmHeroDrift2 22s ease-in-out infinite alternate;
+}
+.mm-hero__blob--3 {
+    width: 40vw; height: 40vw; right: -6vw; bottom: -10vw;
+    background: radial-gradient(circle, #4d66cc 0%, rgba(63, 87, 184, 0) 70%);
+    animation: mmHeroDrift3 26s ease-in-out infinite alternate;
+}
+.mm-hero__blob--4 {
+    width: 24vw; height: 24vw; left: 10vw; top: -10vw;
+    background: radial-gradient(circle, #00b5e2 0%, rgba(0, 181, 226, 0) 70%);
+    opacity: .28;
+    animation: mmHeroDrift4 20s ease-in-out infinite alternate;
+}
+@keyframes mmHeroDrift1 { from { transform: translate(0, 0) scale(1); }   to { transform: translate(12vw, -8vw) scale(1.15); } }
+@keyframes mmHeroDrift2 { from { transform: translate(0, 0) scale(1.1); } to { transform: translate(-10vw, 8vw) scale(.92); } }
+@keyframes mmHeroDrift3 { from { transform: translate(0, 0) scale(.95); } to { transform: translate(-8vw, -6vw) scale(1.18); } }
+@keyframes mmHeroDrift4 { from { transform: translate(0, 0) scale(1); }   to { transform: translate(14vw, 10vw) scale(1.2); } }
+
+/* Floating decorations ("Join the Mogu Mogu fun" section) */
+.mm-hero__deco {
+    position: absolute;
+    display: block;
+    animation: mmHeroFloat 7s ease-in-out infinite alternate;
+    will-change: transform;
+}
+/* Blurred glass frame, top middle */
+.mm-hero__deco--frame {
+    top: 6%; left: 38%;
+    width: 96px; height: 96px;
+    border: 16px solid rgba(110, 150, 235, .55);
+    border-radius: 14px;
+    filter: blur(5px);
+    transform: rotate(32deg);
+    animation-name: mmHeroSpinFloat;
+    animation-duration: 11s;
+}
+/* Cyan cube peeking from the top-left edge */
+.mm-hero__deco--cyan {
+    top: 7%; left: -18px;
+    width: 46px; height: 64px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #3fd6f5, #00a3d6);
+    box-shadow: inset -8px -8px 14px rgba(0, 70, 140, .35);
+    transform: rotate(14deg);
+}
+/* White nata de coco cubes */
+.mm-hero__deco--cube1,
+.mm-hero__deco--cube2 {
+    border-radius: 7px;
+    background: linear-gradient(145deg, #ffffff 0%, #e6ecf7 55%, #c4cee3 100%);
+    box-shadow: 0 10px 22px rgba(8, 12, 60, .35), inset -4px -5px 8px rgba(120, 140, 190, .35);
+}
+.mm-hero__deco--cube1 {
+    bottom: 5%; left: -10px;
+    width: 40px; height: 40px;
+    transform: rotate(-18deg);
+    animation-duration: 8s;
+}
+.mm-hero__deco--cube2 {
+    bottom: 6%; left: 46%;
+    width: 30px; height: 30px;
+    transform: rotate(24deg);
+    filter: blur(1.5px);
+    opacity: .9;
+    animation-duration: 9.5s;
+    animation-delay: -3s;
+}
+/* Glossy red balls */
+.mm-hero__deco--ball1,
+.mm-hero__deco--ball2,
+.mm-hero__deco--ball3 {
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, #ff8fa8 0%, #ff2a5c 22%, var(--hb-red) 48%, #8e0029 100%);
+    box-shadow: 0 10px 24px rgba(80, 0, 30, .45);
+}
+.mm-hero__deco--ball1 { left: -22px; top: 56%; width: 54px; height: 54px; animation-duration: 6.5s; }
+.mm-hero__deco--ball2 { left: 47%; top: 20%; width: 22px; height: 22px; animation-duration: 5.5s; animation-delay: -2s; }
+.mm-hero__deco--ball3 { right: 4%; top: 10%; width: 30px; height: 30px; filter: blur(2px); opacity: .85; animation-duration: 7.5s; animation-delay: -4s; }
+
+@keyframes mmHeroFloat {
+    from { translate: 0 0; }
+    to   { translate: 0 -14px; }
+}
+@keyframes mmHeroSpinFloat {
+    from { transform: rotate(32deg) translateY(0); }
+    to   { transform: rotate(40deg) translateY(-12px); }
+}
+
+/* Rising bokeh + particles (login page) */
+.mm-hero__dot {
+    position: absolute;
+    left: var(--x);
+    bottom: -100px;
+    width: var(--s);
+    height: var(--s);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .5);
+    filter: blur(2px);
+    opacity: 0;
+    animation: mmHeroRise var(--d) linear var(--t) infinite;
+    will-change: transform, opacity;
+}
+.mm-hero__dot--bokeh {
+    width: calc(var(--s) * 1.6);
+    height: calc(var(--s) * 1.6);
+    background: radial-gradient(circle, rgba(170, 200, 255, .45) 0%, rgba(120, 160, 255, .18) 55%, rgba(120, 160, 255, 0) 72%);
+    filter: blur(6px);
+}
+@keyframes mmHeroRise {
+    0%   { transform: translate3d(0, 0, 0); opacity: 0; }
+    12%  { opacity: .9; }
+    50%  { transform: translate3d(var(--w), -380px, 0); }
+    88%  { opacity: .6; }
+    100% { transform: translate3d(calc(var(--w) * -1), -780px, 0); opacity: 0; }
+}
+
+/* ------------------------------------------------- text on dark blue */
+body.mm-main-page .mm-hero--blue .mm-hero__title {
+    color: var(--hb-text);
+    text-shadow: 0 4px 24px rgba(8, 12, 60, .35);
+}
+body.mm-main-page .mm-hero--blue .mm-hero__title em,
+body.mm-main-page .mm-hero--blue .mm-hero__title .mm-hero__accent { color: var(--hb-cyan); }
+body.mm-main-page .mm-hero--blue .mm-hero__lead { color: var(--hb-soft); }
+body.mm-main-page .mm-hero--blue .mm-hero__eyebrow { border-color: #fff; }
+body.mm-main-page .mm-hero--blue .mm-hero__facts li { color: var(--hb-text); }
+
+/* Buttons: cyan "Join Now" + navy "Learn More" look, with the white offset shadow */
+body.mm-main-page .mm-hero--blue .pill-btn-primary {
+    background: var(--hb-cyan);
+    border-color: var(--hb-cyan);
+    color: #fff;
+    box-shadow: 4px 5px 0 #fff;
+}
+body.mm-main-page .mm-hero--blue .pill-btn-primary:hover,
+body.mm-main-page .mm-hero--blue .pill-btn-primary:focus-visible {
+    background: #00a3cc;
+    border-color: #00a3cc;
+    color: #fff;
+    box-shadow: 2px 3px 0 #fff;
+}
+body.mm-main-page .mm-hero--blue .pill-btn-secondary {
+    background: #151f6d;
+    border-color: #fff;
+    color: #fff;
+    box-shadow: 4px 5px 0 #fff;
+}
+body.mm-main-page .mm-hero--blue .pill-btn-secondary:hover,
+body.mm-main-page .mm-hero--blue .pill-btn-secondary:focus-visible {
+    background: #0d1447;
+    border-color: #fff;
+    color: #fff;
+    box-shadow: 2px 3px 0 #fff;
+}
+body.mm-main-page .mm-hero--blue .pill-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #fff; }
+body.mm-main-page .mm-hero--blue .pill-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* Banner picture: no frame. The box, white rim, light fill and cyan offset
+   shadow are gone; the picture keeps its own shape and sits on the blue. */
+body.mm-main-page .mm-hero--blue .mm-hero__visual {
+    min-height: 0;
+    height: auto;
+    aspect-ratio: auto;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+}
+body.mm-main-page .mm-hero--blue .mm-hero__visual::after { display: none; }
+body.mm-main-page .mm-hero--blue .mm-hero__visual img {
+    position: static;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 18px;
+    filter: drop-shadow(0 24px 40px rgba(8, 12, 60, .35));
+}
+
+/* ------------------------------------------------------------ responsive */
+@media (max-width: 720px) {
+    .mm-hero__deco--frame { width: 64px; height: 64px; border-width: 11px; left: 62%; }
+    .mm-hero__deco--ball1 { width: 36px; height: 36px; top: 44%; }
+    .mm-hero__deco--cube2 { display: none; }
+    body.mm-main-page .mm-hero--blue .mm-hero__visual { box-shadow: none; min-height: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mm-hero__blob,
+    .mm-hero__deco,
+    .mm-hero__dot { animation: none; }
+    .mm-hero__dot { display: none; }
+}
+
+/* Breathing room between the red moving banner and this first card. */
+body.mm-main-page .mm-hero.mm-hero--blue {
+    margin-top: clamp(16px, 2.4vw, 30px);
+}
