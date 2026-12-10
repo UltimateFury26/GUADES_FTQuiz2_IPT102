@@ -1,12 +1,13 @@
 /* ============================================================================
    FTQuiz2_Products.css  -  Products page in the mogumogu.com/products style
    ----------------------------------------------------------------------------
-   A grid of bottle cards. At rest each card shows the bottle and the flavor name on a soft glow of the
-   flavor's colour. On hover / keyboard focus / tap the card lifts, the bottle rises and shrinks, and a
-   wavy panel in the flavor's solid colour slides up with the name, description and a pill button.
+   A grid of bottle cards. At rest every card is Mogu Mogu sky blue with the bottle and the flavor name.
+   On hover / keyboard focus / tap the card lifts and the blue is replaced (circle wipe) by the flavor's
+   colour with a water splash and floating ice cubes; the bottle rises and tilts, and a wavy panel with
+   hills slides up with the name, description and a pill button.
 
    The colour is --c, set per card from the product's BackgroundColor (Admin > Products). Cards with no
-   colour fall back to the Mogu Mogu sky blue. Loaded last in the "refresh" bundle.
+   colour use a warm yellow on hover. Loaded last in the "refresh" bundle.
    ========================================================================== */
 
 .mm-pg-page { --pg-gap: clamp(14px, 1.7vw, 24px); }
@@ -24,8 +25,11 @@
 
 /* ------------------------------------------------------------------ card */
 .mm-pcard {
-    --c: #1aa7e8;
+    --c: #ffd36e;                         /* flavour colour (hover); overridden per card by the product's colour */
+    --f: var(--c);                        /* the colour actually painted on hover: a richer version of --c */
     --ink: #17216c;
+    --rest-a: #5fcdf6;
+    --rest-b: #00a9e4;
     position: relative;
     flex: 0 1 calc((100% - var(--pg-gap) * 3) / 4);
     min-width: 0;
@@ -33,13 +37,22 @@
     overflow: hidden;
     isolation: isolate;
     border-radius: 22px;
-    background: var(--c);
-    background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--c) 45%, #fff) 0%, var(--c) 80%);
+    background: #00a9e4;
+    background: radial-gradient(circle at 50% 38%, var(--rest-a) 0%, var(--rest-b) 78%);
     color: var(--ink);
     box-shadow: 0 6px 18px rgba(21, 31, 109, .10);
     transition: transform .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s ease;
 }
 .mm-pcard.is-dark { --ink: #fff; }
+/* Product colours are pastel tints, so lift saturation a little and settle the lightness for the hover colour.
+   Dark admin-chosen colours are used exactly as chosen. */
+@supports (color: hsl(from red h s l)) {
+    .mm-pcard:not(.is-dark) { --f: hsl(from var(--c) h calc(s * 1.1) 68); }
+}
+.mm-pcard {
+    --f-lt: color-mix(in srgb, var(--f) 62%, #fff);
+    --f-dk: color-mix(in srgb, var(--f) 78%, #000);
+}
 
 .mm-pcard:hover,
 .mm-pcard:focus-within,
@@ -47,6 +60,56 @@
     transform: translateY(-6px);
     box-shadow: 0 18px 34px rgba(21, 31, 109, .22);
 }
+
+/* ------------------------------------------ resting backdrop (blue card decoration)
+   A white halo with soft rings behind the bottle, drifting bubbles, and pale hills along the bottom.
+   They sit at z-index -1 / under the bottle, so the colour wipe on hover covers them. */
+.mm-pcard::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    top: 41%;
+    width: 80%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, .78) 0%, rgba(255, 255, 255, .4) 58%, rgba(255, 255, 255, .16) 100%);
+    box-shadow: 0 0 0 clamp(10px, 1.1vw, 16px) rgba(255, 255, 255, .16),
+                0 0 0 clamp(24px, 2.6vw, 38px) rgba(255, 255, 255, .09);
+    transform: translate(-50%, -50%);
+    animation: mmPHalo 6s ease-in-out infinite alternate;
+}
+.mm-pcard::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    --b: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, .95) 0 14%, rgba(255, 255, 255, .45) 15% 58%, rgba(255, 255, 255, .18) 59% 100%);
+    background:
+        var(--b) 12% 14% / 15px 15px no-repeat,
+        var(--b) 86% 22% / 24px 24px no-repeat,
+        var(--b) 8% 48% / 28px 28px no-repeat,
+        var(--b) 92% 56% / 14px 14px no-repeat,
+        var(--b) 20% 70% / 12px 12px no-repeat,
+        var(--b) 80% 74% / 18px 18px no-repeat,
+        var(--b) 50% 6% / 10px 10px no-repeat;
+    animation: mmPBubbles 7s ease-in-out infinite alternate;
+}
+.mm-pcard__visual::before {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 26%;
+    background:
+        radial-gradient(ellipse 62% 100% at 10% 100%, rgba(255, 255, 255, .26) 0 97%, transparent 100%),
+        radial-gradient(ellipse 70% 82% at 92% 100%, rgba(255, 255, 255, .2) 0 97%, transparent 100%);
+    transition: opacity .3s ease;
+}
+.mm-pcard:hover .mm-pcard__visual::before,
+.mm-pcard:focus-within .mm-pcard__visual::before,
+.mm-pcard.is-open .mm-pcard__visual::before { opacity: 0; }
+@keyframes mmPHalo { to { transform: translate(-50%, -50%) scale(1.05); } }
+@keyframes mmPBubbles { to { transform: translateY(-9px); } }
 
 /* --------------------------------------------------- bottle + resting name */
 .mm-pcard__visual {
@@ -63,6 +126,15 @@
     position: absolute;
     inset: 6% 12% 23%;
     display: block;
+}
+.mm-pcard__bottle::after {            /* soft floor shadow under the bottle, like mogumogu.com */
+    content: "";
+    position: absolute;
+    left: 14%; right: 14%; bottom: -2%;
+    height: 5%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(0, 50, 110, .38), rgba(0, 50, 110, 0));
+    transition: opacity .3s ease;
 }
 .mm-pcard__bottle img {
     display: block;
@@ -94,7 +166,7 @@
     font-family: var(--mg-font-display);
     font-size: clamp(22px, 2.1vw, 30px);
     line-height: 1.05;
-    color: var(--ink);
+    color: #17216c;                      /* navy on the blue resting card */
     transition: opacity .3s ease, transform .45s cubic-bezier(.2, .8, .2, 1);
 }
 
@@ -106,7 +178,7 @@
     bottom: 0;
     height: 50%;
     z-index: 2;
-    transform: translateY(calc(100% + 64px));   /* the extra 64px keeps the wave out of sight while closed */
+    transform: translateY(calc(100% + 84px));   /* the extra 84px keeps the wave out of sight while closed */
     transition: transform .55s cubic-bezier(.2, .8, .2, 1);
     pointer-events: none;                /* a closed panel must not steal clicks from the card */
 }
@@ -114,12 +186,14 @@
     position: absolute;
     left: 0;
     right: 0;
-    top: -55px;
+    top: -79px;
     width: 100%;
-    height: 56px;
-    fill: var(--c);
+    height: 80px;
     display: block;
 }
+.mm-pcard__wave .f { fill: var(--f); }
+.mm-pcard__wave .d { fill: var(--f-dk); }
+.mm-pcard__wave .l { fill: rgba(255, 255, 255, .3); }
 .mm-pcard__body {
     position: relative;
     height: 100%;
@@ -130,7 +204,7 @@
     justify-content: center;
     gap: 8px;
     text-align: center;
-    background: var(--c);
+    background: var(--f);
     color: var(--ink);
 }
 .mm-pcard.is-dark .mm-pcard__body { color: #fff; }
@@ -176,7 +250,71 @@
     outline: none;
 }
 
+/* ------------------------------------------ hover backdrop: colour, splash, ice cubes */
+.mm-pcard__fx {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: radial-gradient(circle at 50% 36%, var(--f-lt) 0%, var(--f) 72%);
+    clip-path: circle(0% at 50% 58%);
+    -webkit-clip-path: circle(0% at 50% 58%);
+    transition: clip-path .75s cubic-bezier(.2, .8, .2, 1), -webkit-clip-path .75s cubic-bezier(.2, .8, .2, 1);
+}
+.mm-pcard__visual { z-index: 1; }
+.mm-pcard__splash {
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    width: 100%;
+    height: 66%;
+    fill: currentColor;
+    color: rgba(255, 255, 255, .55);
+    opacity: 0;
+    transform: scale(.55);
+    transform-origin: 50% 50%;
+    transition: opacity .5s ease .1s, transform .7s cubic-bezier(.2, .8, .2, 1) .05s;
+}
+.mm-pcard__cube {
+    position: absolute;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .62);
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .85), 0 6px 12px rgba(0, 0, 0, .08);
+    opacity: 0;
+    transform: scale(.2) rotate(0deg);
+    transition: opacity .4s ease, transform .6s cubic-bezier(.3, 1.4, .5, 1);
+}
+.mm-pcard__cube--a { top: 7%;  left: 7%;   width: 17%; aspect-ratio: 1; --r: -16deg; transition-delay: .12s; }
+.mm-pcard__cube--b { top: 17%; right: 8%;  width: 13%; aspect-ratio: 1; --r: 20deg;  transition-delay: .2s; }
+.mm-pcard__cube--c { top: 4%;  right: 36%; width: 9%;  aspect-ratio: 1; --r: -8deg;  transition-delay: .28s; }
+
 /* ----------------------------------------------------------- hover state */
+.mm-pcard:hover .mm-pcard__fx,
+.mm-pcard:focus-within .mm-pcard__fx,
+.mm-pcard.is-open .mm-pcard__fx {
+    clip-path: circle(140% at 50% 58%);
+    -webkit-clip-path: circle(140% at 50% 58%);
+}
+.mm-pcard:hover .mm-pcard__splash,
+.mm-pcard:focus-within .mm-pcard__splash,
+.mm-pcard.is-open .mm-pcard__splash {
+    opacity: 1;
+    transform: scale(1);
+    animation: mmPSplash 5s ease-in-out .8s infinite alternate;
+}
+.mm-pcard:hover .mm-pcard__cube,
+.mm-pcard:focus-within .mm-pcard__cube,
+.mm-pcard.is-open .mm-pcard__cube {
+    opacity: 1;
+    transform: scale(1) rotate(var(--r, 0deg));
+    animation: mmPCube 4.5s ease-in-out .9s infinite alternate;
+}
+.mm-pcard:hover .mm-pcard__bottle::after,
+.mm-pcard:focus-within .mm-pcard__bottle::after,
+.mm-pcard.is-open .mm-pcard__bottle::after { opacity: 0; }
+@keyframes mmPSplash { to { transform: scale(1.05) rotate(4deg); } }
+@keyframes mmPCube { to { translate: 0 -8px; } }
+
 .mm-pcard:hover .mm-pcard__panel,
 .mm-pcard:focus-within .mm-pcard__panel,
 .mm-pcard.is-open .mm-pcard__panel {
@@ -186,7 +324,7 @@
 .mm-pcard:hover .mm-pcard__bottle img,
 .mm-pcard:focus-within .mm-pcard__bottle img,
 .mm-pcard.is-open .mm-pcard__bottle img {
-    transform: translateY(-6%) scale(.74);
+    transform: translateY(-6%) scale(.74) rotate(-5deg);
 }
 .mm-pcard:hover .mm-pcard__label,
 .mm-pcard:focus-within .mm-pcard__label,
@@ -213,7 +351,12 @@
     .mm-pcard__bottle img,
     .mm-pcard__label,
     .mm-pcard__panel,
-    .mm-pcard__btn { transition: none; }
+    .mm-pcard::before,
+    .mm-pcard::after,
+    .mm-pcard__fx,
+    .mm-pcard__splash,
+    .mm-pcard__cube,
+    .mm-pcard__btn { transition: none; animation: none !important; }
 }
 
 
