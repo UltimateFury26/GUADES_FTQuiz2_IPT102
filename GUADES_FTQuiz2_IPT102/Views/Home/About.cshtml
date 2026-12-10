@@ -54,10 +54,30 @@
 
     @* 2. What makes it different *@
     <section class="mm-os-zest" aria-labelledby="zestTitle">
+        @* Water motion, after the Motion Library's Ripples, Bokeh and Morphing blob backgrounds (pure CSS) *@
+        <div class="mm-os-zest__fx" aria-hidden="true">
+            <span class="mm-os-zest__splash mm-os-zest__splash--a"></span>
+            <span class="mm-os-zest__splash mm-os-zest__splash--b"></span>
+            <span class="mm-os-zest__ripple"></span>
+            <span class="mm-os-zest__ripple"></span>
+            <span class="mm-os-zest__ripple"></span>
+            @for (int i = 0; i < 14; i++)
+            {
+                <span class="mm-os-zest__drop" style="--x:@(4 + i * 7)%;--s:@(8 + (i * 7) % 16)px;--t:@(8 + (i * 5) % 7)s;--d:-@((i * 13) % 11)s;--dx:@(((i % 2) * 2 - 1) * (14 + (i * 9) % 30))px"></span>
+            }
+        </div>
+        <span class="mm-os-zest__cube mm-os-zest__cube--a" aria-hidden="true"></span>
+        <span class="mm-os-zest__cube mm-os-zest__cube--b" aria-hidden="true"></span>
+        <span class="mm-os-zest__ring" aria-hidden="true"></span>
         <img class="mm-os-zest__hand" src="@(media)hand-passionfruit.png" alt="A hand holding a passion fruit Mogu Mogu" loading="lazy" decoding="async" data-mg-reveal />
         <div class="mm-os-zest__copy" data-mg-reveal>
             <h2 class="mm-os-tilt" id="zestTitle">Quench with<br />refreshing zest</h2>
             <p>Fruit juice and nata de coco in one bottle. The jelly is made from coconut water, so every sip comes with something to chew.</p>
+            <ul class="mm-os-zest__chips" aria-label="In every bottle">
+                <li>Fruit juice</li>
+                <li>Nata de coco</li>
+                <li>Coconut water jelly</li>
+            </ul>
         </div>
     </section>
 

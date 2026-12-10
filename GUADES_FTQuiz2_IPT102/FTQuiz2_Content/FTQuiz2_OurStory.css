@@ -23,6 +23,7 @@ body.mm-main-page .mm-os h2 {
     margin: 0;
     font-size: clamp(32px, 4.2vw, 62px);
     line-height: 1.05;
+    word-spacing: .14em;
     text-transform: uppercase;
 }
 
@@ -120,34 +121,131 @@ body.mm-main-page .mm-os-story__frame img { display: block; width: 100%; height:
 }
 @keyframes mmOsFloat { to { translate: 0 -12px; } }
 
-/* --------------------------------------------------- 2. What is in the bottle */
+/* --------------------------------------------------- 2. What is in the bottle
+   Yellow tile like mogumogu.com: hand and bottle on the left, tilted white headline,
+   navy copy and three ingredient chips on the right. */
 body.mm-main-page .mm-os .mm-os-zest {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
-    min-height: clamp(480px, 44vw, 640px);
-    background: linear-gradient(100deg, #ffdf01 0%, #ffc901 55%, #ffc601 100%);
+    isolation: isolate;
+    min-height: clamp(480px, 44vw, 660px);
+    background: linear-gradient(100deg, #ffe600 0%, #ffc901 55%, #ffb800 100%);
     color: #fff;
 }
 body.mm-main-page .mm-os-zest__hand {
+    position: relative;
+    z-index: 1;
     align-self: end;
     width: 100%;
     max-width: 600px;
     height: auto;
-    justify-self: end;
+    justify-self: center;
 }
 .mm-os-zest__copy {
-    padding: 40px clamp(24px, 5vw, 80px) 40px 24px;
+    position: relative;
+    z-index: 1;
+    max-width: 640px;
+    padding: 40px clamp(24px, 5vw, 80px) 40px 0;
     transform: rotate(-4deg);
 }
-body.mm-main-page .mm-os .mm-os-zest h2 { color: #fff; text-shadow: 0 2px 12px rgba(150, 90, 0, .25); }
+body.mm-main-page .mm-os .mm-os-zest h2 {
+    font-size: clamp(36px, 4.6vw, 76px);
+    color: #fff;
+    text-shadow: 3px 3px 0 var(--os-navy);
+}
 body.mm-main-page .mm-os-zest__copy p {
-    max-width: 40ch;
-    margin: 18px 0 0;
-    font-size: clamp(17px, 1.4vw, 21px);
+    max-width: 38ch;
+    margin: 22px 0 0;
+    font-size: clamp(17px, 1.5vw, 25px);
     font-weight: 600;
     line-height: 1.55;
     color: var(--os-navy);
+}
+.mm-os-zest__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 12px;
+    margin: 26px 0 0;
+    padding: 0;
+    list-style: none;
+}
+.mm-os-zest__chips li {
+    padding: 8px 20px;
+    border: 2px solid var(--os-navy);
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 3px 3px 0 var(--os-navy);
+    color: var(--os-navy);
+    font-family: var(--mm-type-display);
+    font-size: clamp(13px, 1.05vw, 17px);
+    letter-spacing: .03em;
+}
+.mm-os-zest__chips li:nth-child(2) { background: #00b1e2; color: #fff; }
+.mm-os-zest__chips li:nth-child(3) { background: #d43b36; color: #fff; }
+
+.mm-os-zest__cube, .mm-os-zest__ring { position: absolute; z-index: 0; display: block; pointer-events: none; }
+.mm-os-zest__cube {
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .5);
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .85);
+    animation: mmOsFloat 8s ease-in-out infinite alternate;
+}
+.mm-os-zest__cube--a { top: 9%; right: 6%; width: 60px; height: 60px; transform: rotate(16deg); }
+.mm-os-zest__cube--b { bottom: 10%; right: 30%; width: 38px; height: 38px; transform: rotate(-20deg); animation-delay: -4s; }
+.mm-os-zest__ring {
+    top: -90px; left: -70px;
+    width: 280px; height: 280px;
+    border: 28px solid rgba(255, 255, 255, .35);
+    border-radius: 50%;
+}
+/* Water motion: ripples spread from behind the bottle, droplets rise like bubbles and two
+   soft splash blobs morph slowly. Everything sits behind the bottle and the text. */
+.mm-os-zest__fx { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.mm-os-zest__ripple {
+    position: absolute;
+    left: 27%; top: 50%;
+    width: 150px; height: 150px;
+    border: 5px solid rgba(255, 255, 255, .75);
+    border-radius: 50%;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.3);
+    animation: mmOsRipple 7.5s ease-out infinite;
+}
+.mm-os-zest__ripple:nth-of-type(2) { animation-delay: 2.5s; }
+.mm-os-zest__ripple:nth-of-type(3) { animation-delay: 5s; }
+@keyframes mmOsRipple {
+    0%   { opacity: .85; transform: translate(-50%, -50%) scale(.3); }
+    100% { opacity: 0;   transform: translate(-50%, -50%) scale(6); }
+}
+.mm-os-zest__drop {
+    position: absolute;
+    bottom: -30px;
+    left: var(--x);
+    width: var(--s); height: var(--s);
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fff 0 18%, rgba(255, 255, 255, .55) 45%, rgba(255, 255, 255, .2) 100%);
+    opacity: 0;
+    animation: mmOsRise var(--t) ease-in infinite;
+    animation-delay: var(--d);
+}
+@keyframes mmOsRise {
+    0%   { opacity: 0; transform: translate(0, 0) scale(.6); }
+    15%  { opacity: 1; }
+    85%  { opacity: .9; }
+    100% { opacity: 0; transform: translate(var(--dx), -680px) scale(1.1); }
+}
+.mm-os-zest__splash {
+    position: absolute;
+    background: rgba(255, 255, 255, .28);
+    animation: mmOsMorph 11s ease-in-out infinite alternate;
+}
+.mm-os-zest__splash--a { right: -60px; bottom: -80px; width: 340px; height: 300px; }
+.mm-os-zest__splash--b { left: 38%; top: -70px; width: 190px; height: 170px; animation-delay: -5s; background: rgba(255, 255, 255, .22); }
+@keyframes mmOsMorph {
+    0%   { border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%; transform: rotate(0deg) scale(1); }
+    50%  { border-radius: 40% 60% 45% 55% / 60% 40% 60% 40%; }
+    100% { border-radius: 55% 45% 60% 40% / 45% 55% 45% 55%; transform: rotate(25deg) scale(1.12); }
 }
 /* The rotated copy block keeps its tilt; the reveal only fades it, so the two never fight. */
 .mm-os-zest__copy[data-mg-reveal],
@@ -254,6 +352,9 @@ body.mm-main-page .mm-os-next__btn:focus-visible { outline: 3px solid var(--os-n
     .mm-os-zest__copy[data-mg-reveal],
     .mm-os-zest__copy[data-mg-reveal].is-in { transform: rotate(-2deg); }
     .mm-os-zest__copy { order: -1; padding: 44px 24px 8px; }
+    .mm-os-zest__chips { justify-content: center; }
+    body.mm-main-page .mm-os-zest__copy p { margin-left: auto; margin-right: auto; }
+    .mm-os-zest__copy { text-align: center; }
     body.mm-main-page .mm-os-zest__hand { justify-self: center; max-width: 440px; }
     .mm-os-story__media { order: -1; }
     .mm-os-story__frame { transform: rotate(1.5deg); }
@@ -262,7 +363,10 @@ body.mm-main-page .mm-os-next__btn:focus-visible { outline: 3px solid var(--os-n
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .mm-os-story__frame, .mm-os-story__cube { animation: none; }
+    .mm-os-story__frame, .mm-os-story__cube, .mm-os-zest__cube,
+    .mm-os-zest__ripple, .mm-os-zest__drop, .mm-os-zest__splash { animation: none; }
+    .mm-os-zest__drop { display: none; }
+    .mm-os-zest__ripple { opacity: .35; transform: translate(-50%, -50%) scale(2.6); }
     .mm-os-parade__track { animation: none; }
     .mm-os-parade { overflow-x: auto; }
 }
