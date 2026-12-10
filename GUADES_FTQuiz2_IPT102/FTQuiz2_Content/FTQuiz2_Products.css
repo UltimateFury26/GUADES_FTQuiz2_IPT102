@@ -1,0 +1,221 @@
+/* ============================================================================
+   FTQuiz2_Products.css  -  Products page in the mogumogu.com/products style
+   ----------------------------------------------------------------------------
+   A grid of bottle cards. At rest each card shows the bottle and the flavor name on a soft glow of the
+   flavor's colour. On hover / keyboard focus / tap the card lifts, the bottle rises and shrinks, and a
+   wavy panel in the flavor's solid colour slides up with the name, description and a pill button.
+
+   The colour is --c, set per card from the product's BackgroundColor (Admin > Products). Cards with no
+   colour fall back to the Mogu Mogu sky blue. Loaded last in the "refresh" bundle.
+   ========================================================================== */
+
+.mm-pg-page { --pg-gap: clamp(14px, 1.7vw, 24px); }
+
+.mm-pgrid {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--pg-gap);
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0;
+}
+
+/* ------------------------------------------------------------------ card */
+.mm-pcard {
+    --c: #1aa7e8;
+    --ink: #17216c;
+    position: relative;
+    flex: 0 1 calc((100% - var(--pg-gap) * 3) / 4);
+    min-width: 0;
+    aspect-ratio: 5 / 7;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: 22px;
+    background: var(--c);
+    background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--c) 45%, #fff) 0%, var(--c) 80%);
+    color: var(--ink);
+    box-shadow: 0 6px 18px rgba(21, 31, 109, .10);
+    transition: transform .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s ease;
+}
+.mm-pcard.is-dark { --ink: #fff; }
+
+.mm-pcard:hover,
+.mm-pcard:focus-within,
+.mm-pcard.is-open {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 34px rgba(21, 31, 109, .22);
+}
+
+/* --------------------------------------------------- bottle + resting name */
+.mm-pcard__visual {
+    position: absolute;
+    inset: 0;
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    outline: none;
+}
+/* The wrapper must NOT be transformed: a transformed parent isolates the photo and breaks the multiply blend.
+   The motion is applied to the <img> itself instead. */
+.mm-pcard__bottle {
+    position: absolute;
+    inset: 6% 12% 23%;
+    display: block;
+}
+.mm-pcard__bottle img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;            /* the photos have a white background: let the colour show through */
+    transform-origin: 50% 60%;
+    transition: transform .55s cubic-bezier(.2, .8, .2, 1);
+}
+.mm-pcard.is-dark .mm-pcard__bottle img {
+    mix-blend-mode: normal;              /* on a dark colour keep the bottle on a white card so it stays readable */
+    background: #fff;
+    border-radius: 20px;
+}
+.mm-pcard__placeholder {
+    display: grid;
+    place-items: center;
+    width: 62%;
+    aspect-ratio: 3 / 4;
+    border-radius: 28px;
+    background: rgba(255, 255, 255, .8);
+    color: #17216c;
+    font-family: var(--mg-font-display);
+    font-size: 64px;
+}
+.mm-pcard__label {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 6.5%;
+    text-align: center;
+    font-family: var(--mg-font-display);
+    font-size: clamp(22px, 2.1vw, 30px);
+    line-height: 1.05;
+    color: var(--ink);
+    transition: opacity .3s ease, transform .45s cubic-bezier(.2, .8, .2, 1);
+}
+
+/* ------------------------------------------------------- the wavy panel */
+.mm-pcard__panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 50%;
+    z-index: 2;
+    transform: translateY(calc(100% + 64px));   /* the extra 64px keeps the wave out of sight while closed */
+    transition: transform .55s cubic-bezier(.2, .8, .2, 1);
+    pointer-events: none;                /* a closed panel must not steal clicks from the card */
+}
+.mm-pcard__wave {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -55px;
+    width: 100%;
+    height: 56px;
+    fill: var(--c);
+    display: block;
+}
+.mm-pcard__body {
+    position: relative;
+    height: 100%;
+    padding: 2px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-align: center;
+    background: var(--c);
+    color: var(--ink);
+}
+.mm-pcard.is-dark .mm-pcard__body { color: #fff; }
+.mm-pcard__title {
+    margin: 0;
+    font-family: var(--mg-font-display);
+    font-size: clamp(22px, 2vw, 28px);
+    line-height: 1.05;
+    color: inherit;
+}
+.mm-pcard__desc {
+    margin: 0;
+    max-width: 24ch;
+    font-family: var(--mg-font-body);
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.45;
+    color: inherit;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.mm-pcard__btn {
+    margin-top: 6px;
+    display: inline-block;
+    padding: 9px 26px;
+    border: 2px solid currentColor;
+    border-radius: 999px;
+    color: inherit;
+    font-family: var(--mg-font-display);
+    font-size: 15px;
+    line-height: 1.1;
+    text-decoration: none;
+    box-shadow: 3px 4px 0 rgba(255, 255, 255, .95);   /* the offset white edge on the mogumogu.com button */
+    transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+.mm-pcard__btn:hover,
+.mm-pcard__btn:focus-visible {
+    transform: translate(2px, 3px);
+    box-shadow: 1px 1px 0 rgba(255, 255, 255, .95);
+    background: rgba(255, 255, 255, .22);
+    outline: none;
+}
+
+/* ----------------------------------------------------------- hover state */
+.mm-pcard:hover .mm-pcard__panel,
+.mm-pcard:focus-within .mm-pcard__panel,
+.mm-pcard.is-open .mm-pcard__panel {
+    transform: translateY(0);
+    pointer-events: auto;
+}
+.mm-pcard:hover .mm-pcard__bottle img,
+.mm-pcard:focus-within .mm-pcard__bottle img,
+.mm-pcard.is-open .mm-pcard__bottle img {
+    transform: translateY(-6%) scale(.74);
+}
+.mm-pcard:hover .mm-pcard__label,
+.mm-pcard:focus-within .mm-pcard__label,
+.mm-pcard.is-open .mm-pcard__label {
+    opacity: 0;
+    transform: translateY(14px);
+}
+.mm-pcard__visual:focus-visible { outline: 3px solid #fff; outline-offset: -6px; border-radius: 22px; }
+
+/* ----------------------------------------------------------- responsive */
+@media (max-width: 1100px) {
+    .mm-pcard { flex-basis: calc((100% - var(--pg-gap) * 2) / 3); }
+}
+@media (max-width: 780px) {
+    .mm-pcard { flex-basis: calc((100% - var(--pg-gap)) / 2); }
+    .mm-pcard__desc { font-size: 12.5px; -webkit-line-clamp: 2; }
+    .mm-pcard__btn { padding: 8px 20px; font-size: 14px; }
+}
+@media (max-width: 460px) {
+    .mm-pcard { flex-basis: 100%; max-width: 340px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .mm-pcard,
+    .mm-pcard__bottle img,
+    .mm-pcard__label,
+    .mm-pcard__panel,
+    .mm-pcard__btn { transition: none; }
+}

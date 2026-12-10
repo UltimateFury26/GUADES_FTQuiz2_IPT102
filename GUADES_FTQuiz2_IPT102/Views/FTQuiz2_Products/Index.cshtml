@@ -1,11 +1,13 @@
 @model GUADES_FTQuiz2_IPT102.FTQuiz2_ViewModels.FTQuiz2_ProductsIndexViewModel
 @{
-    // Published products only. The carousel follows the Mogu Mogu Manila flavor presentation;
-    // every slide still links to this project's own product details page.
+    // Published products only, laid out like the mogumogu.com products page: a grid of bottle cards.
+    // Hovering (or tapping on touch screens) a card turns it into the flavor's colour, lifts the bottle and
+    // slides up a wavy panel with the flavor name, description and a button. The colour comes from the
+    // product's BackgroundColor (Admin > Products); every card still links to this project's own details page.
     ViewBag.Title = "Mogu Mogu Flavors";
 }
 
-<div class="mm-flavors-page" data-mg-flavor-carousel>
+<div class="mm-flavors-page mm-pg-page" data-mg-product-grid>
     <header class="mm-flavors-heading">
         <p class="mm-flavors-heading__eyebrow">Find your favourite</p>
         <h1 class="mm-flavors-heading__title">Mogu Mogu Flavors</h1>
@@ -18,60 +20,45 @@
     }
     else
     {
-        // The band behind the arrows takes the colour of the active slide (the script keeps it in step);
-        // this is the first slide's colour so the page is right before any script runs.
-        var firstProduct = Model.Products[0];
-        string bandStyle = firstProduct.HasBackground ? "--carousel-bg:" + firstProduct.BackgroundColor : null;
+        <ul class="mm-pgrid" aria-label="Mogu Mogu flavors">
+            @foreach (var product in Model.Products)
+            {
+                string title = product.Flavor.Length > 0 ? product.Flavor : product.Name;
+                string detailsUrl = Url.Action("Details", "FTQuiz2_Products", new { id = product.ProductId });
 
-        <section class="@("mm-flavor-carousel" + (firstProduct.IsDarkBackground ? " is-dark" : ""))" aria-label="Browse Mogu Mogu flavors" style="@bandStyle">
-            <button class="mm-flavor-carousel__arrow mm-flavor-carousel__arrow--prev" type="button" data-flavor-prev aria-label="Previous flavor">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
-            </button>
-
-            <div class="mm-flavor-carousel__viewport">
-                @for (int i = 0; i < Model.Products.Count; i++)
-                {
-                    var product = Model.Products[i];
-                    <article class="mm-flavor-slide @(i == 0 ? "is-active" : "")@(product.HasBackground ? " has-bg" : "")@(product.IsDarkBackground ? " is-dark" : "")" style="@(product.HasBackground ? "--slide-bg:" + product.BackgroundColor : null)" data-bg="@product.BackgroundColor" data-flavor-slide aria-hidden="@(i == 0 ? "false" : "true")" @(i == 0 ? null : "hidden")>
-                        <a class="mm-flavor-slide__visual" href="@Url.Action("Details", "FTQuiz2_Products", new { id = product.ProductId })" aria-label="View @product.Name details">
+                <li class="@("mm-pcard" + (product.IsDarkBackground ? " is-dark" : "") + (product.HasBackground ? " has-bg" : ""))" style="@(product.HasBackground ? "--c:" + product.BackgroundColor : null)" data-pcard>
+                    <a class="mm-pcard__visual" href="@detailsUrl" aria-label="View @product.Name details">
+                        <span class="mm-pcard__bottle">
                             @if (product.ImageUrl.Length > 0)
                             {
-                                <img src="@product.ImageUrl" alt="@product.Name bottle" decoding="async" />
+                                <img src="@product.ImageUrl" alt="@product.Name bottle" loading="lazy" decoding="async" />
                             }
                             else
                             {
-                                <span class="mm-flavor-slide__placeholder" aria-hidden="true">@product.PlaceholderLetter</span>
+                                <span class="mm-pcard__placeholder" aria-hidden="true">@product.PlaceholderLetter</span>
                             }
-                        </a>
-                        <div class="mm-flavor-slide__copy">
-                            <p class="mm-flavor-slide__eyebrow">Mogu Mogu Flavors</p>
-                            <h2>@(product.Flavor.Length > 0 ? product.Flavor : product.Name)</h2>
-                            <h3>WITH NATA DE COCO</h3>
+                        </span>
+                        <span class="mm-pcard__label">@title</span>
+                    </a>
+
+                    <div class="mm-pcard__panel">
+                        <svg class="mm-pcard__wave" viewBox="0 0 400 56" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+                            <path d="M0 56V30c20-2 34-6 50-16C66 4 94 0 112 14c8 6 14 12 34 12h40c14-12 24-22 34-18 10 4 14 14 30 18 30 8 60 4 86-6 12-5 22-12 36-6 8 4 12 8 18 14V56Z" />
+                            <circle cx="278" cy="14" r="13" />
+                            <rect x="338" y="8" width="18" height="18" rx="3" transform="rotate(38 347 17)" />
+                        </svg>
+                        <div class="mm-pcard__body">
+                            <h2 class="mm-pcard__title">@title</h2>
                             @if (product.ShortDescription.Length > 0)
                             {
-                                <p class="mm-flavor-slide__description">@product.ShortDescription</p>
+                                <p class="mm-pcard__desc">@product.ShortDescription</p>
                             }
-                            <a class="mm-flavor-slide__link" href="@Url.Action("Details", "FTQuiz2_Products", new { id = product.ProductId })">Discover this flavor <span aria-hidden="true">&rarr;</span></a>
+                            <a class="mm-pcard__btn" href="@detailsUrl">Discover now</a>
                         </div>
-                    </article>
-                }
-            </div>
-
-            <button class="mm-flavor-carousel__arrow mm-flavor-carousel__arrow--next" type="button" data-flavor-next aria-label="Next flavor">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
-            </button>
-
-            <div class="mm-flavor-carousel__footer">
-                <span class="mm-flavor-carousel__count"><span data-flavor-current>01</span><span aria-hidden="true"> / </span>@Model.Products.Count</span>
-                <div class="mm-flavor-carousel__dots" role="group" aria-label="Choose a flavor">
-                    @for (int i = 0; i < Model.Products.Count; i++)
-                    {
-                        var product = Model.Products[i];
-                        <button type="button" class="mm-flavor-carousel__dot @(i == 0 ? "is-active" : "")" data-flavor-dot="@i" aria-label="Show @product.Flavor" aria-pressed="@(i == 0 ? "true" : "false")"></button>
-                    }
-                </div>
-            </div>
-        </section>
+                    </div>
+                </li>
+            }
+        </ul>
 
         <noscript>
             <div class="mm-flavor-fallback">

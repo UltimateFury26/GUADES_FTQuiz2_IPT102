@@ -242,6 +242,8 @@
     <Content Include="FTQuiz2_Media\Story\yogurt.png" />
     <Content Include="FTQuiz2_Content\FTQuiz2_Footer.css" />
     <Content Include="FTQuiz2_Content\FTQuiz2_Scrollbar.css" />
+    <Content Include="FTQuiz2_Content\FTQuiz2_Products.css" />
+    <Content Include="FTQuiz2_Scripts\FTQuiz2_Products.js" />
     <Content Include="Global.asax" />
     <Content Include="Scripts\jquery-3.7.0.js" />
     <Content Include="Scripts\jquery-3.7.0.min.js" />
