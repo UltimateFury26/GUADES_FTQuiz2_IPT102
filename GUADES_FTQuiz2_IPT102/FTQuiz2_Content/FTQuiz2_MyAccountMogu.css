@@ -1,0 +1,342 @@
+/* ============================================================================
+   FTQuiz2_MyAccountMogu.css - My Account in the Login / Sign Up look
+   Blue gradient canvas, drifting blobs, rising bokeh, white cards, Jost type,
+   cyan pill buttons. Scoped to body.FTQuiz2_account .acct-stage (0,3,1) so it
+   beats the body.FTQuiz2_account rules in FTQuiz2_Admin.css / MoguRefresh.css.
+   Linked from Views/FTQuiz2_MyAccount/Index.cshtml (FTQuiz2_Head section).
+   ========================================================================== */
+@font-face {
+    font-family: "Jost";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("../FTQuiz2_Media/Fonts/jost-variable.woff2") format("woff2");
+}
+
+body.FTQuiz2_account {
+    --ac-navy: #151f6d;
+    --ac-cyan: #00b5e2;
+    --ac-line: #b9bdd8;
+    --ac-muted: #7a7fa3;
+    background: linear-gradient(160deg, #1b2585 0%, #232d92 45%, #1e3c8f 100%) fixed !important;
+    overflow-x: hidden;
+}
+
+/* Page frame sits above the moving layer; header (sticky, z 500) and footer stay as they are. */
+body.FTQuiz2_account .site-body,
+body.FTQuiz2_account .page-inner { background: transparent !important; }
+body.FTQuiz2_account .page-inner { position: relative; z-index: 1; }
+body.FTQuiz2_account .mm-footer { position: relative; z-index: 1; }
+
+/* ------------------------------------------------ moving background (same as Login) */
+body.FTQuiz2_account .acct-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+body.FTQuiz2_account .acct-bg__blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: .95;
+    will-change: transform;
+}
+body.FTQuiz2_account .acct-bg__blob--1 {
+    width: 56vw; height: 56vw; left: -14vw; bottom: -16vw;
+    background: radial-gradient(circle, #6a34a0 0%, rgba(90,45,140,0) 72%);
+    animation: mmAcctDrift1 18s ease-in-out infinite alternate;
+}
+body.FTQuiz2_account .acct-bg__blob--2 {
+    width: 50vw; height: 50vw; right: -12vw; top: -10vw;
+    background: radial-gradient(circle, #5a70d8 0%, rgba(74,95,196,0) 70%);
+    animation: mmAcctDrift2 22s ease-in-out infinite alternate;
+}
+body.FTQuiz2_account .acct-bg__blob--3 {
+    width: 44vw; height: 44vw; right: -8vw; bottom: 6vw;
+    background: radial-gradient(circle, #4d66cc 0%, rgba(63,87,184,0) 70%);
+    animation: mmAcctDrift3 26s ease-in-out infinite alternate;
+}
+body.FTQuiz2_account .acct-bg__blob--4 {
+    width: 26vw; height: 26vw; left: 8vw; top: -8vw;
+    background: radial-gradient(circle, #00b5e2 0%, rgba(0,181,226,0) 70%);
+    opacity: .28;
+    animation: mmAcctDrift4 20s ease-in-out infinite alternate;
+}
+@keyframes mmAcctDrift1 { from { transform: translate(0,0) scale(1); }   to { transform: translate(14vw,-10vw) scale(1.18); } }
+@keyframes mmAcctDrift2 { from { transform: translate(0,0) scale(1.1); } to { transform: translate(-12vw,12vw) scale(.92); } }
+@keyframes mmAcctDrift3 { from { transform: translate(0,0) scale(.95); } to { transform: translate(-10vw,-8vw) scale(1.2); } }
+@keyframes mmAcctDrift4 { from { transform: translate(0,0) scale(1); }   to { transform: translate(16vw,14vw) scale(1.25); } }
+
+body.FTQuiz2_account .acct-bg__dot {
+    position: absolute;
+    left: var(--x);
+    bottom: -120px;
+    width: var(--s);
+    height: var(--s);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .5);
+    filter: blur(2px);
+    opacity: 0;
+    animation: mmAcctRise var(--d) linear var(--t) infinite;
+    will-change: transform, opacity;
+}
+body.FTQuiz2_account .acct-bg__dot--bokeh {
+    width: calc(var(--s) * 1.6);
+    height: calc(var(--s) * 1.6);
+    background: radial-gradient(circle, rgba(170,200,255,.45) 0%, rgba(120,160,255,.18) 55%, rgba(120,160,255,0) 72%);
+    filter: blur(6px);
+}
+@keyframes mmAcctRise {
+    0%   { transform: translate3d(0, 0, 0); opacity: 0; }
+    12%  { opacity: .9; }
+    50%  { transform: translate3d(var(--w), -60vh, 0); }
+    88%  { opacity: .7; }
+    100% { transform: translate3d(calc(var(--w) * -1), -118vh, 0); opacity: 0; }
+}
+@keyframes mmAcctIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+/* ------------------------------------------------ page header (white on blue) */
+body.FTQuiz2_account .acct-stage {
+    font-family: "Jost", "Nunito", "Segoe UI", Arial, sans-serif;
+    color: var(--ac-navy);
+    padding-bottom: clamp(32px, 5vw, 64px);
+}
+body.FTQuiz2_account .acct-stage .settings-page { max-width: 1120px; margin: 0 auto; }
+body.FTQuiz2_account .acct-stage .settings-page-header {
+    display: block;
+    padding: clamp(18px, 3vw, 34px) 0 0;
+    margin: 0 0 30px;
+    border: 0;
+    background: none;
+    text-align: center;
+    animation: mmAcctIn .7s ease both;
+}
+body.FTQuiz2_account .acct-stage .settings-title {
+    margin: 0;
+    color: #fff;
+    font-family: "Jost", "Nunito", sans-serif;
+    font-size: clamp(34px, 4.6vw, 48px);
+    font-weight: 800;
+    letter-spacing: 0;
+    line-height: 1.12;
+    text-transform: none;
+}
+body.FTQuiz2_account .acct-stage .settings-page-intro {
+    margin: 6px 0 0;
+    color: rgba(255, 255, 255, .82);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* ------------------------------------------------ cards (Login card look) */
+body.FTQuiz2_account .acct-stage .settings-grid { gap: 24px; align-items: start; }
+body.FTQuiz2_account .acct-stage .settings-card {
+    padding: clamp(24px, 3.4vw, 38px);
+    background: #fff;
+    border: 0;
+    border-radius: 14px;
+    box-shadow: 0 24px 60px rgba(8, 12, 60, .35);
+    overflow: visible;
+    animation: mmAcctIn .8s .08s ease both;
+}
+body.FTQuiz2_account .acct-stage .settings-card-password { animation-delay: .16s; }
+body.FTQuiz2_account .acct-stage .settings-card-heading {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    margin: 0 0 22px;
+    padding: 0 0 18px;
+    border-bottom: 1px solid #e6e8f3;
+}
+body.FTQuiz2_account .acct-stage .settings-card-icon {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: rgba(0, 181, 226, .12);
+    color: var(--ac-cyan);
+}
+body.FTQuiz2_account .acct-stage .settings-card-icon svg {
+    width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+body.FTQuiz2_account .acct-stage .settings-card-heading h2 {
+    margin: 0;
+    color: var(--ac-navy);
+    font-family: "Jost", "Nunito", sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 0;
+    line-height: 1.2;
+    text-transform: none;
+}
+body.FTQuiz2_account .acct-stage .settings-card-heading p {
+    margin: 2px 0 0;
+    color: var(--ac-muted);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* ------------------------------------------------ fields (Login input look) */
+body.FTQuiz2_account .acct-stage .settings-field-group { display: grid; gap: 18px; }
+body.FTQuiz2_account .acct-stage .form-field { margin: 0; }
+body.FTQuiz2_account .acct-stage .form-label {
+    display: block;
+    margin: 0 0 7px;
+    color: var(--ac-navy);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+}
+body.FTQuiz2_account .acct-stage .form-input,
+body.FTQuiz2_account .acct-stage .form-input:-webkit-autofill {
+    display: block;
+    width: 100%;
+    height: 50px;
+    min-height: 50px;
+    margin: 0;
+    padding: 0 16px;
+    box-sizing: border-box;
+    border: 1px solid var(--ac-line);
+    border-radius: 8px;
+    background-color: #fff;
+    color: var(--ac-navy);
+    -webkit-text-fill-color: var(--ac-navy);
+    font-family: "Jost", "Nunito", "Segoe UI", Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    box-shadow: none;
+    -webkit-box-shadow: 0 0 0 1000px #fff inset;
+    transition: border-color .2s, box-shadow .2s;
+}
+body.FTQuiz2_account .acct-stage input[type="password"].form-input:not(:placeholder-shown) {
+    font-family: Arial, "Segoe UI", sans-serif;
+    letter-spacing: .14em;
+}
+body.FTQuiz2_account .acct-stage .form-input::placeholder { color: #b3b6cf; -webkit-text-fill-color: #b3b6cf; opacity: 1; }
+body.FTQuiz2_account .acct-stage .form-input:focus {
+    border-color: var(--ac-cyan);
+    outline: 0;
+    box-shadow: 0 0 0 3px rgba(0, 181, 226, .18);
+    -webkit-box-shadow: 0 0 0 1000px #fff inset, 0 0 0 3px rgba(0, 181, 226, .18);
+}
+body.FTQuiz2_account .acct-stage .password-field { position: relative; }
+body.FTQuiz2_account .acct-stage .password-field .form-input { padding-right: 52px; }
+body.FTQuiz2_account .acct-stage .password-toggle {
+    position: absolute; top: 50%; right: 6px; left: auto; bottom: auto;
+    width: 40px; height: 40px; margin: 0; padding: 0;
+    transform: translateY(-50%);
+    display: grid; place-items: center;
+    background: transparent; border: 0; border-radius: 8px;
+    color: #8c90b0; cursor: pointer;
+}
+body.FTQuiz2_account .acct-stage .password-toggle:hover { background: transparent; color: var(--ac-navy); }
+body.FTQuiz2_account .acct-stage .pwd-caps { right: 52px; }
+
+body.FTQuiz2_account .acct-stage .settings-readonly-wrap { position: relative; display: block; }
+body.FTQuiz2_account .acct-stage .settings-readonly-wrap .readonly-field {
+    display: block;
+    height: 50px;
+    margin: 0;
+    padding: 0 100px 0 16px;
+    overflow: hidden;
+    border: 1px dashed var(--ac-line);
+    border-radius: 8px;
+    background: #f4f5fb;
+    color: var(--ac-muted);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 48px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+body.FTQuiz2_account .acct-stage .settings-readonly-tag {
+    position: absolute; top: 50%; right: 10px;
+    padding: 4px 9px;
+    transform: translateY(-50%);
+    border-radius: 999px;
+    background: #e6e8f3;
+    color: var(--ac-navy);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+body.FTQuiz2_account .acct-stage .settings-field-note,
+body.FTQuiz2_account .acct-stage .form-hint {
+    margin: 6px 0 0;
+    color: #a3a7c4;
+    font-size: 13px;
+    font-weight: 600;
+}
+body.FTQuiz2_account .acct-stage .form-error { display: block; margin-top: 6px; color: #d6264f; font-size: 13px; font-weight: 600; }
+body.FTQuiz2_account .acct-stage .alert { border-radius: 8px; font-weight: 600; margin-bottom: 18px; }
+
+/* strength meter + checklist (Sign Up colours) */
+body.FTQuiz2_account .acct-stage .pwd-strength { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+body.FTQuiz2_account .acct-stage .pwd-strength-track { flex: 1 1 auto; height: 6px; border-radius: 999px; background: #e6e8f3; overflow: hidden; }
+body.FTQuiz2_account .acct-stage .pwd-strength-fill { border-radius: 999px; }
+body.FTQuiz2_account .acct-stage .pwd-strength-label { min-width: 70px; text-align: right; color: var(--ac-navy); font-size: 12px; font-weight: 700; }
+body.FTQuiz2_account .acct-stage .pwd-rules { margin: 12px 0 0; padding: 0; list-style: none; }
+body.FTQuiz2_account .acct-stage .pwd-rules li { color: var(--ac-muted); font-size: 13px; font-weight: 600; }
+body.FTQuiz2_account .acct-stage .pwd-rules li.is-met { color: #1e8a4a; font-weight: 700; }
+body.FTQuiz2_account .acct-stage .pwd-match-note { margin: 6px 0 0; font-size: 12px; font-weight: 700; }
+body.FTQuiz2_account .acct-stage .pwd-match-note.is-ok { color: #1e8a4a; }
+body.FTQuiz2_account .acct-stage .pwd-match-note.is-bad { color: #d6264f; }
+
+/* ------------------------------------------------ footer row + cyan pill (Sign In button) */
+body.FTQuiz2_account .acct-stage .settings-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 26px;
+    padding-top: 20px;
+    border-top: 1px solid #e6e8f3;
+}
+body.FTQuiz2_account .acct-stage .settings-footer-note { color: #a3a7c4; font-size: 13px; font-weight: 600; }
+body.FTQuiz2_account .acct-stage .settings-card .settings-submit {
+    min-width: 162px;
+    min-height: 48px;
+    padding: 0 26px;
+    border: 0;
+    border-radius: 999px !important;
+    background: var(--ac-cyan) !important;
+    color: #fff !important;
+    font-family: "Jost", "Nunito", sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+    white-space: nowrap;
+    box-shadow: 0 8px 18px rgba(0, 181, 226, .35) !important;
+    transition: transform .2s, box-shadow .2s, background .2s;
+}
+body.FTQuiz2_account .acct-stage .settings-card .settings-submit:hover {
+    background: #00a3cd !important;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 22px rgba(0, 181, 226, .42) !important;
+}
+body.FTQuiz2_account .acct-stage .settings-card .settings-submit:active { transform: translateY(0); }
+body.FTQuiz2_account .acct-stage :where(a, button, input):focus-visible { outline: 3px solid rgba(0, 181, 226, .6); outline-offset: 3px; }
+
+/* Notices from the layout sit on the blue canvas */
+body.FTQuiz2_account .page-inner > .alert,
+body.FTQuiz2_account .page-inner > .mm-notices { position: relative; z-index: 1; }
+
+@media (max-width: 560px) {
+    body.FTQuiz2_account .acct-stage .settings-grid { grid-template-columns: 1fr; }
+    body.FTQuiz2_account .acct-stage .settings-card-footer { flex-direction: column; align-items: stretch; }
+    body.FTQuiz2_account .acct-stage .settings-card .settings-submit { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    body.FTQuiz2_account .acct-bg__blob,
+    body.FTQuiz2_account .acct-bg__dot,
+    body.FTQuiz2_account .acct-stage .settings-page-header,
+    body.FTQuiz2_account .acct-stage .settings-card { animation: none !important; }
+}

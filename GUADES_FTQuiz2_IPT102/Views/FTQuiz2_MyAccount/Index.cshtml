@@ -2,6 +2,7 @@
 @{
     // My Account keeps the existing two independent POST forms and their source validation behavior.
     // The body.FTQuiz2_account class is set by the controller and scopes the account-page styling.
+    // Look: same blue animated canvas as Login / Sign Up (FTQuiz2_Content/FTQuiz2_MyAccountMogu.css).
     ViewBag.Title = "My Account";
     string focusId = ViewBag.FTQuiz2_FocusId as string;
     string accountMessage = ViewBag.FTQuiz2_AccountMessage as string;
@@ -10,6 +11,26 @@
     string passwordKind = (ViewBag.FTQuiz2_PasswordMessageKind as string) ?? "error";
 }
 
+@section FTQuiz2_Head {
+    @* Linked directly (not bundled) like the Login sheet; renders after the bundles so it wins. *@
+    <link rel="preload" href="@Url.Content("~/FTQuiz2_Media/Fonts/jost-variable.woff2")" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="@Url.Content("~/FTQuiz2_Content/FTQuiz2_MyAccountMogu.css")?v=1" />
+}
+
+@* Moving background: drifting blobs + rising bokeh, same recipe as the Login page (pure CSS). *@
+<div class="acct-bg" aria-hidden="true">
+    <span class="acct-bg__blob acct-bg__blob--1"></span>
+    <span class="acct-bg__blob acct-bg__blob--2"></span>
+    <span class="acct-bg__blob acct-bg__blob--3"></span>
+    <span class="acct-bg__blob acct-bg__blob--4"></span>
+    @for (int i = 0; i < 22; i++)
+    {
+        string kind = (i % 3 == 0) ? "acct-bg__dot acct-bg__dot--bokeh" : "acct-bg__dot";
+        <span class="@kind" style="--x:@((i * 37 + 11) % 100)%; --s:@(((i % 3 == 0) ? 34 : 6) + (i * 13) % ((i % 3 == 0) ? 40 : 10))px; --d:@(16 + (i * 7) % 18)s; --t:-@((i * 5) % 28)s; --w:@(20 + (i * 11) % 50)px;"></span>
+    }
+</div>
+
+<div class="acct-stage">
 <div class="settings-page" aria-labelledby="settingsPageTitle">
     <header class="settings-page-header">
         <div>
@@ -188,6 +209,7 @@
             }
         </section>
     </div>
+</div>
 </div>
 
 @section FTQuiz2_Scripts {

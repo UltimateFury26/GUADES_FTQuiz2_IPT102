@@ -204,6 +204,7 @@
     <Content Include="FTQuiz2_Content\FTQuiz2_MoguRefresh.css" />
     <Content Include="FTQuiz2_Content\FTQuiz2_Fonts.css" />
     <Content Include="FTQuiz2_Content\FTQuiz2_MoguLogin.css" />
+    <Content Include="FTQuiz2_Content\FTQuiz2_MyAccountMogu.css" />
     <Content Include="FTQuiz2_Content\FTQuiz2_Header.css" />
     <Content Include="FTQuiz2_Content\FTQuiz2_HomeHero.css" />
     <Content Include="FTQuiz2_Content\FTQuiz2_Typography.css" />
