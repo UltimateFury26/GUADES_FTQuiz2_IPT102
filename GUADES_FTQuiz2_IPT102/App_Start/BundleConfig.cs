@@ -45,6 +45,7 @@ namespace GUADES_FTQuiz2_IPT102
                                  "~/FTQuiz2_Content/FTQuiz2_Typography.css",
                                  "~/FTQuiz2_Content/FTQuiz2_HomeChew.css",
                                  "~/FTQuiz2_Content/FTQuiz2_HomeStory.css",
+                                 "~/FTQuiz2_Content/FTQuiz2_OurStory.css",
                                  "~/FTQuiz2_Content/FTQuiz2_Footer.css",
                                  "~/FTQuiz2_Content/FTQuiz2_Scrollbar.css"));
 

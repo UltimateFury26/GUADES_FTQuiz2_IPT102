@@ -1,0 +1,191 @@
+/* ============================================================================
+   FTQuiz2_OurStory.css  —  Our Story page, after mogumogu.com/our-story
+   Same type, radius and tile colours as the homepage. Scoped to .mm-os.
+   ========================================================================== */
+
+body.mm-main-page .mm-os {
+    --os-navy: #151f6d;
+    --os-radius: 32px;
+    --os-gap: clamp(16px, 1.6vw, 24px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--os-gap);
+    padding: var(--os-gap) 0 0;
+}
+body.mm-main-page .mm-os > section {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--os-radius);
+}
+body.mm-main-page .mm-os h1,
+body.mm-main-page .mm-os h2 {
+    margin: 0;
+    font-size: clamp(32px, 4.2vw, 62px);
+    line-height: 1.05;
+    text-transform: uppercase;
+}
+
+/* ------------------------------------------------------- 1. Yellow opener */
+body.mm-main-page .mm-os .mm-os-zest {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    min-height: clamp(520px, 48vw, 706px);
+    background: linear-gradient(100deg, #ffdf01 0%, #ffc901 55%, #ffc601 100%);
+    color: #fff;
+}
+body.mm-main-page .mm-os-zest__hand {
+    align-self: end;
+    width: 100%;
+    max-width: 640px;
+    height: auto;
+    justify-self: end;
+}
+.mm-os-zest__copy {
+    padding: 40px clamp(24px, 5vw, 80px) 40px 24px;
+    transform: rotate(-4deg);
+}
+body.mm-main-page .mm-os .mm-os-zest h1 { color: #fff; text-shadow: 0 2px 12px rgba(150, 90, 0, .25); }
+body.mm-main-page .mm-os-zest__copy p {
+    max-width: 40ch;
+    margin: 18px 0 0;
+    font-size: clamp(17px, 1.4vw, 21px);
+    font-weight: 600;
+    line-height: 1.55;
+    color: var(--os-navy);
+}
+
+/* ------------------------------------------------------------ 2. The story */
+body.mm-main-page .mm-os .mm-os-story {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(24px, 4vw, 64px);
+    padding: clamp(28px, 4.5vw, 72px);
+    background: #e8f7fe;
+}
+body.mm-main-page .mm-os .mm-os-story--solo { grid-template-columns: minmax(0, 1fr); }
+body.mm-main-page .mm-os .mm-os-story h2 { color: var(--os-navy); margin-bottom: 18px; }
+body.mm-main-page .mm-os-story__copy p {
+    max-width: 66ch;
+    margin: 0 0 14px;
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--os-navy);
+    white-space: pre-line;
+}
+.mm-os-story__media {
+    overflow: hidden;
+    border: 2px solid var(--os-navy);
+    border-radius: 24px;
+    background: #fff;
+    box-shadow: 8px 8px 0 #fff;
+}
+body.mm-main-page .mm-os-story__media img { display: block; width: 100%; height: auto; }
+
+/* ------------------------------------------------------ 3. Bottle parade */
+body.mm-main-page .mm-os .mm-os-world {
+    padding: clamp(48px, 6vw, 96px) 0 clamp(32px, 4vw, 56px);
+    background: linear-gradient(115deg, #55caf5 0%, #2aaede 45%, #0b9bd3 100%);
+    text-align: center;
+}
+body.mm-main-page .mm-os .mm-os-world h2 { padding: 0 16px; color: #fff; transform: rotate(-3deg); }
+.mm-os-parade { margin-top: clamp(48px, 8vw, 130px); overflow: hidden; }
+.mm-os-parade__track {
+    display: flex;
+    width: max-content;
+    animation: mmOsSlide 32s linear infinite;
+}
+.mm-os-parade__set {
+    display: flex;
+    gap: clamp(28px, 3.6vw, 56px);
+    padding-right: clamp(28px, 3.6vw, 56px);
+}
+body.mm-main-page .mm-os-parade img {
+    width: auto;
+    height: clamp(180px, 20vw, 270px);
+    filter: drop-shadow(0 12px 10px rgba(0, 60, 110, .25));
+}
+@keyframes mmOsSlide { to { transform: translateX(-50%); } }
+
+/* -------------------------------------------------------- 4. Uniting band */
+body.mm-main-page .mm-os .mm-os-unite {
+    padding: clamp(44px, 5.5vw, 80px) 20px 0;
+    background: #00b1e2;
+    text-align: center;
+}
+body.mm-main-page .mm-os .mm-os-unite h2 { color: var(--os-navy); }
+body.mm-main-page .mm-os-unite p {
+    max-width: 46ch;
+    margin: 24px auto 0;
+    font-size: clamp(17px, 1.6vw, 24px);
+    line-height: 1.5;
+    color: #fff;
+}
+.mm-os-lineup {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    gap: 2%;
+    margin-top: clamp(36px, 5vw, 72px);
+}
+body.mm-main-page .mm-os-lineup img { display: block; width: 15%; max-width: 180px; height: auto; }
+
+/* ----------------------------------------------------- 5. Have a chew today */
+body.mm-main-page .mm-os .mm-os-chew {
+    padding: clamp(32px, 4.5vw, 64px) clamp(16px, 4vw, 64px);
+    background: #fff;
+    text-align: center;
+}
+body.mm-main-page .mm-os .mm-os-chew h2 { color: var(--os-navy); }
+.mm-os-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--os-gap);
+    margin-top: 32px;
+}
+.mm-os-card {
+    flex: 1 1 260px;
+    max-width: 380px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    padding-bottom: 28px;
+    border-radius: 16px;
+    background: #00a9e4;
+}
+body.mm-main-page .mm-os-card img { display: block; width: 100%; aspect-ratio: 31 / 24; object-fit: cover; }
+body.mm-main-page .mm-os .mm-os-card h3 { margin: 18px 20px 8px; font-size: 26px; color: var(--os-navy); text-transform: none; }
+body.mm-main-page .mm-os-card p { margin: 0 24px; font-size: 16px; font-weight: 500; line-height: 1.55; color: #0b1245; }
+.mm-os-card--red { background: #d43b36; }
+body.mm-main-page .mm-os .mm-os-card--red h3,
+body.mm-main-page .mm-os .mm-os-card--red p { color: #fff; }
+body.mm-main-page .mm-os-card a {
+    margin-top: auto;
+    padding: 14px 36px;
+    border: 1px solid #fff;
+    border-radius: 999px;
+    box-shadow: 3px 3px 0 #fff;
+    color: #fff;
+    font-family: var(--mm-type-display);
+    text-decoration: none;
+}
+body.mm-main-page .mm-os-card--red p { margin-bottom: 20px; }
+body.mm-main-page .mm-os-card a:hover { background: #fff; color: #d43b36; }
+body.mm-main-page .mm-os-card a:focus-visible { outline: 3px solid var(--os-navy); outline-offset: 4px; }
+
+@media (max-width: 860px) {
+    body.mm-main-page .mm-os { --os-radius: 22px; }
+    body.mm-main-page .mm-os .mm-os-zest,
+    body.mm-main-page .mm-os .mm-os-story { grid-template-columns: minmax(0, 1fr); }
+    .mm-os-zest__copy { order: -1; padding: 44px 24px 8px; transform: rotate(-2deg); }
+    body.mm-main-page .mm-os-zest__hand { justify-self: center; max-width: 460px; }
+    .mm-os-story__media { order: -1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mm-os-parade__track { animation: none; }
+    .mm-os-parade { overflow-x: auto; }
+}
