@@ -2,58 +2,73 @@
 @using GUADES_FTQuiz2_IPT102.FTQuiz2_ViewModels
 @{
     // One public destination for the company introduction, contact details and owner directory.
-    // All editable details come from the existing SQL-backed business profile/contact/owner records.
+    // All editable details still come from the SQL-backed business profile / contact / owner records.
+    // Laid out in the same rounded-tile style as Home, Products and Our Story. Styles: FTQuiz2_Content/FTQuiz2_AboutUs.css
     ViewBag.Title = "About Us";
+
+    string media = Url.Content("~/FTQuiz2_Media/Story/");
+    string chew = Url.Content("~/FTQuiz2_Media/Chew/");
+    string[] lineup = { "cotton-candy", "bubblegum", "lychee", "strawberry", "mango" };
 }
 
-<div class="mm-aboutus-page">
-    <section class="mm-aboutus-hero" aria-labelledby="aboutusTitle">
-        <div class="mm-aboutus-hero__visual">
+<div class="mm-ab">
+
+    @* 1. Blue opener: tilted title, tagline and the hero picture *@
+    <section class="mm-ab-hero" aria-labelledby="aboutusTitle">
+        <div class="mm-ab-hero__copy">
+            <p class="mm-ab-eyebrow">The people and company behind the brand</p>
+            <h1 class="mm-ab-tilt" id="aboutusTitle">About<br />@Model.BusinessName</h1>
+            @if (Model.Tagline.Length > 0)
+            {
+                <p class="mm-ab-hero__tagline">@Model.Tagline</p>
+            }
+            <a class="mm-ab-btn" href="#aboutus-contact">Get in touch</a>
+        </div>
+        <div class="mm-ab-hero__visual">
             @if (Model.HeroImageUrl.Length > 0)
             {
-                <img src="@Model.HeroImageUrl" alt="Mogu Mogu drinks" decoding="async" />
+                <div class="mm-ab-frame"><img src="@Model.HeroImageUrl" alt="Mogu Mogu drinks" decoding="async" /></div>
             }
             else
             {
-                <div class="mm-aboutus-hero__fallback" aria-hidden="true">MOGU MOGU</div>
+                <div class="mm-ab-hero__bottles" aria-hidden="true">
+                    <img src="@(chew)chew-melon.png" alt="" />
+                    <img src="@(chew)chew-lychee.png" alt="" />
+                    <img src="@(chew)chew-mango.png" alt="" />
+                </div>
             }
-        </div>
-        <div class="mm-aboutus-hero__copy">
-            <p class="mm-aboutus-hero__eyebrow">The people and company behind the brand</p>
-            <h1 id="aboutusTitle">@Model.BusinessName</h1>
-            @if (Model.Tagline.Length > 0)
-            {
-                <p class="mm-aboutus-hero__tagline">@Model.Tagline</p>
-            }
-            @if (Model.HasBrandStory)
-            {
-                <p class="mm-aboutus-hero__story">@Model.BrandStory</p>
-            }
-            <a class="pill-btn pill-btn-primary" href="#aboutus-contact">Get in touch</a>
         </div>
     </section>
 
-    <section class="mm-aboutus-contact-section" id="aboutus-contact" aria-labelledby="aboutusContactTitle">
-        <div class="mm-aboutus-section-heading">
-            <p class="mm-aboutus-section-heading__eyebrow">We'd love to hear from you</p>
-            <h2 id="aboutusContactTitle">Get in touch</h2>
-            <p>For questions and enquiries, use the contact details below.</p>
-        </div>
+    @* 2. The brand story (only when the business has written a real one) *@
+    @if (Model.HasBrandStory)
+    {
+        <section class="mm-ab-story" aria-labelledby="aboutusStoryTitle">
+            <h2 id="aboutusStoryTitle">Who we are</h2>
+            <p>@Model.BrandStory</p>
+        </section>
+    }
+
+    @* 3. Contact details *@
+    <section class="mm-ab-contact" id="aboutus-contact" aria-labelledby="aboutusContactTitle">
+        <p class="mm-ab-eyebrow mm-ab-eyebrow--navy">We'd love to hear from you</p>
+        <h2 class="mm-ab-tilt" id="aboutusContactTitle">Get in touch</h2>
+        <p class="mm-ab-lead">For questions and enquiries, use the contact details below.</p>
 
         @if (Model.HasContact)
         {
-            <div class="mm-aboutus-contact-grid">
+            <div class="mm-ab-cards">
                 @if (Model.Email.Length > 0)
                 {
-                    <article class="mm-aboutus-contact-card">
-                        <span class="mm-aboutus-contact-card__label">Email us</span>
+                    <article class="mm-ab-card">
+                        <span class="mm-ab-card__label">Email us</span>
                         <a href="@("mailto:" + Model.Email)">@Model.Email</a>
                     </article>
                 }
                 @if (Model.PhoneDisplay.Length > 0)
                 {
-                    <article class="mm-aboutus-contact-card">
-                        <span class="mm-aboutus-contact-card__label">Call us</span>
+                    <article class="mm-ab-card">
+                        <span class="mm-ab-card__label">Call us</span>
                         @if (Model.PhoneHref.Length > 0)
                         {
                             <a href="@("tel:" + Model.PhoneHref)">@Model.PhoneDisplay</a>
@@ -66,22 +81,22 @@
                 }
                 @if (Model.Address.Length > 0)
                 {
-                    <article class="mm-aboutus-contact-card">
-                        <span class="mm-aboutus-contact-card__label">Find us</span>
+                    <article class="mm-ab-card">
+                        <span class="mm-ab-card__label">Find us</span>
                         <span>@Model.Address</span>
                     </article>
                 }
                 @if (Model.FacebookUrl.Length > 0)
                 {
-                    <article class="mm-aboutus-contact-card">
-                        <span class="mm-aboutus-contact-card__label">Facebook</span>
+                    <article class="mm-ab-card">
+                        <span class="mm-ab-card__label">Facebook</span>
                         <a href="@Model.FacebookUrl" target="_blank" rel="noopener">@FTQuiz2_BusinessFormat.DisplayUrl(Model.FacebookUrl)</a>
                     </article>
                 }
                 @if (Model.InstagramUrl.Length > 0)
                 {
-                    <article class="mm-aboutus-contact-card">
-                        <span class="mm-aboutus-contact-card__label">Instagram</span>
+                    <article class="mm-ab-card">
+                        <span class="mm-ab-card__label">Instagram</span>
                         <a href="@Model.InstagramUrl" target="_blank" rel="noopener">@FTQuiz2_BusinessFormat.DisplayUrl(Model.InstagramUrl)</a>
                     </article>
                 }
@@ -93,20 +108,19 @@
         }
     </section>
 
-    <section class="mm-aboutus-team-section" aria-labelledby="aboutusTeamTitle">
-        <div class="mm-aboutus-section-heading mm-aboutus-section-heading--left">
-            <p class="mm-aboutus-section-heading__eyebrow">The people behind the name</p>
-            <h2 id="aboutusTeamTitle">Owners &amp; company</h2>
-            <p>Company and representative information supplied by the business.</p>
-        </div>
+    @* 4. Owners and company *@
+    <section class="mm-ab-team" aria-labelledby="aboutusTeamTitle">
+        <p class="mm-ab-eyebrow mm-ab-eyebrow--blue">The people behind the name</p>
+        <h2 id="aboutusTeamTitle">Owners &amp; company</h2>
+        <p class="mm-ab-lead">Company and representative information supplied by the business.</p>
 
         @if (Model.HasOwners)
         {
-            <div class="mm-aboutus-team">
+            <div class="mm-ab-people">
                 @foreach (var owner in Model.Owners)
                 {
-                    <article class="mm-aboutus-person @(owner.IsPlaceholder ? "mm-aboutus-person--placeholder" : "")">
-                        <div class="mm-aboutus-person__avatar" aria-hidden="true">
+                    <article class="mm-ab-person @(owner.IsPlaceholder ? "mm-ab-person--placeholder" : "")">
+                        <div class="mm-ab-person__avatar" aria-hidden="true">
                             @if (owner.PhotoUrl.Length > 0)
                             {
                                 <img src="@owner.PhotoUrl" alt="" loading="lazy" />
@@ -116,23 +130,23 @@
                                 @owner.Initial
                             }
                         </div>
-                        <div class="mm-aboutus-person__content">
+                        <div class="mm-ab-person__content">
                             @if (owner.IsPlaceholder)
                             {
-                                <span class="mm-aboutus-person__status">Information to be completed</span>
+                                <span class="mm-ab-person__status">Information to be completed</span>
                             }
-                            <h3 class="mm-aboutus-person__name">@owner.FullName</h3>
+                            <h3 class="mm-ab-person__name">@owner.FullName</h3>
                             @if (owner.Position.Length > 0)
                             {
-                                <p class="mm-aboutus-person__role">@owner.Position</p>
+                                <p class="mm-ab-person__role">@owner.Position</p>
                             }
                             @if (owner.Bio.Length > 0)
                             {
-                                <p class="mm-aboutus-person__bio">@owner.Bio</p>
+                                <p class="mm-ab-person__bio">@owner.Bio</p>
                             }
                             @if (owner.Email.Length > 0)
                             {
-                                <a class="mm-aboutus-person__email" href="@("mailto:" + owner.Email)">@owner.Email</a>
+                                <a class="mm-ab-person__email" href="@("mailto:" + owner.Email)">@owner.Email</a>
                             }
                         </div>
                     </article>
@@ -145,11 +159,17 @@
         }
     </section>
 
-    <section class="mm-aboutus-cta">
-        <div>
-            <h2>Discover the Mogu Mogu range</h2>
-            <p>Explore the published flavours and find the one you want to try next.</p>
+    @* 5. Bottle line-up and link to the products *@
+    <section class="mm-ab-range" aria-labelledby="aboutusRangeTitle">
+        <h2 id="aboutusRangeTitle">Discover the<br />Mogu Mogu range</h2>
+        <p>Explore the published flavours and find the one you want to try next.</p>
+        <a class="mm-ab-btn mm-ab-btn--navy" href="@Url.Action("Index", "FTQuiz2_Products")">Explore products</a>
+        <div class="mm-ab-lineup" aria-hidden="true">
+            @foreach (string flavor in lineup)
+            {
+                <img src="@(media + flavor).png" alt="" loading="lazy" />
+            }
         </div>
-        <a class="pill-btn pill-btn-primary" href="@Url.Action("Index", "FTQuiz2_Products")">Explore products</a>
     </section>
+
 </div>

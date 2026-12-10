@@ -1,0 +1,241 @@
+/* ============================================================================
+   FTQuiz2_AboutUs.css  -  About Us page, in the same style as Home, Products and Our Story
+   Rounded colour tiles, tilted Mogu Display headlines, navy text, white offset-shadow buttons.
+   Scoped to .mm-ab. Loaded in the "refresh" bundle after FTQuiz2_OurStory.css.
+   ========================================================================== */
+
+body.mm-main-page .mm-ab {
+    --ab-navy: #151f6d;
+    --ab-radius: 32px;
+    --ab-gap: clamp(16px, 1.6vw, 24px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ab-gap);
+    padding: var(--ab-gap) 0 0;
+}
+body.mm-main-page .mm-ab > section {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--ab-radius);
+}
+body.mm-main-page .mm-ab h1,
+body.mm-main-page .mm-ab h2 {
+    margin: 0;
+    font-size: clamp(32px, 4.2vw, 62px);
+    line-height: 1.05;
+    text-transform: uppercase;
+}
+.mm-ab-tilt { transform: rotate(-3deg); transform-origin: left center; }
+
+body.mm-main-page .mm-ab-eyebrow {
+    margin: 0 0 12px;
+    font-family: var(--mm-type-display);
+    font-size: 13px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #fff;
+}
+body.mm-main-page .mm-ab-eyebrow--navy { color: var(--ab-navy); }
+body.mm-main-page .mm-ab-eyebrow--blue { color: #078ec7; }
+body.mm-main-page .mm-ab-lead {
+    max-width: 52ch;
+    margin: 14px 0 0;
+    font-size: clamp(15px, 1.3vw, 18px);
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+/* ----- pill button: the white offset-shadow button used on Products and Our Story */
+body.mm-main-page .mm-ab-btn {
+    display: inline-block;
+    margin-top: 26px;
+    padding: 14px 36px;
+    border: 1px solid #fff;
+    border-radius: 999px;
+    box-shadow: 3px 3px 0 #fff;
+    color: #fff;
+    font-family: var(--mm-type-display);
+    text-decoration: none;
+    transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, color .2s ease;
+}
+body.mm-main-page .mm-ab-btn:hover,
+body.mm-main-page .mm-ab-btn:focus-visible {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 #fff;
+    background: #fff;
+    color: var(--ab-navy);
+    outline: none;
+}
+body.mm-main-page .mm-ab-btn--navy { border-color: var(--ab-navy); box-shadow: 3px 3px 0 var(--ab-navy); color: var(--ab-navy); }
+body.mm-main-page .mm-ab-btn--navy:hover,
+body.mm-main-page .mm-ab-btn--navy:focus-visible { background: var(--ab-navy); color: #fff; box-shadow: 1px 1px 0 var(--ab-navy); }
+
+/* ------------------------------------------------------------ 1. Blue opener */
+body.mm-main-page .mm-ab .mm-ab-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    align-items: center;
+    gap: clamp(24px, 4vw, 64px);
+    padding: clamp(36px, 5vw, 80px) clamp(24px, 5vw, 80px);
+    background: linear-gradient(115deg, #55caf5 0%, #2aaede 45%, #0b9bd3 100%);
+    color: #fff;
+}
+body.mm-main-page .mm-ab-hero h1 { color: #fff; text-shadow: 3px 3px 0 rgba(21, 31, 109, .22); }
+body.mm-main-page .mm-ab-hero__tagline {
+    max-width: 40ch;
+    margin: 22px 0 0;
+    font-size: clamp(17px, 1.5vw, 22px);
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--ab-navy);
+}
+.mm-ab-frame {
+    overflow: hidden;
+    border: 2px solid var(--ab-navy);
+    border-radius: 24px;
+    background: #fff;
+    box-shadow: 8px 8px 0 #fff;
+}
+body.mm-main-page .mm-ab-frame img { display: block; width: 100%; height: clamp(240px, 28vw, 400px); object-fit: cover; }
+.mm-ab-hero__bottles { display: flex; justify-content: center; align-items: flex-end; gap: 4%; }
+body.mm-main-page .mm-ab-hero__bottles img { width: 28%; max-width: 170px; height: auto; filter: drop-shadow(0 12px 10px rgba(0, 60, 110, .25)); }
+
+/* --------------------------------------------------------------- 2. Story */
+body.mm-main-page .mm-ab .mm-ab-story {
+    padding: clamp(28px, 4.5vw, 72px);
+    background: #e8f7fe;
+}
+body.mm-main-page .mm-ab-story h2 { margin-bottom: 18px; color: var(--ab-navy); }
+body.mm-main-page .mm-ab-story p {
+    max-width: 70ch;
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--ab-navy);
+    white-space: pre-line;
+}
+
+/* ------------------------------------------------------------- 3. Contact */
+body.mm-main-page .mm-ab .mm-ab-contact {
+    padding: clamp(36px, 5vw, 72px) clamp(20px, 5vw, 80px) clamp(36px, 5vw, 72px);
+    background: linear-gradient(100deg, #ffdf01 0%, #ffc901 55%, #ffc601 100%);
+}
+body.mm-main-page .mm-ab-contact h2 { color: #fff; text-shadow: 0 2px 12px rgba(150, 90, 0, .25); }
+body.mm-main-page .mm-ab-contact .mm-ab-lead { color: var(--ab-navy); }
+.mm-ab-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: var(--ab-gap);
+    margin-top: 30px;
+}
+.mm-ab-card {
+    min-width: 0;
+    padding: 22px 24px;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 6px 6px 0 rgba(21, 31, 109, .16);
+}
+body.mm-main-page .mm-ab-card__label {
+    display: block;
+    margin-bottom: 10px;
+    font-family: var(--mm-type-display);
+    font-size: 13px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #078ec7;
+}
+body.mm-main-page .mm-ab-card a,
+body.mm-main-page .mm-ab-card > span:last-child {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--ab-navy);
+    overflow-wrap: anywhere;
+    text-decoration: none;
+}
+body.mm-main-page .mm-ab-card a:hover { color: #d43b36; }
+
+/* --------------------------------------------------------------- 4. Owners */
+body.mm-main-page .mm-ab .mm-ab-team {
+    padding: clamp(36px, 5vw, 72px) clamp(20px, 5vw, 80px);
+    background: #fff;
+}
+body.mm-main-page .mm-ab-team h2 { color: var(--ab-navy); }
+body.mm-main-page .mm-ab-team .mm-ab-lead { color: #68708d; }
+.mm-ab-people {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--ab-gap);
+    margin-top: 30px;
+}
+.mm-ab-person {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 24px;
+    border: 2px solid var(--ab-navy);
+    border-radius: 24px;
+    background: #fffaf3;
+    box-shadow: 6px 6px 0 #00b1e2;
+}
+.mm-ab-person--placeholder { border-style: dashed; box-shadow: none; }
+.mm-ab-person__avatar {
+    flex: 0 0 80px;
+    display: grid;
+    place-items: center;
+    width: 80px;
+    height: 80px;
+    overflow: hidden;
+    border-radius: 50%;
+    background: #00b1e2;
+    color: #fff;
+    font-family: var(--mm-type-display);
+    font-size: 32px;
+}
+.mm-ab-person__avatar img { width: 100%; height: 100%; object-fit: cover; }
+.mm-ab-person__content { min-width: 0; }
+body.mm-main-page .mm-ab-person__status {
+    display: inline-block;
+    margin-bottom: 8px;
+    font-family: var(--mm-type-display);
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #d43b36;
+}
+body.mm-main-page .mm-ab-person__name { margin: 0 0 4px; font-size: 24px; line-height: 1.1; color: var(--ab-navy); }
+body.mm-main-page .mm-ab-person__role { margin: 0 0 10px; font-size: 15px; font-weight: 700; color: #078ec7; }
+body.mm-main-page .mm-ab-person__bio { margin: 0 0 10px; font-size: 15px; line-height: 1.65; color: #4a5170; }
+body.mm-main-page .mm-ab-person__email { font-size: 14px; font-weight: 700; color: var(--ab-navy); overflow-wrap: anywhere; }
+body.mm-main-page .mm-ab-person__email:hover { color: #d43b36; }
+
+/* ------------------------------------------------------ 5. Range / line-up */
+body.mm-main-page .mm-ab .mm-ab-range {
+    padding: clamp(44px, 5.5vw, 80px) 20px 0;
+    background: #00b1e2;
+    text-align: center;
+}
+body.mm-main-page .mm-ab-range h2 { color: var(--ab-navy); }
+body.mm-main-page .mm-ab-range > p {
+    max-width: 46ch;
+    margin: 22px auto 0;
+    font-size: clamp(17px, 1.6vw, 22px);
+    line-height: 1.5;
+    color: #fff;
+}
+.mm-ab-lineup {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    gap: 2%;
+    margin-top: clamp(30px, 4vw, 56px);
+}
+body.mm-main-page .mm-ab-lineup img { display: block; width: 15%; max-width: 160px; height: auto; }
+
+/* ----------------------------------------------------------- responsive */
+@media (max-width: 860px) {
+    body.mm-main-page .mm-ab { --ab-radius: 22px; }
+    body.mm-main-page .mm-ab .mm-ab-hero { grid-template-columns: minmax(0, 1fr); }
+    .mm-ab-person { padding: 18px; }
+    .mm-ab-person__avatar { flex-basis: 64px; width: 64px; height: 64px; font-size: 26px; }
+}
