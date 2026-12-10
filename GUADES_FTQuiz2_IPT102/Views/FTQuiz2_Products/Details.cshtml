@@ -4,6 +4,8 @@
     // flavour name, the Flavor picker (every published product), the Size switch (320 ML / 500 ML) and a
     // Checkout button that opens the Lazada store. 500 ML pictures live in FTQuiz2_Media/Products/500ml/
     // under the same file name as the 320 ML picture; flavours without a 500 ML picture simply do not offer the 500 ML button.
+    // Clicking another flavour does NOT reload the page: FTQuiz2_Products.js fetches that product's page and swaps only the
+    // gallery, title/description and size/checkout blocks (data-pd-swap), so the flavour strip keeps its scroll position.
     ViewBag.Title = Model.Product.Name;
     string title = Model.Product.Flavor.Length > 0 ? Model.Product.Flavor : Model.Product.Name;
 }
@@ -12,12 +14,12 @@
     <nav class="mm-pd__crumbs" aria-label="Breadcrumb">
         <a href="@Url.Action("Index", "FTQuiz2_Products")">Products</a>
         <span aria-hidden="true">/</span>
-        <span aria-current="page">@Model.Product.Name</span>
+        <span aria-current="page" data-pd-crumb>@Model.Product.Name</span>
     </nav>
 
     <section class="mm-pd__layout" aria-labelledby="productTitle">
         @* ---------------- Gallery ---------------- *@
-        <div class="mm-pd__gallery">
+        <div class="mm-pd__gallery" data-pd-swap="gallery">
             <figure class="mm-pd__tile mm-pd__tile--main">
                 @if (Model.Product.ImageUrl.Length > 0)
                 {
@@ -57,12 +59,14 @@
 
         @* ---------------- Buy box ---------------- *@
         <div class="mm-pd__info">
-            <p class="mm-pd__eyebrow">With nata de coco</p>
-            <h1 class="mm-pd__title" id="productTitle">@title</h1>
-            @if (Model.Description.Length > 0)
-            {
-                <p class="mm-pd__desc">@Model.Description</p>
-            }
+            <div data-pd-swap="head">
+                <p class="mm-pd__eyebrow">With nata de coco</p>
+                <h1 class="mm-pd__title" id="productTitle">@title</h1>
+                @if (Model.Description.Length > 0)
+                {
+                    <p class="mm-pd__desc">@Model.Description</p>
+                }
+            </div>
 
             <div class="mm-pd__field">
                 <span class="mm-pd__label" id="flavorLabel">Flavor</span>
@@ -71,6 +75,7 @@
                     {
                         bool current = p.ProductId == Model.Product.ProductId;
                         <a role="listitem"
+                           data-pd-flavor
                            class="@(current ? "mm-pd__flavor is-current" : "mm-pd__flavor")"
                            href="@Url.Action("Details", "FTQuiz2_Products", new { id = p.ProductId })"
                            title="@p.Name"
@@ -89,62 +94,27 @@
                 </div>
             </div>
 
-            <div class="mm-pd__field">
-                <span class="mm-pd__label" id="sizeLabel">Size</span>
-                <div class="mm-pd__sizes" role="radiogroup" aria-labelledby="sizeLabel" data-pd-sizes>
-                    <button type="button" class="mm-pd__size is-active" role="radio" aria-checked="true" data-size="320">320 ML</button>
-                    @if (Model.Has500Picture)
-                    {
-                        <button type="button" class="mm-pd__size" role="radio" aria-checked="false" data-size="500">500 ML</button>
-                    }
+            <div data-pd-swap="buy">
+                <div class="mm-pd__field">
+                    <span class="mm-pd__label" id="sizeLabel">Size</span>
+                    <div class="mm-pd__sizes" role="radiogroup" aria-labelledby="sizeLabel" data-pd-sizes>
+                        <button type="button" class="mm-pd__size is-active" role="radio" aria-checked="true" data-size="320">320 ML</button>
+                        @if (Model.Has500Picture)
+                        {
+                            <button type="button" class="mm-pd__size" role="radio" aria-checked="false" data-size="500">500 ML</button>
+                        }
+                    </div>
                 </div>
-            </div>
 
-            <a class="mm-pd__checkout" href="@GUADES_FTQuiz2_IPT102.FTQuiz2_ViewModels.FTQuiz2_ProductDetailsViewModel.LazadaUrl"
-               target="_blank" rel="noopener noreferrer" aria-label="Checkout on Lazada (opens in a new tab)">
-                <span class="mm-pd__checkout-text">Checkout</span>
-                <span class="mm-pd__checkout-store">
-                    <small>available at</small>
-                    <b>Lazada</b>
-                </span>
-            </a>
+                <a class="mm-pd__checkout" href="@GUADES_FTQuiz2_IPT102.FTQuiz2_ViewModels.FTQuiz2_ProductDetailsViewModel.LazadaUrl"
+                   target="_blank" rel="noopener noreferrer" aria-label="Checkout on Lazada (opens in a new tab)">
+                    <span class="mm-pd__checkout-text">Checkout</span>
+                    <span class="mm-pd__checkout-store">
+                        <small>available at</small>
+                        <b>Lazada</b>
+                    </span>
+                </a>
+            </div>
         </div>
     </section>
-
-    @if (Model.OtherProducts.Count > 0)
-    {
-        <section class="mm-section mm-products-page mm-detail-related" aria-labelledby="moreTitle">
-            <div class="mm-section__head">
-                <p class="mm-section__kicker">Keep chewing</p>
-                <h2 class="mm-section__title" id="moreTitle">Other Mogu Mogu drinks</h2>
-            </div>
-            <div class="mm-product-grid">
-                @foreach (var product in Model.OtherProducts)
-                {
-                    <article class="mm-product">
-                        <a class="mm-product__btn" href="@Url.Action("Details", "FTQuiz2_Products", new { id = product.ProductId })" aria-label="View details of @product.Name">
-                            <span class="mm-product__media">
-                                @if (product.ImageUrl.Length > 0)
-                                {
-                                    <img src="@product.ImageUrl" alt="@product.Name" loading="lazy" decoding="async" />
-                                }
-                                else
-                                {
-                                    <span class="mm-product__ph" aria-hidden="true">@product.PlaceholderLetter</span>
-                                }
-                            </span>
-                            <span class="mm-product__body">
-                                @if (product.Flavor.Length > 0)
-                                {
-                                    <span class="mm-badge">@product.Flavor</span>
-                                }
-                                <span class="mm-product__name">@product.Name</span>
-                                <span class="mm-product__more">View details</span>
-                            </span>
-                        </a>
-                    </article>
-                }
-            </div>
-        </section>
-    }
 </div>

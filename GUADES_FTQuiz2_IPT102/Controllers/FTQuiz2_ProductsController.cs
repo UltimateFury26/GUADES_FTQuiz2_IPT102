@@ -62,10 +62,6 @@ namespace GUADES_FTQuiz2_IPT102.Controllers
                 {
                     // Flavor picker: every published product, current one included, in display order.
                     model.AllProducts.Add(other.ProductId == productId ? model.Product : FTQuiz2_BusinessFormat.ToCard(other));
-
-                    if (other.ProductId == productId) { continue; }
-                    if (model.OtherProducts.Count >= FTQuiz2_ProductDetailsViewModel.OtherProductLimit) { continue; }
-                    model.OtherProducts.Add(model.AllProducts[model.AllProducts.Count - 1]);
                 }
             }
 

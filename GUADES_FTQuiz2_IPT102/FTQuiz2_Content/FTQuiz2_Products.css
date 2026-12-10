@@ -69,14 +69,10 @@
     width: 100%;
     height: 100%;
     object-fit: contain;
-    mix-blend-mode: multiply;            /* the photos have a white background: let the colour show through */
-    transform-origin: 50% 60%;
+    filter: drop-shadow(0 10px 12px rgba(21, 31, 109, .22));
+    object-position: 50% 50%;
+    transform-origin: 50% 60%;           /* the bottles are transparent cut-outs, so they sit straight on the colour */
     transition: transform .55s cubic-bezier(.2, .8, .2, 1);
-}
-.mm-pcard.is-dark .mm-pcard__bottle img {
-    mix-blend-mode: normal;              /* on a dark colour keep the bottle on a white card so it stays readable */
-    background: #fff;
-    border-radius: 20px;
 }
 .mm-pcard__placeholder {
     display: grid;
@@ -341,18 +337,26 @@ body.mm-main-page .mm-pbanner__pick {
 }
 .mm-pd__tile--main {
     grid-column: 1 / -1;
-    display: grid;
-    place-items: center;
     aspect-ratio: 16 / 9.3;
     background: var(--pd-main);
 }
+/* The bottle fills a box inset from every edge and is scaled with object-fit: contain, so the whole bottle is always
+   visible and centred whatever its picture size. (A percentage height on a grid item was what cropped it before.) */
 .mm-pd__bottle {
-    height: 92%;
-    width: auto;
-    max-width: 80%;
+    position: absolute;
+    inset: 5% 10%;
+    width: 80%;
+    height: 90%;
     object-fit: contain;
+    object-position: 50% 50%;
     filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .18));
     transition: opacity .2s ease, transform .35s var(--mm-ease, ease);
+}
+.mm-pd__ph {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
 }
 .mm-pd__bottle.is-swapping { opacity: 0; transform: scale(.96); }
 .mm-pd__ph {
@@ -378,9 +382,12 @@ body.mm-main-page .mm-pbanner__pick {
     word-break: break-word;
 }
 .mm-pd__tile--flavor img {
-    position: relative;
-    height: 78%;
-    width: auto;
+    position: absolute;
+    inset: 9% 20%;
+    width: 60%;
+    height: 82%;
+    object-fit: contain;
+    object-position: 50% 50%;
     transform: rotate(-14deg);
     filter: drop-shadow(0 12px 14px rgba(0, 0, 0, .28));
 }
@@ -420,6 +427,11 @@ body.mm-main-page .mm-pbanner__pick {
     object-fit: cover;
     display: block;
 }
+
+.mm-pd__gallery,
+.mm-pd__info [data-pd-swap] { transition: opacity .2s ease; }
+.mm-pd.is-loading .mm-pd__gallery,
+.mm-pd.is-loading .mm-pd__info [data-pd-swap] { opacity: .55; }
 
 /* ---------- buy box ---------- */
 .mm-pd__info {
@@ -468,8 +480,12 @@ body.mm-main-page .mm-pd__title,
     padding: 2px 2px 10px;
     overflow-x: auto;
     scroll-snap-type: x proximity;
-    scrollbar-width: thin;
+    /* No scrollbar-width / scrollbar-color here on purpose: setting either one makes Chrome ignore the themed
+       ::-webkit-scrollbar rules from FTQuiz2_Scrollbar.css and draw its default grey bar. The site bar applies instead. */
 }
+.mm-pd__flavors::-webkit-scrollbar { height: 12px; }
+.mm-pd__flavors::-webkit-scrollbar-track { border-left: 0; background: var(--mm-sb-track, #fef9f3); border-radius: 999px; }
+.mm-pd__flavors::-webkit-scrollbar-thumb { min-width: 56px; border-width: 3px; }
 .mm-pd__flavor {
     flex: 0 0 72px;
     height: 102px;
@@ -481,7 +497,16 @@ body.mm-main-page .mm-pd__title,
     scroll-snap-align: start;
     transition: border-color .15s ease, transform .15s ease;
 }
-.mm-pd__flavor img { height: 86px; width: auto; object-fit: contain; }
+.mm-pd__flavor { position: relative; display: block; box-sizing: border-box; }
+.mm-pd__flavor img {
+    position: absolute;
+    inset: 8px 6px;
+    width: calc(100% - 12px);
+    height: calc(100% - 16px);
+    object-fit: contain;
+    object-position: 50% 50%;
+}
+.mm-pd__flavor span { position: absolute; inset: 0; display: grid; place-items: center; }
 .mm-pd__flavor span { color: var(--pd-navy); font-weight: 900; font-size: 1.4rem; }
 .mm-pd__flavor:hover,
 .mm-pd__flavor:focus-visible { border-color: var(--pd-cyan); transform: translateY(-2px); }
@@ -532,8 +557,8 @@ body.mm-main-page .mm-pd__title,
 @media (max-width: 520px) {
     .mm-pd__gallery { gap: 12px; }
     .mm-pd__flavor { flex-basis: 62px; height: 90px; }
-    .mm-pd__flavor img { height: 74px; }
 }
 @media (prefers-reduced-motion: reduce) {
-    .mm-pd__bottle, .mm-pd__flavor, .mm-pd__checkout { transition: none; }
+    .mm-pd__bottle, .mm-pd__flavor, .mm-pd__checkout,
+    .mm-pd__gallery, .mm-pd__info [data-pd-swap] { transition: none; }
 }
