@@ -9,7 +9,7 @@
 
     string media = Url.Content("~/FTQuiz2_Media/Story/");
     // Whole-bottle pictures only. Story/ holds the 320 ML cut-outs; Chew/ the larger lychee, mango and melon.
-    string[] parade = { "Story/cotton-candy", "Story/bubblegum", "Chew/chew-lychee", "Story/strawberry", "Chew/chew-mango", "Story/peach", "Story/pineapple", "Story/blackcurrant", "Story/yogurt", "Story/orange", "Story/apple", "Story/guava", "Chew/chew-melon" };
+    string[] parade = { "Story/cotton-candy", "Story/bubblegum", "Chew/chew-lychee", "Story/strawberry", "Chew/chew-mango", "Story/peach", "Story/pineapple", "Story/blackcurrant", "Story/yogurt", "Story/orange", "Story/apple", "Story/guava", "Chew/chew-melon", "Story/coconut", "Story/grape" };
 }
 
 <div class="mm-os">
@@ -89,7 +89,7 @@
             <span class="mm-os-purpose__bubble mm-os-purpose__bubble--a" aria-hidden="true"></span>
             <span class="mm-os-purpose__bubble mm-os-purpose__bubble--b" aria-hidden="true"></span>
             <span class="mm-os-purpose__bubble mm-os-purpose__bubble--c" aria-hidden="true"></span>
-            <p class="mm-os-purpose__eyebrow" data-mg-reveal>Our purpose</p>
+            <p class="mm-os-eyebrow" data-mg-reveal>Our purpose</p>
             <h2 id="purposeTitle" data-mg-reveal>What we stand for</h2>
             <p class="mm-os-purpose__lead" data-mg-reveal>Two promises behind every sip-and-chew bottle.</p>
             <div class="mm-os-cards">
@@ -129,8 +129,22 @@
 
     @* 4. How far it has travelled *@
     <section class="mm-os-world" aria-labelledby="worldTitle">
-        <h2 id="worldTitle" data-mg-reveal>Uniting the world<br />through the joy of chewing</h2>
-        <p data-mg-reveal>Found in more than 90 countries, Mogu Mogu brings its sip-and-chew fun to every kind of refreshment break.</p>
+        <span class="mm-os-world__ring mm-os-world__ring--a" aria-hidden="true"></span>
+        <span class="mm-os-world__ring mm-os-world__ring--b" aria-hidden="true"></span>
+        <div class="mm-os-world__head">
+            <div class="mm-os-world__title" data-mg-reveal>
+                <p class="mm-os-eyebrow">Around the world</p>
+                <h2 id="worldTitle">Uniting the world<br />through the joy of chewing</h2>
+            </div>
+            <div class="mm-os-world__aside" data-mg-reveal>
+                <p>Found in more than 90 countries, Mogu Mogu brings its sip-and-chew fun to every kind of refreshment break.</p>
+                <ul class="mm-os-world__stats">
+                    <li><strong>90+</strong><span>countries</span></li>
+                    <li><strong>15</strong><span>flavours</span></li>
+                    <li><strong>2001</strong><span>first sip</span></li>
+                </ul>
+            </div>
+        </div>
         <div class="mm-os-parade" aria-hidden="true">
             <div class="mm-os-parade__track">
                 @for (int copy = 0; copy < 2; copy++)
@@ -143,16 +157,25 @@
                     </div>
                 }
             </div>
+            <span class="mm-os-parade__shelf"></span>
         </div>
     </section>
 
     @* 5. Where to go next *@
     <section class="mm-os-next" aria-labelledby="nextTitle">
+        <span class="mm-os-next__dot mm-os-next__dot--a" aria-hidden="true"></span>
+        <span class="mm-os-next__dot mm-os-next__dot--b" aria-hidden="true"></span>
         <div class="mm-os-next__copy" data-mg-reveal>
+            <p class="mm-os-eyebrow">Ready for a sip?</p>
             <h2 id="nextTitle">Pick your flavour</h2>
-            <p>Browse the range and find your next chewy favourite.</p>
+            <p>Browse the range and find your next chewy favourite, from classic lychee and mango to cotton candy and bubble gum.</p>
+            <a class="mm-os-next__btn" href="@Url.Action("Index", "FTQuiz2_Products")">See the products <span aria-hidden="true">&rarr;</span></a>
         </div>
-        <a class="mm-os-next__btn" href="@Url.Action("Index", "FTQuiz2_Products")" data-mg-reveal>See the products</a>
+        <div class="mm-os-next__bottles" aria-hidden="true">
+            <img class="mm-os-next__bottle mm-os-next__bottle--l" src="@(media)strawberry.png" alt="" loading="lazy" />
+            <img class="mm-os-next__bottle mm-os-next__bottle--c" src="@(media)lychee.png" alt="" loading="lazy" />
+            <img class="mm-os-next__bottle mm-os-next__bottle--r" src="@(media)mango.png" alt="" loading="lazy" />
+        </div>
     </section>
 
 </div>
