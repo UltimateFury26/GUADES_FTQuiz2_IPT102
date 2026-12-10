@@ -1,27 +1,22 @@
 @model GUADES_FTQuiz2_IPT102.FTQuiz2_ViewModels.FTQuiz2_AboutViewModel
 @{
-    // Our Story, laid out after mogumogu.com/our-story. The story, tagline, mission, vision and
-    // About picture still come from SQL Server. Styles: FTQuiz2_Content/FTQuiz2_OurStory.css
+    // Our Story, laid out after mogumogu.com/our-story and ordered as a story:
+    //   1 The brand story  ->  2 What is in the bottle  ->  3 Mission and vision
+    //   ->  4 Reach (90+ countries, flavour parade)  ->  5 Closing call to action.
+    // The story, tagline, mission, vision and About picture still come from SQL Server.
+    // Styles: FTQuiz2_Content/FTQuiz2_OurStory.css. Scroll reveal: data-mg-reveal (FTQuiz2_Motion.js).
     ViewBag.Title = "Our Story";
 
     string media = Url.Content("~/FTQuiz2_Media/Story/");
-    string[] lineup = { "cotton-candy", "bubblegum", "lychee", "strawberry", "mango" };
-    string[] parade = { "peach", "pineapple", "blackcurrant", "yogurt", "orange", "apple", "guava" };
+    string[] parade = { "cotton-candy", "bubblegum", "lychee", "strawberry", "mango", "peach", "pineapple", "blackcurrant", "yogurt", "orange", "apple", "guava" };
 }
 
 <div class="mm-os">
 
-    <section class="mm-os-zest" aria-labelledby="zestTitle">
-        <img class="mm-os-zest__hand" src="@(media)hand-passionfruit.png" alt="A hand holding a passion fruit Mogu Mogu" decoding="async" />
-        <div class="mm-os-zest__copy">
-            <h1 class="mm-os-tilt" id="zestTitle">Quench with<br />refreshing zest</h1>
-            <p>Fruit juice and nata de coco in one bottle. The jelly is made from coconut water, so every sip comes with something to chew.</p>
-        </div>
-    </section>
-
+    @* 1. Where it began *@
     <section class="mm-os-story @(Model.ImageUrl.Length > 0 ? "" : "mm-os-story--solo")" aria-labelledby="storyTitle">
-        <div class="mm-os-story__copy">
-            <h2 id="storyTitle">The brand story</h2>
+        <div class="mm-os-story__copy" data-mg-reveal>
+            <h1 id="storyTitle">The brand story</h1>
             @if (Model.HasStory)
             {
                 <p>@Model.BrandStory</p>
@@ -41,14 +36,51 @@
         </div>
         @if (Model.ImageUrl.Length > 0)
         {
-            <div class="mm-os-story__media">
-                <img src="@Model.ImageUrl" alt="@Model.BusinessName brand story" loading="lazy" decoding="async" />
+            <div class="mm-os-story__media" data-mg-reveal>
+                <img src="@Model.ImageUrl" alt="@Model.BusinessName brand story" decoding="async" />
             </div>
         }
     </section>
 
+    @* 2. What makes it different *@
+    <section class="mm-os-zest" aria-labelledby="zestTitle">
+        <img class="mm-os-zest__hand" src="@(media)hand-passionfruit.png" alt="A hand holding a passion fruit Mogu Mogu" loading="lazy" decoding="async" data-mg-reveal />
+        <div class="mm-os-zest__copy" data-mg-reveal>
+            <h2 class="mm-os-tilt" id="zestTitle">Quench with<br />refreshing zest</h2>
+            <p>Fruit juice and nata de coco in one bottle. The jelly is made from coconut water, so every sip comes with something to chew.</p>
+        </div>
+    </section>
+
+    @* 3. What it stands for *@
+    @if (Model.HasHighlights)
+    {
+        <section class="mm-os-purpose" aria-labelledby="purposeTitle">
+            <h2 id="purposeTitle" data-mg-reveal>What we stand for</h2>
+            <div class="mm-os-cards">
+                @if (Model.Mission.Length > 0)
+                {
+                    <article class="mm-os-card" data-mg-reveal>
+                        <img src="@(media)card-coconut.jpg" alt="" loading="lazy" />
+                        <h3>Our mission</h3>
+                        <p>@Model.Mission</p>
+                    </article>
+                }
+                @if (Model.Vision.Length > 0)
+                {
+                    <article class="mm-os-card" data-mg-reveal>
+                        <img src="@(media)card-grape.jpg" alt="" loading="lazy" />
+                        <h3>Our vision</h3>
+                        <p>@Model.Vision</p>
+                    </article>
+                }
+            </div>
+        </section>
+    }
+
+    @* 4. How far it has travelled *@
     <section class="mm-os-world" aria-labelledby="worldTitle">
-        <h2 id="worldTitle">Feel Mogu Mogu the<br />worldwide delights</h2>
+        <h2 id="worldTitle" data-mg-reveal>Uniting the world<br />through the joy of chewing</h2>
+        <p data-mg-reveal>Found in more than 90 countries, Mogu Mogu brings its sip-and-chew fun to every kind of refreshment break.</p>
         <div class="mm-os-parade" aria-hidden="true">
             <div class="mm-os-parade__track">
                 @for (int copy = 0; copy < 2; copy++)
@@ -56,7 +88,7 @@
                     <div class="mm-os-parade__set">
                         @foreach (string flavor in parade)
                         {
-                            <img src="@(media + flavor).png" alt="" />
+                            <img src="@(media + flavor).png" alt="" loading="lazy" />
                         }
                     </div>
                 }
@@ -64,43 +96,13 @@
         </div>
     </section>
 
-    <section class="mm-os-unite" aria-labelledby="uniteTitle">
-        <h2 id="uniteTitle">Uniting the world<br />through the joy of chewing</h2>
-        <p>Found in more than 90 countries, Mogu Mogu brings its sip-and-chew fun to every kind of refreshment break.</p>
-        <div class="mm-os-lineup" aria-hidden="true">
-            @foreach (string flavor in lineup)
-            {
-                <img src="@(media + flavor).png" alt="" loading="lazy" />
-            }
+    @* 5. Where to go next *@
+    <section class="mm-os-next" aria-labelledby="nextTitle">
+        <div class="mm-os-next__copy" data-mg-reveal>
+            <h2 id="nextTitle">Pick your flavour</h2>
+            <p>Browse the range and find your next chewy favourite.</p>
         </div>
-    </section>
-
-    <section class="mm-os-chew" aria-labelledby="osChewTitle">
-        <h2 id="osChewTitle">Have a chew today!</h2>
-        <div class="mm-os-cards">
-            @if (Model.Mission.Length > 0)
-            {
-                <article class="mm-os-card">
-                    <img src="@(media)card-coconut.jpg" alt="" loading="lazy" />
-                    <h3>Our mission</h3>
-                    <p>@Model.Mission</p>
-                </article>
-            }
-            @if (Model.Vision.Length > 0)
-            {
-                <article class="mm-os-card">
-                    <img src="@(media)card-grape.jpg" alt="" loading="lazy" />
-                    <h3>Our vision</h3>
-                    <p>@Model.Vision</p>
-                </article>
-            }
-            <article class="mm-os-card mm-os-card--red">
-                <img src="@(media)card-grapefruit.jpg" alt="" loading="lazy" />
-                <h3>Pick your flavour</h3>
-                <p>Browse the range and find your next chewy favourite.</p>
-                <a href="@Url.Action("Index", "FTQuiz2_Products")">See the products</a>
-            </article>
-        </div>
+        <a class="mm-os-next__btn" href="@Url.Action("Index", "FTQuiz2_Products")" data-mg-reveal>See the products</a>
     </section>
 
 </div>
