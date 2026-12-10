@@ -9,13 +9,15 @@
 
 <div class="mm-flavors-page mm-pg-page" data-mg-product-grid>
     @* Top banner, like the mogumogu.com/products hero: intro text, "Pick your flavor" and a row of bottles on a blue gradient.
-       The bottles are the published products' own photos, and each one links to its details page. *@
+       As on mogumogu.com the bottles are just decoration (not links). They are the transparent bottle cut-outs already in
+       FTQuiz2_Media/Story and FTQuiz2_Media/Chew, so they sit cleanly on the blue; the cards below are what opens a product. *@
     @{
-        var bannerBottles = new System.Collections.Generic.List<GUADES_FTQuiz2_IPT102.FTQuiz2_ViewModels.FTQuiz2_ProductCardView>();
-        foreach (var item in Model.Products)
+        string[] bannerBottles =
         {
-            if (item.ImageUrl.Length > 0) { bannerBottles.Add(item); }
-        }
+            "Story/apple.png", "Story/blackcurrant.png", "Story/strawberry.png", "Chew/chew-lychee.png",
+            "Story/guava.png", "Story/pineapple.png", "Story/orange.png", "Chew/chew-peach.png",
+            "Chew/chew-mango.png", "Chew/chew-melon.png", "Story/yogurt.png", "Story/bubblegum.png", "Story/cotton-candy.png"
+        };
     }
     <section class="mm-pbanner" aria-label="Pick your flavor">
         <div class="mm-pbanner__intro">
@@ -23,21 +25,13 @@
             <h2 class="mm-pbanner__title">Discover your taste</h2>
             <p class="mm-pbanner__sub">Available in @Model.Products.Count different @(Model.Products.Count == 1 ? "flavor" : "flavors")</p>
         </div>
-        <p class="mm-pbanner__pick">Pick your flavor</p>
-        @if (bannerBottles.Count > 0)
-        {
-            <ul class="mm-pbanner__row">
-                @foreach (var bottle in bannerBottles)
-                {
-                    string bottleTitle = bottle.Flavor.Length > 0 ? bottle.Flavor : bottle.Name;
-                    <li>
-                        <a href="@Url.Action("Details", "FTQuiz2_Products", new { id = bottle.ProductId })" title="@bottleTitle" aria-label="View @bottle.Name details">
-                            <img src="@bottle.ImageUrl" alt="@bottle.Name bottle" loading="lazy" decoding="async" />
-                        </a>
-                    </li>
-                }
-            </ul>
-        }
+        <h2 class="mm-pbanner__pick">Pick your flavor</h2>
+        <ul class="mm-pbanner__row" aria-hidden="true">
+            @foreach (string bottle in bannerBottles)
+            {
+                <li><img src="@Url.Content("~/FTQuiz2_Media/" + bottle)" alt="" loading="lazy" decoding="async" /></li>
+            }
+        </ul>
     </section>
 
     <header class="mm-flavors-heading">
