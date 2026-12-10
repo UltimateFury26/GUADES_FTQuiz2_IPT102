@@ -49,7 +49,8 @@ namespace GUADES_FTQuiz2_IPT102
                                  "~/FTQuiz2_Content/FTQuiz2_AboutUs.css",
                                  "~/FTQuiz2_Content/FTQuiz2_Footer.css",
                                  "~/FTQuiz2_Content/FTQuiz2_Scrollbar.css",
-                                 "~/FTQuiz2_Content/FTQuiz2_Products.css"));
+                                 "~/FTQuiz2_Content/FTQuiz2_Products.css",
+                                 "~/FTQuiz2_Content/FTQuiz2_AdminPages.css"));
 
             // Login page look (blue animated background). Every rule is scoped to body.mm-login.
             bundles.Add(new StyleBundle("~/FTQuiz2_Content/login")

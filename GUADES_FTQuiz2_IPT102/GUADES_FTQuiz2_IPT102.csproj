@@ -241,6 +241,7 @@
     <Content Include="FTQuiz2_Media\Story\strawberry.png" />
     <Content Include="FTQuiz2_Media\Story\yogurt.png" />
     <Content Include="FTQuiz2_Content\FTQuiz2_Footer.css" />
+    <Content Include="FTQuiz2_Content\FTQuiz2_AdminPages.css" />
     <Content Include="FTQuiz2_Content\FTQuiz2_Scrollbar.css" />
     <Content Include="FTQuiz2_Content\FTQuiz2_AboutUs.css" />
     <Content Include="FTQuiz2_Content\FTQuiz2_Products.css" />

@@ -12,11 +12,10 @@
     if (brandIcon.Length == 0) { brandIcon = Url.Content("~/favicon.ico"); }
     string appleIcon = GUADES_FTQuiz2_IPT102.FTQuiz2_Helpers.FTQuiz2_ImagePath.Resolve("FTQuiz2_Media/Brand/mogu-mogu-apple-icon.png");
 
-    // Main pages = everything except the admin and account screens. They get the
-    // mogumogumanila.com-style header (FTQuiz2_Header.css) and the marquee ticker.
+    // Main pages = everything except the account screen. Admin pages are included so they share the same
+    // header, ticker and type (FTQuiz2_Header.css / FTQuiz2_Typography.css) as the rest of the site.
     string bodyClass = ViewBag.FTQuiz2_BodyClass as string;
-    bool isMainPage = !string.Equals(bodyClass, "FTQuiz2_admin", System.StringComparison.OrdinalIgnoreCase)
-        && !string.Equals(bodyClass, "FTQuiz2_account", System.StringComparison.OrdinalIgnoreCase);
+    bool isMainPage = !string.Equals(bodyClass, "FTQuiz2_account", System.StringComparison.OrdinalIgnoreCase);
 }
 <!DOCTYPE html>
 
@@ -54,7 +53,7 @@
 
     @Html.Partial("_FTQuiz2_Chrome", chrome)
 
-    @* Marquee ticker: the moving brand strip borrowed from the Mogu Mogu look. Hidden on admin/account screens.
+    @* Marquee ticker: the moving brand strip borrowed from the Mogu Mogu look. Hidden on the account screen.
        This is the ONLY band on the site. FTQuiz2_Motion.js sets a negative animation-delay from the wall clock,
        so the strip keeps its position across page loads instead of restarting from the left edge. *@
     @if (isMainPage)

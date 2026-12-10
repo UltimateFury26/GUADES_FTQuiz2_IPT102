@@ -1,0 +1,281 @@
+/* ============================================================================
+   FTQuiz2_AdminPages.css  -  Admin screens in the same style as Home, Products,
+   Our Story and About Us: blue rounded banner, tilted Mogu Display headline,
+   navy text, offset-shadow pill buttons, soft rounded panels.
+   Loaded LAST in the "refresh" bundle. Scoped to body.FTQuiz2_admin.
+   ========================================================================== */
+
+body.mm-main-page.FTQuiz2_admin {
+    --ad-navy: #151f6d;
+    --ad-blue: #0b9bd3;
+    --ad-sky: #eaf7fd;
+    --ad-line: #d8e8f4;
+    --ad-red: #e40046;
+    --ad-gap: clamp(16px, 1.6vw, 24px);
+    background: #fff;
+}
+
+/* ------------------------------------------------------------------ Shell */
+body.mm-main-page.FTQuiz2_admin .page-inner {
+    display: block;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: var(--ad-gap) var(--mg-gutter) 0;
+}
+body.mm-main-page.FTQuiz2_admin .page-inner > * { margin-left: 0; margin-right: 0; }
+body.mm-main-page.FTQuiz2_admin .page-inner > * + * { margin-top: var(--ad-gap); }
+body.mm-main-page.FTQuiz2_admin .users-page,
+body.mm-main-page.FTQuiz2_admin .posts-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ad-gap); padding: 0; max-width: none; width: 100%; }
+body.mm-main-page.FTQuiz2_admin .users-page > *,
+body.mm-main-page.FTQuiz2_admin .posts-page > * { margin: 0; }
+
+/* ----------------------------------------------------------- Section tabs */
+body.mm-main-page.FTQuiz2_admin .mg-admin-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 0 0 3px; }
+body.mm-main-page.FTQuiz2_admin .mg-admin-tabs__link,
+body.mm-main-page.FTQuiz2_admin .tab-link {
+    padding: 9px 24px;
+    border: 1px solid var(--ad-navy);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ad-navy);
+    font-family: var(--mm-type-display);
+    font-size: 15px;
+    font-weight: 400;
+    text-decoration: none;
+    transition: background-color .2s ease, color .2s ease, box-shadow .2s ease;
+}
+body.mm-main-page.FTQuiz2_admin .mg-admin-tabs__link:hover,
+body.mm-main-page.FTQuiz2_admin .tab-link:hover { background: var(--ad-sky); color: var(--ad-navy); }
+body.mm-main-page.FTQuiz2_admin .mg-admin-tabs__link.active,
+body.mm-main-page.FTQuiz2_admin .tab-link.active { background: var(--ad-navy); color: #fff; box-shadow: 3px 3px 0 var(--ad-blue); }
+
+/* ----------------------------------------------------------------- Banner */
+body.mm-main-page.FTQuiz2_admin .admin-head,
+body.mm-main-page.FTQuiz2_admin .users-page-head,
+body.mm-main-page.FTQuiz2_admin .posts-head,
+body.mm-main-page.FTQuiz2_admin .reports-hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px 32px;
+    padding: clamp(28px, 4vw, 52px) clamp(24px, 4vw, 60px);
+    border: 0;
+    border-radius: 32px;
+    background: linear-gradient(115deg, #55caf5 0%, #2aaede 45%, #0b9bd3 100%);
+    box-shadow: none;
+    color: #fff;
+}
+body.mm-main-page.FTQuiz2_admin .admin-head > div:first-child,
+body.mm-main-page.FTQuiz2_admin .users-heading-copy { flex: 1 1 340px; min-width: 0; }
+body.mm-main-page.FTQuiz2_admin h1.admin-title {
+    display: inline-block;
+    margin: 0;
+    color: #fff;
+    font-size: clamp(32px, 4.2vw, 56px);
+    line-height: 1.05;
+    text-transform: uppercase;
+    text-shadow: 3px 3px 0 rgba(21, 31, 109, .22);
+    transform: rotate(-2deg);
+    transform-origin: left center;
+}
+body.mm-main-page.FTQuiz2_admin p.admin-sub { max-width: 58ch; margin: 18px 0 0; color: var(--ad-navy); font-size: 17px; font-weight: 600; line-height: 1.5; }
+body.mm-main-page.FTQuiz2_admin .admin-head-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+body.mm-main-page.FTQuiz2_admin .admin-count,
+body.mm-main-page.FTQuiz2_admin .users-count-card {
+    padding: 10px 20px;
+    border: 0;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ad-navy);
+    font-weight: 700;
+    box-shadow: none;
+}
+body.mm-main-page.FTQuiz2_admin .users-count-card { display: flex; flex-direction: column; align-items: center; min-width: 180px; border-radius: 22px; padding: 14px 24px; }
+body.mm-main-page.FTQuiz2_admin .users-count-label { font-size: 12px; font-weight: 600; letter-spacing: 0; text-transform: none; color: #5f6178; }
+body.mm-main-page.FTQuiz2_admin .users-count-card strong { font-family: var(--mm-type-display); font-weight: 400; font-size: 22px; color: var(--ad-navy); }
+
+/* ---------------------------------------------------------------- Buttons */
+body.mm-main-page.FTQuiz2_admin .pill-btn {
+    min-height: 44px;
+    padding: 11px 28px;
+    border: 1px solid var(--ad-navy);
+    border-radius: 999px;
+    box-shadow: 3px 3px 0 var(--ad-navy);
+    transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, color .2s ease;
+}
+body.mm-main-page.FTQuiz2_admin .pill-btn:hover,
+body.mm-main-page.FTQuiz2_admin .pill-btn:focus-visible { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ad-navy); }
+body.mm-main-page.FTQuiz2_admin .pill-btn-primary { background: var(--ad-red); color: #fff; }
+body.mm-main-page.FTQuiz2_admin .pill-btn-secondary { background: #fff; color: var(--ad-navy); }
+body.mm-main-page.FTQuiz2_admin .admin-head .pill-btn,
+body.mm-main-page.FTQuiz2_admin .posts-head .pill-btn { border-color: #fff; background: transparent; color: #fff; box-shadow: 3px 3px 0 #fff; }
+body.mm-main-page.FTQuiz2_admin .admin-head .pill-btn:hover,
+body.mm-main-page.FTQuiz2_admin .posts-head .pill-btn:hover { background: #fff; color: var(--ad-navy); box-shadow: 1px 1px 0 #fff; }
+
+body.mm-main-page.FTQuiz2_admin .row-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 34px;
+    padding: 6px 15px;
+    border: 1px solid var(--ad-navy);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ad-navy);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: none;
+}
+body.mm-main-page.FTQuiz2_admin .row-btn:hover:not(:disabled) { background: var(--ad-navy); color: #fff; }
+body.mm-main-page.FTQuiz2_admin .row-btn-danger { border-color: var(--ad-red); color: var(--ad-red); }
+body.mm-main-page.FTQuiz2_admin .row-btn-danger:hover:not(:disabled) { background: var(--ad-red); color: #fff; }
+body.mm-main-page.FTQuiz2_admin .row-btn:disabled { opacity: .35; cursor: not-allowed; }
+body.mm-main-page.FTQuiz2_admin .row-btn svg { width: 12px; height: 12px; }
+
+/* ----------------------------------------------------------------- Panels */
+body.mm-main-page.FTQuiz2_admin .users-list-panel,
+body.mm-main-page.FTQuiz2_admin .manage-products-list,
+body.mm-main-page.FTQuiz2_admin .manage-products-empty,
+body.mm-main-page.FTQuiz2_admin .posts-list-panel,
+body.mm-main-page.FTQuiz2_admin .posts-editor-panel,
+body.mm-main-page.FTQuiz2_admin .posts-empty-state,
+body.mm-main-page.FTQuiz2_admin .editor-card,
+body.mm-main-page.FTQuiz2_admin .owners-editor,
+body.mm-main-page.FTQuiz2_admin .report-card {
+    max-width: none;
+    padding: clamp(20px, 2.6vw, 36px);
+    border: 1px solid var(--ad-line);
+    border-radius: 28px;
+    background: #fff;
+    box-shadow: 0 6px 18px rgba(21, 31, 109, .07);
+}
+/* a card inside a panel is flat, so there is no box-in-box */
+body.mm-main-page.FTQuiz2_admin .posts-editor-panel .editor-card,
+body.mm-main-page.FTQuiz2_admin .owners-editor .editor-card { padding: 0; border: 0; box-shadow: none; }
+body.mm-main-page.FTQuiz2_admin h2,
+body.mm-main-page.FTQuiz2_admin h3,
+body.mm-main-page.FTQuiz2_admin h4 { color: var(--ad-navy); letter-spacing: 0; }
+body.mm-main-page.FTQuiz2_admin .manage-products-total,
+body.mm-main-page.FTQuiz2_admin .posts-list-count,
+body.mm-main-page.FTQuiz2_admin .owners-editor-count,
+body.mm-main-page.FTQuiz2_admin .reports-panel-tag { padding: 6px 14px; border: 0; border-radius: 999px; background: var(--ad-sky); color: var(--ad-navy); font-size: 13px; font-weight: 600; }
+
+body.mm-main-page.FTQuiz2_admin .business-editor-note,
+body.mm-main-page.FTQuiz2_admin .contact-editor-note,
+body.mm-main-page.FTQuiz2_admin .brand-media-guidance,
+body.mm-main-page.FTQuiz2_admin .owners-editor-guidance { border: 0; border-radius: 18px; background: var(--ad-sky); color: var(--ad-navy); }
+body.mm-main-page.FTQuiz2_admin .business-field-number,
+body.mm-main-page.FTQuiz2_admin .contact-field-number,
+body.mm-main-page.FTQuiz2_admin .owners-section-number,
+body.mm-main-page.FTQuiz2_admin .brand-media-index,
+body.mm-main-page.FTQuiz2_admin .owners-form-kicker,
+body.mm-main-page.FTQuiz2_admin .owners-form-step,
+body.mm-main-page.FTQuiz2_admin .reports-kicker,
+body.mm-main-page.FTQuiz2_admin .reports-stat-caption { display: none; }
+
+/* ------------------------------------------------------------------ Forms */
+body.mm-main-page.FTQuiz2_admin .form-label,
+body.mm-main-page.FTQuiz2_admin .users-control-label { color: var(--ad-navy); font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+body.mm-main-page.FTQuiz2_admin .form-input {
+    border: 1px solid #c5dbec;
+    border-radius: 14px;
+    background-color: #fff;
+    color: var(--ad-navy);
+}
+body.mm-main-page.FTQuiz2_admin .form-input:focus { border-color: var(--ad-blue); outline: none; box-shadow: 0 0 0 3px rgba(11, 155, 211, .2); }
+body.mm-main-page.FTQuiz2_admin .users-search-control .form-input { padding-left: 42px; }
+body.mm-main-page.FTQuiz2_admin .tab-bar { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 10px; padding: 0 0 3px; border: 0; background: none; box-shadow: none; }
+
+/* ----------------------------------------------------------------- Tables */
+body.mm-main-page.FTQuiz2_admin .table-scroll { overflow-x: auto; border: 1px solid var(--ad-line); border-radius: 18px; }
+body.mm-main-page.FTQuiz2_admin .manage-products-table-shell { border: 0; padding: 0; background: none; box-shadow: none; }
+body.mm-main-page.FTQuiz2_admin .data-table th {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--ad-line);
+    background: var(--ad-sky);
+    color: var(--ad-navy);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+}
+body.mm-main-page.FTQuiz2_admin .data-table th a { color: inherit; }
+body.mm-main-page.FTQuiz2_admin .data-table td { padding: 13px 16px; border-bottom: 1px solid var(--ad-line); color: var(--ad-navy); vertical-align: middle; }
+body.mm-main-page.FTQuiz2_admin .data-table tbody tr:last-child td { border-bottom: 0; }
+body.mm-main-page.FTQuiz2_admin .data-table tbody tr:hover td { background: #f7fcff; }
+body.mm-main-page.FTQuiz2_admin td.cell-actions { white-space: nowrap; }
+body.mm-main-page.FTQuiz2_admin .manage-product-actions,
+body.mm-main-page.FTQuiz2_admin .posts-action-group { display: flex; flex-wrap: nowrap; gap: 8px; }
+
+/* ---------------------------------------------------------------- Reports */
+body.mm-main-page.FTQuiz2_admin .reports-jump { display: flex; flex-wrap: wrap; gap: 10px; background: none; border: 0; padding: 0; box-shadow: none; }
+body.mm-main-page.FTQuiz2_admin .reports-jump a { padding: 8px 18px; border: 1px solid #fff; border-radius: 999px; color: #fff; font-family: var(--mm-type-display); text-decoration: none; }
+body.mm-main-page.FTQuiz2_admin .reports-jump a:hover { background: #fff; color: var(--ad-navy); }
+body.mm-main-page.FTQuiz2_admin .reports-section { scroll-margin-top: 110px; margin-top: 44px; }
+body.mm-main-page.FTQuiz2_admin .reports-stat-card { padding: 22px 24px; border: 0; border-radius: 24px; background: var(--ad-sky); box-shadow: none; color: var(--ad-navy); }
+body.mm-main-page.FTQuiz2_admin .reports-stat-card .stat-value { margin: 0; font-family: var(--mm-type-display); font-size: 40px; color: var(--ad-navy); }
+body.mm-main-page.FTQuiz2_admin .reports-stat-card .stat-label { margin: 4px 0 0; color: var(--ad-navy); font-size: 15px; font-weight: 600; }
+body.mm-main-page.FTQuiz2_admin .reports-stat-primary { background: var(--ad-navy); }
+body.mm-main-page.FTQuiz2_admin .reports-stat-primary .stat-value,
+body.mm-main-page.FTQuiz2_admin .reports-stat-primary .stat-label { color: #fff; }
+body.mm-main-page.FTQuiz2_admin .reports-bar-chart .bar-fill { background: linear-gradient(180deg, #55caf5, #0b9bd3); }
+
+/* ------------------------------------------------------------- Responsive */
+@media (max-width: 640px) {
+    body.mm-main-page.FTQuiz2_admin .mg-admin-tabs__link { padding: 7px 16px; font-size: 14px; }
+    body.mm-main-page.FTQuiz2_admin .admin-head,
+    body.mm-main-page.FTQuiz2_admin .users-page-head,
+    body.mm-main-page.FTQuiz2_admin .reports-hero { border-radius: 24px; }
+}
+
+/* ------------------------------------------------- Older decoration reset */
+body.mm-main-page.FTQuiz2_admin .users-page,
+body.mm-main-page.FTQuiz2_admin .posts-page { width: auto; box-sizing: border-box; margin-left: 0; margin-right: 0; }
+body.mm-main-page.FTQuiz2_admin .admin-head::before,
+body.mm-main-page.FTQuiz2_admin .admin-head::after,
+body.mm-main-page.FTQuiz2_admin .users-page-head::before,
+body.mm-main-page.FTQuiz2_admin .users-page-head::after { content: none; }
+body.mm-main-page.FTQuiz2_admin .users-panel-heading,
+body.mm-main-page.FTQuiz2_admin .users-toolbar,
+body.mm-main-page.FTQuiz2_admin .manage-products-list-head,
+body.mm-main-page.FTQuiz2_admin .posts-list-heading,
+body.mm-main-page.FTQuiz2_admin .posts-panel-heading { margin: 0 0 18px; padding: 0; border: 0; background: none; box-shadow: none; }
+body.mm-main-page.FTQuiz2_admin .row-btn,
+body.mm-main-page.FTQuiz2_admin .admin-count { text-transform: none; letter-spacing: 0; }
+
+/* ------------------------------------------------------ Reports clean-up */
+body.mm-main-page.FTQuiz2_admin .page-inner > section.reports-section { margin-top: 36px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+body.mm-main-page.FTQuiz2_admin .reports-section-heading,
+body.mm-main-page.FTQuiz2_admin .reports-panel-heading { margin: 0 0 16px; padding: 0; border: 0; background: none; box-shadow: none; }
+body.mm-main-page.FTQuiz2_admin .reports-section .reports-stat-card::before,
+body.mm-main-page.FTQuiz2_admin .reports-section .reports-stat-card::after { content: none; }
+body.mm-main-page.FTQuiz2_admin .reports-section .reports-stat-card { border: 0; background: var(--ad-sky); }
+body.mm-main-page.FTQuiz2_admin .reports-section .reports-stat-primary { background: var(--ad-navy); }
+body.mm-main-page.FTQuiz2_admin .reports-stat-card .stat-label,
+body.mm-main-page.FTQuiz2_admin .reports-panel-tag { text-transform: none; letter-spacing: 0; }
+body.mm-main-page.FTQuiz2_admin .reports-hero .reports-jump a { background: transparent; border: 1px solid #fff; color: #fff; font-size: 15px; box-shadow: 3px 3px 0 #fff; }
+body.mm-main-page.FTQuiz2_admin .reports-hero .reports-jump a:hover { background: #fff; color: var(--ad-navy); }
+
+/* ------------------------------------------------------------ Form groups */
+body.mm-main-page.FTQuiz2_admin .editor-card .business-field-group,
+body.mm-main-page.FTQuiz2_admin .editor-card .contact-field-group,
+body.mm-main-page.FTQuiz2_admin .editor-card .owners-form-section { margin: 0 0 18px; padding: 22px; border: 1px solid var(--ad-line); border-radius: 22px; background: #fff; box-shadow: none; }
+body.mm-main-page.FTQuiz2_admin .editor-card .business-field-group-heading,
+body.mm-main-page.FTQuiz2_admin .editor-card .contact-field-group-heading,
+body.mm-main-page.FTQuiz2_admin .editor-card .owners-form-section-heading,
+body.mm-main-page.FTQuiz2_admin .editor-card .owners-form-heading { margin: 0 0 16px; padding: 0; border: 0; background: none; }
+body.mm-main-page.FTQuiz2_admin .posts-publish-option { border: 0; border-radius: 18px; background: var(--ad-sky); }
+body.mm-main-page.FTQuiz2_admin .posts-form .form-label { overflow: visible; padding-left: 2px; text-indent: 0; }
+body.mm-main-page.FTQuiz2_admin .tab-link { text-transform: none; letter-spacing: 0; }
+body.mm-main-page.FTQuiz2_admin .editor-actions { padding-bottom: 4px; overflow: visible; }
+@media (max-width: 900px) {
+    body.mm-main-page.FTQuiz2_admin .admin-head > div:first-child,
+    body.mm-main-page.FTQuiz2_admin .users-heading-copy { flex: 0 0 100%; }
+    body.mm-main-page.FTQuiz2_admin .page-inner > .admin-head,
+    body.mm-main-page.FTQuiz2_admin .users-page > .users-page-head,
+    body.mm-main-page.FTQuiz2_admin .posts-page > .posts-head { flex-direction: row; align-items: center; justify-content: flex-start; }
+}
