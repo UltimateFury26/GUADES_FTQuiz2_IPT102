@@ -25,7 +25,7 @@ body.FTQuiz2_account {
 /* Page frame sits above the moving layer; header (sticky, z 500) and footer stay as they are. */
 body.FTQuiz2_account .site-body,
 body.FTQuiz2_account .page-inner { background: transparent !important; }
-body.FTQuiz2_account .page-inner { position: relative; z-index: 1; }
+body.FTQuiz2_account .page-inner { position: relative; z-index: 1; padding-top: 0 !important; }
 body.FTQuiz2_account .mm-footer { position: relative; z-index: 1; }
 
 /* ------------------------------------------------ moving background (same as Login) */
@@ -98,15 +98,24 @@ body.FTQuiz2_account .acct-bg__dot--bokeh {
 @keyframes mmAcctIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 
 /* ------------------------------------------------ page header (white on blue) */
+/* The stage fills the viewport remaining below the shared header and ticker. */
 body.FTQuiz2_account .acct-stage {
+    --ac-ticker-h: 38px;
+    --ac-chrome: calc(var(--mm-header-h, 76px) + var(--ac-ticker-h));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - var(--ac-chrome));
+    min-height: calc(100svh - var(--ac-chrome));
+    padding: clamp(28px, 4vw, 48px) 0;
+    box-sizing: border-box;
     font-family: "Jost", "Nunito", "Segoe UI", Arial, sans-serif;
     color: var(--ac-navy);
-    padding-bottom: clamp(32px, 5vw, 64px);
 }
-body.FTQuiz2_account .acct-stage .settings-page { max-width: 1120px; margin: 0 auto; }
+body.FTQuiz2_account .acct-stage .settings-page { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 !important; }
 body.FTQuiz2_account .acct-stage .settings-page-header {
     display: block;
-    padding: clamp(18px, 3vw, 34px) 0 0;
+    padding: 0;
     margin: 0 0 30px;
     border: 0;
     background: none;
@@ -124,7 +133,9 @@ body.FTQuiz2_account .acct-stage .settings-title {
     text-transform: none;
 }
 body.FTQuiz2_account .acct-stage .settings-page-intro {
-    margin: 6px 0 0;
+    max-width: none;
+    margin: 6px auto 0;
+    text-align: center;
     color: rgba(255, 255, 255, .82);
     font-size: 16px;
     font-weight: 600;
@@ -330,6 +341,7 @@ body.FTQuiz2_account .page-inner > .alert,
 body.FTQuiz2_account .page-inner > .mm-notices { position: relative; z-index: 1; }
 
 @media (max-width: 560px) {
+    body.FTQuiz2_account .acct-stage { --ac-ticker-h: 38px; }
     body.FTQuiz2_account .acct-stage .settings-grid { grid-template-columns: 1fr; }
     body.FTQuiz2_account .acct-stage .settings-card-footer { flex-direction: column; align-items: stretch; }
     body.FTQuiz2_account .acct-stage .settings-card .settings-submit { width: 100%; }

@@ -11,8 +11,7 @@ namespace GUADES_FTQuiz2_IPT102.FTQuiz2_ViewModels
     /// <summary>
     /// Everything the shared shell needs: the business name and contact details from the database,
     /// the logged-in account, and which header link is active. Loaded at most once per request
-    /// (ForRequest) and only by the signed-in layout, so Login/Signup/Error never touch the database
-    /// for chrome.
+    /// (ForRequest) by the signed-in layout. Error pages can use a database-independent fallback.
     /// </summary>
     public class FTQuiz2_ChromeViewModel
     {
@@ -40,6 +39,15 @@ namespace GUADES_FTQuiz2_IPT102.FTQuiz2_ViewModels
             PhoneHref = string.Empty;
             FacebookUrl = string.Empty;
             InstagramUrl = string.Empty;
+        }
+
+        /// <summary>
+        /// A database-independent chrome model for error pages. The shared header remains available
+        /// even when the original exception was caused by a database outage.
+        /// </summary>
+        public static FTQuiz2_ChromeViewModel ForErrorRequest()
+        {
+            return new FTQuiz2_ChromeViewModel();
         }
 
         /// <summary>The shared model for this request (loaded on first use).</summary>

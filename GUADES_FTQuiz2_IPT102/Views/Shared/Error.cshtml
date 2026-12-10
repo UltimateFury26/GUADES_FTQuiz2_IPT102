@@ -1,7 +1,8 @@
 @{
-    // Shown by HandleErrorAttribute for an unhandled exception inside an action. The layout is set here
-    // on purpose: the normal site shell reads the database, and the database may be what failed.
-    Layout = "~/Views/Shared/_FTQuiz2_AuthLayout.cshtml";
+    // Shown by HandleErrorAttribute. Use the standard system shell, but avoid database-backed
+    // business-profile lookups while rendering an error caused by a possible database failure.
+    Layout = "~/Views/Shared/_FTQuiz2_Layout.cshtml";
+    ViewBag.FTQuiz2_UseFallbackChrome = true;
     ViewBag.Title = "Something went wrong";
 }
 

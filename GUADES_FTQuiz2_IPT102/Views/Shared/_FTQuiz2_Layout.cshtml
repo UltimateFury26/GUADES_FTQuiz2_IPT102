@@ -2,7 +2,13 @@
 @{
     // Signed-in shell: Mogu Mogu header navigation, page body, footer.
     // The chrome model reads the business profile and contact rows; About Us is a page, not a modal.
-    FTQuiz2_ChromeViewModel chrome = FTQuiz2_ChromeViewModel.ForRequest();
+    string controllerName = Convert.ToString(ViewContext.RouteData.Values["controller"]);
+    bool useFallbackChrome =
+        (ViewBag.FTQuiz2_UseFallbackChrome is bool && (bool)ViewBag.FTQuiz2_UseFallbackChrome)
+        || string.Equals(controllerName, "FTQuiz2_Error", System.StringComparison.OrdinalIgnoreCase);
+    FTQuiz2_ChromeViewModel chrome = useFallbackChrome
+        ? FTQuiz2_ChromeViewModel.ForErrorRequest()
+        : FTQuiz2_ChromeViewModel.ForRequest();
     string pageTitle = ViewBag.Title as string;
     string fullTitle = string.IsNullOrWhiteSpace(pageTitle) ? "Mogu Mogu" : pageTitle + " | Mogu Mogu";
 
@@ -12,10 +18,10 @@
     if (brandIcon.Length == 0) { brandIcon = Url.Content("~/favicon.ico"); }
     string appleIcon = GUADES_FTQuiz2_IPT102.FTQuiz2_Helpers.FTQuiz2_ImagePath.Resolve("FTQuiz2_Media/Brand/mogu-mogu-apple-icon.png");
 
-    // Main pages = everything except the account screen. Admin pages are included so they share the same
-    // header, ticker and type (FTQuiz2_Header.css / FTQuiz2_Typography.css) as the rest of the site.
+    // Every page on this layout (public, admin and My Account) is a main page, so they all share the same
+    // header, ticker and type (FTQuiz2_Header.css / FTQuiz2_Typography.css). Login / Sign Up use the Auth layout.
     string bodyClass = ViewBag.FTQuiz2_BodyClass as string;
-    bool isMainPage = !string.Equals(bodyClass, "FTQuiz2_account", System.StringComparison.OrdinalIgnoreCase);
+    bool isMainPage = true;
 }
 <!DOCTYPE html>
 
@@ -53,7 +59,7 @@
 
     @Html.Partial("_FTQuiz2_Chrome", chrome)
 
-    @* Marquee ticker: the moving brand strip borrowed from the Mogu Mogu look. Hidden on the account screen.
+    @* Marquee ticker: the moving brand strip borrowed from the Mogu Mogu look. Shown on every page of this layout.
        This is the ONLY band on the site. FTQuiz2_Motion.js sets a negative animation-delay from the wall clock,
        so the strip keeps its position across page loads instead of restarting from the left edge. *@
     @if (isMainPage)
