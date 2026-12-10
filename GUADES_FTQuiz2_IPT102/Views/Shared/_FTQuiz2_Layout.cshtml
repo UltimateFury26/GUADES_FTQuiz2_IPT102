@@ -89,8 +89,7 @@
         </div>
 
         <!-- FOOTER: sits outside .page-inner so it spans the full width of the page.
-             Layout follows mogumogu.com: white logo + copy on the left, link columns on the right,
-             CONNECT row, then the small print. Styles: FTQuiz2_Content/FTQuiz2_Footer.css -->
+             Compact layout: logo + tagline, link columns and CONNECT in one row, then one slim row with the small print. Styles: FTQuiz2_Content/FTQuiz2_Footer.css -->
         <footer class="mm-footer" id="siteFooter">
             <div class="mm-footer__inner">
 
@@ -98,8 +97,6 @@
                     <a class="mm-footer__logo" href="@Url.Content("~/")" aria-label="Mogu Mogu home">
                         <img src="@Url.Content("~/FTQuiz2_Media/Brand/mogu-mogu-logo-white.png")" alt="Mogu Mogu" />
                     </a>
-                    <p class="mm-footer__copy">&copy; @DateTime.Now.Year MOGUMOGU. Academic project; brand names and images belong to their respective owners.</p>
-                    <p class="mm-footer__campaign">Chewy little bottles of sunshine</p>
                     <p class="mm-footer__tagline">Nata de coco fruit drinks, bottled in Manila. Every bottle is filled with refreshing fruit flavours and chewy goodness. Sip, chew and have fun with Mogu Mogu today!</p>
                 </div>
 
@@ -148,10 +145,7 @@
             </div>
 
             <div class="mm-footer__bottom">
-                <span class="mm-footer__lang">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18" /><path d="M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z" /></svg>
-                    EN
-                </span>
+                <p class="mm-footer__copy">&copy; @DateTime.Now.Year MOGUMOGU. Academic project; brand names and images belong to their respective owners.</p>
                 <a class="mm-footer__top" href="#top">Back to top</a>
             </div>
         </footer>
