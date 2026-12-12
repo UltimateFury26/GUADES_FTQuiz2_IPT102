@@ -4,19 +4,42 @@
     ViewBag.Title = "Reports";
 }
 
+@section FTQuiz2_Head {
+    <link rel="stylesheet" href="@Url.Content("~/FTQuiz2_Content/FTQuiz2_Reports.css")?v=1" />
+}
+@section FTQuiz2_Scripts {
+    <script src="@Url.Content("~/FTQuiz2_Scripts/FTQuiz2_Reports.js")?v=1"></script>
+}
+
+@helper Chart(System.Collections.Generic.List<FTQuiz2_ReportBar> bars, string label)
+{
+    if (bars.Count == 0)
+    {
+        <p>No monthly data is available.</p>
+    }
+    else
+    {
+        <ol class="rp-chart" aria-label="@label">
+            @foreach (FTQuiz2_ReportBar bar in bars)
+            {
+                <li title="@bar.Tooltip">
+                    <b>@bar.Value</b>
+                    <span class="rp-track"><i style="height: @(bar.Value == 0 ? 0 : bar.HeightPercent)%"></i></span>
+                    <small>@bar.Month<br />@bar.Year</small>
+                </li>
+            }
+        </ol>
+    }
+}
+
 @Html.Partial("_FTQuiz2_AdminNav")
 
 <div class="admin-head reports-hero">
     <div>
         <h1 class="admin-title">Reports &amp; insights</h1>
-        <p class="admin-sub">A clear overview of the activity and records currently available in your database.</p>
+        <p class="admin-sub">Start with the key numbers, then open a topic for the details.</p>
     </div>
-    <nav class="reports-jump" aria-label="Jump to report section">
-        <a href="#account-overview">Accounts</a>
-        <a href="#product-overview">Products</a>
-        <a href="#visit-overview">Visits</a>
-        <a href="#recent-signups">Latest signups</a>
-    </nav>
+    <img class="rp-bottle" src="@Url.Content("~/FTQuiz2_Media/Products/product-grape.png")" alt="" aria-hidden="true" />
 </div>
 
 @if (!Model.Loaded)
@@ -28,190 +51,42 @@
 }
 else
 {
-    <section id="account-overview" class="reports-section" aria-labelledby="accountHeading">
-        <div class="reports-section-heading">
-            <div>
-                <span class="reports-kicker">ACCOUNT ACTIVITY</span>
-                <h2 id="accountHeading">Account overview</h2>
-                <p>Registration and account status figures from the database.</p>
-            </div>
-        </div>
+    int totalProducts = Model.ProductSummary.TotalProducts;
+    int publishedPercent = totalProducts == 0 ? 0 : (int)Math.Round(Model.ProductSummary.PublishedProducts * 100.0 / totalProducts);
 
-        <div class="stat-grid reports-stat-grid">
-            <article class="stat-card reports-stat-card reports-stat-primary">
-                <span class="reports-stat-caption">ALL ACCOUNTS</span>
-                <p class="stat-value">@FTQuiz2_ReportsViewModel.Number(Model.Summary.TotalUsers)</p>
-                <p class="stat-label">Total users</p>
-            </article>
-            <article class="stat-card reports-stat-card">
-                <span class="reports-stat-caption">CURRENT STATUS</span>
-                <p class="stat-value">@FTQuiz2_ReportsViewModel.Number(Model.Summary.ActiveUsers)</p>
-                <p class="stat-label">Active users</p>
-            </article>
-            <article class="stat-card reports-stat-card">
-                <span class="reports-stat-caption">CURRENT STATUS</span>
-                <p class="stat-value">@FTQuiz2_ReportsViewModel.Number(Model.Summary.InactiveUsers)</p>
-                <p class="stat-label">Inactive users</p>
-            </article>
-            <article class="stat-card reports-stat-card">
-                <span class="reports-stat-caption">ACCESS LEVEL</span>
-                <p class="stat-value">@FTQuiz2_ReportsViewModel.Number(Model.Summary.AdminUsers)</p>
-                <p class="stat-label">Administrators</p>
-            </article>
-            <article class="stat-card reports-stat-card">
-                <span class="reports-stat-caption">THIS MONTH</span>
-                <p class="stat-value">@FTQuiz2_ReportsViewModel.Number(Model.Summary.NewThisMonth)</p>
-                <p class="stat-label">New registrations</p>
-            </article>
-        </div>
-
-        <div class="report-grid reports-chart-grid">
-            <section class="report-card reports-panel" aria-labelledby="signupsHeading">
-                <div class="reports-panel-heading">
-                    <div>
-                        <span class="reports-kicker">REGISTRATION TREND</span>
-                        <h3 id="signupsHeading" class="report-title">Signups per month</h3>
-                    </div>
-                    <span class="reports-panel-tag">Last 12 months</span>
-                </div>
-                <p class="report-sub reports-chart-summary" id="signupChartSummary">@Model.SignupTotalText</p>
-                @if (Model.Signups.Count > 0)
-                {
-                    <div class="reports-chart-scroll" tabindex="0" aria-label="Scrollable monthly signup chart">
-                        <div class="bar-chart reports-bar-chart" role="img" aria-describedby="signupChartSummary" aria-label="Monthly user signups for the last 12 months">
-                        @foreach (FTQuiz2_ReportBar bar in Model.Signups)
-                        {
-                            <div class="bar-col" title="@bar.Tooltip">
-                                <span class="bar-value">@bar.Value</span>
-                                <div class="bar-track"><div class="bar-fill" style="height: @(bar.HeightPercent)%"></div></div>
-                                <span class="bar-label">@bar.Month<br />@bar.Year</span>
-                            </div>
-                        }
-                        </div>
-                    </div>
-                }
-                else
-                {
-                    <p class="reports-empty">No monthly signup data is available.</p>
-                }
-            </section>
-
-            <section class="report-card reports-panel" aria-labelledby="statusHeading">
-                <div class="reports-panel-heading">
-                    <div>
-                        <span class="reports-kicker">ACCOUNT HEALTH</span>
-                        <h3 id="statusHeading" class="report-title">Active vs. inactive</h3>
-                    </div>
-                </div>
-                <p class="report-sub reports-chart-summary">Share of all registered accounts.</p>
-                <div class="split-bar reports-split-bar" role="img" aria-label="Active versus inactive accounts">
-                    <div class="split-active" style="width: @(Model.ActivePercent)%;" title="@Model.ActiveTooltip"></div>
-                    <div class="split-inactive" style="width: @(Model.InactivePercent)%;" title="@Model.InactiveTooltip"></div>
-                </div>
-                <ul class="split-legend reports-split-legend">
-                    <li><span class="legend-dot legend-active"></span><span>Active</span><strong>@Model.ActiveLegend</strong></li>
-                    <li><span class="legend-dot legend-inactive"></span><span>Inactive</span><strong>@Model.InactiveLegend</strong></li>
-                </ul>
-            </section>
-        </div>
-    </section>
-
-    <section id="product-overview" class="reports-section" aria-labelledby="productsHeading">
-        <div class="reports-section-heading">
-            <div>
-                <span class="reports-kicker">CATALOGUE</span>
-                <h2 id="productsHeading">Product overview</h2>
-                <p>Publication status of products managed in the catalogue.</p>
-            </div>
-        </div>
-        <div class="stat-grid reports-stat-grid reports-product-grid">
-            <article class="stat-card reports-stat-card reports-stat-primary">
-                <span class="reports-stat-caption">CATALOGUE SIZE</span>
-                <p class="stat-value">@FTQuiz2_ReportsViewModel.Number(Model.ProductSummary.TotalProducts)</p>
-                <p class="stat-label">Total products</p>
-            </article>
-            <article class="stat-card reports-stat-card">
-                <span class="reports-stat-caption">VISIBLE ON WEBSITE</span>
-                <p class="stat-value">@FTQuiz2_ReportsViewModel.Number(Model.ProductSummary.PublishedProducts)</p>
-                <p class="stat-label">Published products</p>
-            </article>
-            <article class="stat-card reports-stat-card">
-                <span class="reports-stat-caption">NOT YET PUBLISHED</span>
-                <p class="stat-value">@FTQuiz2_ReportsViewModel.Number(Model.ProductSummary.UnpublishedProducts)</p>
-                <p class="stat-label">Unpublished products</p>
-            </article>
-        </div>
-    </section>
-
-    <section id="visit-overview" class="reports-section" aria-labelledby="visitsHeading">
-        <div class="reports-section-heading">
-            <div>
-                <span class="reports-kicker">SIGNED-IN USER ACTIVITY</span>
-                <h2 id="visitsHeading">Home page visits</h2>
-                <p>@Model.VisitNote</p>
-            </div>
-        </div>
-        <div class="stat-grid reports-stat-grid reports-visit-grid">
-            <article class="stat-card reports-stat-card reports-stat-primary">
-                <span class="reports-stat-caption">RECORDED ACTIVITY</span>
-                <p class="stat-value">@FTQuiz2_ReportsViewModel.Number(Model.VisitSummary.TotalVisits)</p>
-                <p class="stat-label">Total visits</p>
-            </article>
-            <article class="stat-card reports-stat-card">
-                <span class="reports-stat-caption">UNIQUE ACCOUNTS</span>
-                <p class="stat-value">@FTQuiz2_ReportsViewModel.Number(Model.VisitSummary.UniqueVisitors)</p>
-                <p class="stat-label">Distinct users</p>
-            </article>
-            <article class="stat-card reports-stat-card">
-                <span class="reports-stat-caption">TODAY</span>
-                <p class="stat-value">@FTQuiz2_ReportsViewModel.Number(Model.VisitSummary.VisitsToday)</p>
-                <p class="stat-label">Visits today</p>
-            </article>
-            <article class="stat-card reports-stat-card">
-                <span class="reports-stat-caption">THIS MONTH</span>
-                <p class="stat-value">@FTQuiz2_ReportsViewModel.Number(Model.VisitSummary.VisitsThisMonth)</p>
-                <p class="stat-label">Visits this month</p>
-            </article>
-        </div>
-        <section class="report-card reports-panel reports-visits-panel" aria-labelledby="monthlyVisitsHeading">
-            <div class="reports-panel-heading">
-                <div>
-                    <span class="reports-kicker">VISIT TREND</span>
-                    <h3 id="monthlyVisitsHeading" class="report-title">Visits per month</h3>
-                </div>
-                <span class="reports-panel-tag">Last 12 months</span>
-            </div>
-            <p class="report-sub reports-chart-summary" id="visitChartSummary">@Model.VisitsTotalText</p>
-            @if (Model.Visits.Count > 0)
-            {
-                <div class="reports-chart-scroll" tabindex="0" aria-label="Scrollable monthly visit chart">
-                    <div class="bar-chart reports-bar-chart" role="img" aria-describedby="visitChartSummary" aria-label="Monthly Home page visits by signed-in users for the last 12 months">
-                    @foreach (FTQuiz2_ReportBar bar in Model.Visits)
-                    {
-                        <div class="bar-col" title="@bar.Tooltip">
-                            <span class="bar-value">@bar.Value</span>
-                            <div class="bar-track"><div class="bar-fill" style="height: @(bar.HeightPercent)%"></div></div>
-                            <span class="bar-label">@bar.Month<br />@bar.Year</span>
-                        </div>
-                    }
-                    </div>
-                </div>
-            }
-            else
-            {
-                <p class="reports-empty">No monthly visit data is available.</p>
-            }
+    <div class="rp">
+        <section aria-label="At a glance" class="rp-tiles">
+            <article class="rp-tile rp-tile--navy"><strong data-rp-count>@FTQuiz2_ReportsViewModel.Number(Model.Summary.TotalUsers)</strong><span>Total users</span><small>All registered accounts</small></article>
+            <article class="rp-tile rp-tile--red"><strong data-rp-count>@FTQuiz2_ReportsViewModel.Number(Model.Summary.NewThisMonth)</strong><span>New registrations</span><small>This month</small></article>
+            <article class="rp-tile rp-tile--sky"><strong data-rp-count>@FTQuiz2_ReportsViewModel.Number(Model.VisitSummary.VisitsThisMonth)</strong><span>Home visits</span><small>This month, signed-in users</small></article>
+            <article class="rp-tile rp-tile--yellow"><strong data-rp-count>@FTQuiz2_ReportsViewModel.Number(Model.ProductSummary.PublishedProducts)</strong><span>Published products</span><small>Visible on the website</small></article>
         </section>
-    </section>
 
-    <section id="recent-signups" class="reports-section" aria-labelledby="recentHeading">
-        <div class="reports-section-heading">
-            <div>
-                <span class="reports-kicker">NEWEST ACCOUNTS</span>
-                <h2 id="recentHeading">Latest signups</h2>
-                <p>Recently created user accounts.</p>
+        <nav class="rp-tabs" aria-label="Report topics">
+            <a href="#accounts">Accounts</a>
+            <a href="#visits">Visits</a>
+            <a href="#catalogue">Products &amp; content</a>
+        </nav>
+
+        <section class="rp-view" id="accounts" aria-label="Accounts">
+            <h2>Accounts</h2>
+            <div class="rp-split">
+                <div class="rp-card">
+                    <header class="rp-head"><h3>Signups per month</h3><p>@Model.SignupTotalText</p></header>
+                    @Chart(Model.Signups, "Signups for the last 12 months")
+                </div>
+                <div class="rp-card">
+                    <header class="rp-head"><h3>Account status</h3><p>Share of all registered accounts.</p></header>
+                    <div class="rp-donut" style="--p: @Model.ActivePercent; --rest: #e40046"><span><strong>@(Model.ActivePercent)%</strong>active</span></div>
+                    <dl class="rp-facts">
+                        <div><dt>Active</dt><dd>@Model.ActiveLegend</dd></div>
+                        <div><dt>Inactive</dt><dd>@Model.InactiveLegend</dd></div>
+                        <div><dt>Administrators</dt><dd>@FTQuiz2_ReportsViewModel.Number(Model.Summary.AdminUsers)</dd></div>
+                    </dl>
+                </div>
             </div>
-        </div>
+            <div class="rp-card">
+                <header class="rp-head"><h3>Latest signups</h3><p>Recently created user accounts.</p></header>
         <div class="table-scroll reports-table-wrap">
             <table class="data-table reports-data-table">
                 <thead><tr><th scope="col">Username</th><th scope="col">Email</th><th scope="col">Role</th><th scope="col">Status</th><th scope="col">Joined</th></tr></thead>
@@ -236,16 +111,29 @@ else
                 </tbody>
             </table>
         </div>
-    </section>
-
-    <section class="reports-section" aria-labelledby="contentHeading">
-        <div class="reports-section-heading">
-            <div>
-                <span class="reports-kicker">SITE CONTENT</span>
-                <h2 id="contentHeading">Business content records</h2>
-                <p>Records currently stored for the site's editable business information.</p>
             </div>
-        </div>
+        </section>
+
+        <section class="rp-view" id="visits" aria-label="Visits">
+            <h2>Home page visits</h2>
+            <p class="rp-note">@Model.VisitNote</p>
+            <div class="rp-tiles">
+            <article class="rp-tile rp-tile--red"><strong data-rp-count>@FTQuiz2_ReportsViewModel.Number(Model.VisitSummary.VisitsToday)</strong><span>Visits today</span><small>Since midnight</small></article>
+            <article class="rp-tile rp-tile--sky"><strong data-rp-count>@FTQuiz2_ReportsViewModel.Number(Model.VisitSummary.VisitsThisMonth)</strong><span>Visits this month</span><small>Current month</small></article>
+            <article class="rp-tile rp-tile--navy"><strong data-rp-count>@FTQuiz2_ReportsViewModel.Number(Model.VisitSummary.TotalVisits)</strong><span>Total visits</span><small>All recorded</small></article>
+            <article class="rp-tile rp-tile--yellow"><strong data-rp-count>@FTQuiz2_ReportsViewModel.Number(Model.VisitSummary.UniqueVisitors)</strong><span>Distinct users</span><small>Accounts that visited</small></article>
+            </div>
+            <div class="rp-card">
+                <header class="rp-head"><h3>Visits per month</h3><p>@Model.VisitsTotalText</p></header>
+                @Chart(Model.Visits, "Home page visits for the last 12 months")
+            </div>
+        </section>
+
+        <section class="rp-view" id="catalogue" aria-label="Products and content">
+            <h2>Products &amp; content</h2>
+            <div class="rp-split">
+                <div class="rp-card">
+                    <header class="rp-head"><h3>Business content records</h3><p>What is stored for the editable site pages.</p></header>
         <div class="table-scroll reports-table-wrap reports-content-table-wrap">
             <table class="data-table data-table-compact reports-data-table">
                 <thead><tr><th scope="col">Section</th><th scope="col">Records</th></tr></thead>
@@ -264,5 +152,17 @@ else
                 </tbody>
             </table>
         </div>
-    </section>
+                </div>
+                <div class="rp-card">
+                    <header class="rp-head"><h3>Product publication</h3><p>Share of the catalogue visitors can see.</p></header>
+                    <div class="rp-donut" style="--p: @publishedPercent; --rest: #ffd400"><span><strong>@(publishedPercent)%</strong>published</span></div>
+                    <dl class="rp-facts">
+                        <div><dt>Published</dt><dd>@FTQuiz2_ReportsViewModel.Number(Model.ProductSummary.PublishedProducts)</dd></div>
+                        <div><dt>Unpublished</dt><dd>@FTQuiz2_ReportsViewModel.Number(Model.ProductSummary.UnpublishedProducts)</dd></div>
+                        <div><dt>Total products</dt><dd>@FTQuiz2_ReportsViewModel.Number(totalProducts)</dd></div>
+                    </dl>
+                </div>
+            </div>
+        </section>
+    </div>
 }
