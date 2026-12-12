@@ -270,60 +270,270 @@ body.mm-main-page .mm-ab-hero__pop {
     .mm-ab-frame { transition: none; }
 }
 
-/* --------------------------------------------------------------- 2. Story */
+/* --------------------------------------------------------------- 2. Who we are
+   Light-blue tile in the Our Story language: white navy-outlined card with a hard offset shadow, yellow pill label,
+   red sticker. Right side: a yellow disc with three bottles. Moving parts: slowly spinning dashed ring, bobbing bubble
+   and cubes, floating bottles, wobbling sticker, and a scroll reveal on both columns (data-mg-reveal). */
 body.mm-main-page .mm-ab .mm-ab-story {
-    padding: clamp(28px, 4.5vw, 72px);
-    background: #e8f7fe;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+    align-items: center;
+    gap: clamp(28px, 4vw, 72px);
+    padding: clamp(36px, 5vw, 84px) clamp(22px, 5vw, 80px);
+    isolation: isolate;
+    background:
+        radial-gradient(circle, rgba(10, 140, 205, .14) 1.5px, transparent 1.6px) 0 0 / 24px 24px,
+        linear-gradient(135deg, #eaf8ff 0%, #d4f0fc 100%);
 }
-body.mm-main-page .mm-ab-story h2 { margin-bottom: 18px; color: var(--ab-navy); }
-body.mm-main-page .mm-ab-story p {
-    max-width: 70ch;
+.mm-ab-story__copy, .mm-ab-story__visual { position: relative; z-index: 1; min-width: 0; }
+body.mm-main-page .mm-ab-eyebrow-pill {
+    display: inline-block;
+    margin: 0 0 16px;
+    padding: 6px 18px;
+    border-radius: 999px;
+    background: #ffd400;
+    box-shadow: 3px 3px 0 var(--ab-navy);
+    color: var(--ab-navy);
+    font-family: var(--mm-type-display);
+    font-size: clamp(13px, 1.05vw, 17px);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    transform: rotate(-3deg);
+}
+body.mm-main-page .mm-ab-story h2 {
+    margin-bottom: 22px;
+    font-size: clamp(40px, 5.2vw, 84px);
+    line-height: .95;
+    color: #fff;
+    text-shadow: 4px 4px 0 var(--ab-navy);
+}
+.mm-ab-story__card {
+    padding: clamp(22px, 2.6vw, 42px);
+    border: 2px solid var(--ab-navy);
+    border-radius: 24px;
+    background: #fff;
+    box-shadow: 8px 8px 0 var(--ab-navy);
+}
+body.mm-main-page .mm-ab-story__card p {
+    max-width: none;
     margin: 0;
-    font-size: 16px;
-    line-height: 1.8;
+    font-size: clamp(16px, 1.25vw, 20px);
+    line-height: 1.75;
     color: var(--ab-navy);
     white-space: pre-line;
 }
-
-/* ------------------------------------------------------------- 3. Contact */
-body.mm-main-page .mm-ab .mm-ab-contact {
-    padding: clamp(36px, 5vw, 72px) clamp(20px, 5vw, 80px) clamp(36px, 5vw, 72px);
-    background: linear-gradient(100deg, #ffdf01 0%, #ffc901 55%, #ffc601 100%);
-}
-body.mm-main-page .mm-ab-contact h2 { color: #fff; text-shadow: 0 2px 12px rgba(150, 90, 0, .25); }
-body.mm-main-page .mm-ab-contact .mm-ab-lead { color: var(--ab-navy); }
-.mm-ab-cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: var(--ab-gap);
-    margin-top: 30px;
-}
-.mm-ab-card {
-    min-width: 0;
-    padding: 22px 24px;
-    border-radius: 20px;
+.mm-ab-story__chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 0; padding: 0; list-style: none; }
+.mm-ab-story__chips li {
+    padding: 8px 18px;
+    border: 2px solid var(--ab-navy);
+    border-radius: 999px;
     background: #fff;
-    box-shadow: 6px 6px 0 rgba(21, 31, 109, .16);
+    box-shadow: 3px 3px 0 var(--ab-navy);
+    color: var(--ab-navy);
+    font-family: var(--mm-type-display);
+    font-size: 14px;
+    transition: transform .2s ease, background-color .2s ease;
+}
+.mm-ab-story__chips li:nth-child(2) { background: #ffd400; }
+.mm-ab-story__chips li:nth-child(3) { background: #e9004d; color: #fff; }
+.mm-ab-story__chips li:hover { transform: translateY(-3px) rotate(-2deg); }
+
+/* visual: disc + bottles + sticker */
+.mm-ab-story__visual { display: grid; place-items: center; padding: 18px 18px 26px; }
+.mm-ab-story__disc {
+    position: relative;
+    width: min(100%, 440px);
+    aspect-ratio: 1;
+    border: 3px solid var(--ab-navy);
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 50% 55%, #fff3a0 0 34%, transparent 35%),
+        repeating-radial-gradient(circle at 50% 55%, rgba(255, 255, 255, .35) 0 2px, transparent 2px 22px),
+        #ffd400;
+    box-shadow: 10px 10px 0 var(--ab-navy);
+}
+body.mm-main-page .mm-ab-story__bottle { position: absolute; display: block; width: auto; max-width: none; filter: drop-shadow(0 14px 12px rgba(11, 18, 69, .3)); }
+body.mm-main-page .mm-ab-story__bottle--front { left: 50%; bottom: 7%; height: 88%; translate: -50% 0; z-index: 2; animation: mmAbStoryFloat 5s ease-in-out infinite; }
+body.mm-main-page .mm-ab-story__bottle--back { left: 8%; bottom: 14%; height: 62%; rotate: -14deg; z-index: 1; animation: mmAbStoryFloat 6.5s ease-in-out -2s infinite; }
+body.mm-main-page .mm-ab-story__bottle--side { right: 6%; bottom: 12%; height: 60%; rotate: 13deg; z-index: 1; animation: mmAbStoryFloat 5.8s ease-in-out -3.5s infinite; }
+@keyframes mmAbStoryFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+.mm-ab-story__sticker {
+    position: absolute;
+    top: 0; right: 4%;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: clamp(78px, 8vw, 116px);
+    aspect-ratio: 1;
+    border: 3px solid var(--ab-navy);
+    border-radius: 50%;
+    background: #e9004d;
+    box-shadow: 4px 4px 0 var(--ab-navy);
+    animation: mmAbWobble 6s ease-in-out infinite;
+}
+.mm-ab-story__sticker span { font-family: var(--mm-type-display); font-size: clamp(14px, 1.3vw, 19px); line-height: 1.05; text-align: center; text-transform: uppercase; color: #fff; }
+
+/* background decoration */
+.mm-ab-story__ring, .mm-ab-story__cube, .mm-ab-story__bubble { position: absolute; z-index: 0; pointer-events: none; }
+.mm-ab-story__ring { right: -120px; top: -140px; width: 380px; height: 380px; border: 2px dashed rgba(10, 140, 205, .45); border-radius: 50%; animation: mmAbSpin 70s linear infinite; }
+.mm-ab-story__cube { border: 2px solid rgba(21, 31, 109, .5); border-radius: 12px; background: rgba(255, 255, 255, .7); animation: mmAbCube 7s ease-in-out infinite; }
+.mm-ab-story__cube--a { left: 3%; bottom: 9%; width: 34px; height: 34px; }
+.mm-ab-story__cube--b { left: 48%; top: 7%; width: 24px; height: 24px; animation-delay: -3s; }
+.mm-ab-story__bubble { right: 4%; bottom: 8%; width: 46px; height: 46px; border: 2px solid rgba(255, 255, 255, .95); border-radius: 50%; background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, .9), rgba(255, 255, 255, .15) 60%); animation: mmAbBob 8s ease-in-out infinite; }
+
+/* ------------------------------------------------------------ 3. Get in touch
+   Yellow tile (as the Our Story "zest" tile). Contact cards are white, navy-outlined, with a hard offset shadow like the
+   owner cards below; each is a link, lifts on hover and slides its arrow. */
+body.mm-main-page .mm-ab .mm-ab-contact {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: clamp(28px, 4vw, 64px);
+    padding: clamp(36px, 5vw, 80px) clamp(22px, 5vw, 80px);
+    isolation: isolate;
+    scroll-margin-top: 100px;
+    background:
+        radial-gradient(circle, rgba(255, 255, 255, .28) 1.5px, transparent 1.6px) 0 0 / 24px 24px,
+        linear-gradient(100deg, #ffe600 0%, #ffc901 55%, #ffb800 100%);
+}
+.mm-ab-contact__copy { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding-bottom: 12px; }
+body.mm-main-page .mm-ab-contact h2 {
+    font-size: clamp(40px, 5.2vw, 84px);
+    line-height: .95;
+    color: #fff;
+    text-shadow: 4px 4px 0 var(--ab-navy);
+}
+body.mm-main-page .mm-ab-contact .mm-ab-lead { margin-top: 22px; color: var(--ab-navy); font-weight: 600; }
+body.mm-main-page .mm-ab-contact__btn { margin-top: 26px; }
+body.mm-main-page .mm-ab-contact__bottle {
+    position: absolute;
+    right: 2%;
+    bottom: 0;
+    display: block;
+    width: auto;
+    height: clamp(120px, 11vw, 180px);
+    rotate: -8deg;
+    filter: drop-shadow(0 16px 12px rgba(120, 70, 0, .3));
+    animation: mmAbFloat 5s ease-in-out infinite;
+}
+
+.mm-ab-cards {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: center;
+    gap: var(--ab-gap);
+    margin: 0;
+}
+body.mm-main-page .mm-ab-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "icon label" "value value";
+    align-items: center;
+    gap: 10px 14px;
+    min-width: 0;
+    padding: 20px 22px 22px;
+    border: 2px solid var(--ab-navy);
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 6px 6px 0 var(--ab-navy);
+    color: var(--ab-navy);
+    text-decoration: none;
+    transition: transform .22s ease, box-shadow .22s ease, background-color .22s ease;
+}
+body.mm-main-page a.mm-ab-card:hover,
+body.mm-main-page a.mm-ab-card:focus-visible {
+    transform: translate(-3px, -3px);
+    box-shadow: 9px 9px 0 var(--ab-navy);
+    background: #fffbe0;
+    color: var(--ab-navy);
+    outline: none;
+}
+body.mm-main-page a.mm-ab-card:focus-visible { outline: 3px solid var(--ab-navy); outline-offset: 4px; }
+.mm-ab-card__icon {
+    grid-area: icon;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 2px solid var(--ab-navy);
+    border-radius: 50%;
+    background: #5bcbf6;
+    transition: transform .3s ease, background-color .22s ease;
+}
+.mm-ab-card:nth-child(2) .mm-ab-card__icon { background: #ff7aa2; }
+.mm-ab-card:nth-child(3) .mm-ab-card__icon { background: #ffd400; }
+.mm-ab-card:nth-child(4) .mm-ab-card__icon { background: #9be37c; }
+body.mm-main-page a.mm-ab-card:hover .mm-ab-card__icon { transform: rotate(-12deg) scale(1.08); }
+body.mm-site.mm-main-page .mm-ab-card__icon svg:not([data-mg-icon]) {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: var(--ab-navy);
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 body.mm-main-page .mm-ab-card__label {
-    display: block;
-    margin-bottom: 10px;
+    grid-area: label;
+    margin: 0;
     font-family: var(--mm-type-display);
-    font-size: 13px;
+    font-size: 14px;
     letter-spacing: .1em;
     text-transform: uppercase;
     color: #078ec7;
 }
-body.mm-main-page .mm-ab-card a,
-body.mm-main-page .mm-ab-card > span:last-child {
-    font-size: 16px;
+body.mm-main-page .mm-ab-card__value {
+    grid-area: value;
+    padding-right: 28px;
+    font-size: clamp(15px, 1.15vw, 18px);
     font-weight: 700;
     line-height: 1.5;
     color: var(--ab-navy);
     overflow-wrap: anywhere;
-    text-decoration: none;
 }
-body.mm-main-page .mm-ab-card a:hover { color: #d43b36; }
+body.mm-main-page .mm-ab-card__go {
+    position: absolute;
+    right: 18px;
+    bottom: 16px;
+    font-family: var(--mm-type-display);
+    font-size: 20px;
+    color: #e9004d;
+    transition: transform .22s ease;
+}
+body.mm-main-page a.mm-ab-card:hover .mm-ab-card__go { transform: translateX(5px); }
+
+/* decoration */
+.mm-ab-contact__ring { position: absolute; z-index: 0; border: 2px dashed rgba(255, 255, 255, .7); border-radius: 50%; pointer-events: none; animation: mmAbSpin 60s linear infinite; }
+.mm-ab-contact__ring--a { left: -120px; bottom: -150px; width: 380px; height: 380px; }
+.mm-ab-contact__ring--b { right: -70px; top: -100px; width: 240px; height: 240px; animation-direction: reverse; }
+.mm-ab-contact__cube { position: absolute; z-index: 0; border: 2px solid var(--ab-navy); border-radius: 9px; background: rgba(255, 255, 255, .9); pointer-events: none; animation: mmAbCube 6s ease-in-out infinite; }
+.mm-ab-contact__cube--a { left: 42%; top: 8%; width: 26px; height: 26px; }
+.mm-ab-contact__cube--b { right: 3%; bottom: 7%; width: 20px; height: 20px; animation-delay: -3s; }
+body.mm-main-page .mm-ab-contact__empty { position: relative; z-index: 1; align-self: center; margin: 0; color: var(--ab-navy); font-weight: 600; }
+
+@media (max-width: 1100px) {
+    body.mm-main-page .mm-ab .mm-ab-contact { grid-template-columns: minmax(0, 1fr); }
+    body.mm-main-page .mm-ab-contact__bottle { display: none; }
+}
+@media (max-width: 860px) {
+    body.mm-main-page .mm-ab .mm-ab-story { grid-template-columns: minmax(0, 1fr); }
+    .mm-ab-story__visual { order: -1; padding-bottom: 10px; }
+    .mm-ab-story__disc { width: min(78%, 320px); }
+    body.mm-main-page .mm-ab-story h2, body.mm-main-page .mm-ab-contact h2 { transform: none; }
+    .mm-ab-contact__cube--a, .mm-ab-story__cube--b { display: none; }
+}
+@media (max-width: 560px) {
+    .mm-ab-cards { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .mm-ab-story__ring, .mm-ab-story__cube, .mm-ab-story__bubble, .mm-ab-story__sticker,
+    body.mm-main-page .mm-ab-story__bottle, .mm-ab-contact__ring, .mm-ab-contact__cube,
+    body.mm-main-page .mm-ab-contact__bottle { animation: none; }
+    body.mm-main-page .mm-ab-card, .mm-ab-card__icon, .mm-ab-card__go, .mm-ab-story__chips li { transition: none; }
+}
 
 /* --------------------------------------------------------------- 4. Owners */
 body.mm-main-page .mm-ab .mm-ab-team {
