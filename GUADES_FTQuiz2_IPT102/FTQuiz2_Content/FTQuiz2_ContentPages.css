@@ -58,3 +58,17 @@ body.mm-main-page.FTQuiz2_admin .mc-empty{padding:40px 20px;border:2px dashed va
 @media(max-width:900px){body.mm-main-page.FTQuiz2_admin .mc-layout,body.mm-main-page.FTQuiz2_admin .mc-media-grid{grid-template-columns:minmax(0,1fr)}body.mm-main-page.FTQuiz2_admin .mc-side{position:static}}
 @media(max-width:560px){body.mm-main-page.FTQuiz2_admin .mc-tabs,body.mm-main-page.FTQuiz2_admin .mc-two{grid-template-columns:minmax(0,1fr)}body.mm-main-page.FTQuiz2_admin .mc-savebar{position:static}}
 @media(prefers-reduced-motion:reduce){body.mm-main-page.FTQuiz2_admin .mc-bottle,body.mm-main-page.FTQuiz2_admin .mc-tab,body.mm-main-page.FTQuiz2_admin .mc-panel{animation:none}body.mm-main-page.FTQuiz2_admin .mc-card,body.mm-main-page.FTQuiz2_admin .mc-drop,body.mm-main-page.FTQuiz2_admin .mc-track span{transition:none}}
+body.mm-main-page.FTQuiz2_admin .mc-art-head{margin:28px 0 12px}
+body.mm-main-page.FTQuiz2_admin .mc-art-head h3{margin:0;font-size:24px;text-transform:uppercase}
+body.mm-main-page.FTQuiz2_admin .mc-art{margin-bottom:14px;padding:16px 20px;border:2px solid var(--ad-navy);border-radius:22px}
+body.mm-main-page.FTQuiz2_admin .mc-art summary{cursor:pointer;font-family:var(--mm-type-display);font-size:19px}
+body.mm-main-page.FTQuiz2_admin .mc-art summary span{margin-left:8px;font-size:13px;color:#5a6390}
+body.mm-main-page.FTQuiz2_admin .mc-art-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;margin-top:16px}
+body.mm-main-page.FTQuiz2_admin .mc-slot{padding:14px;border:1px solid var(--ad-line);border-radius:18px;transition:transform .2s}
+body.mm-main-page.FTQuiz2_admin .mc-slot:hover{transform:translateY(-3px)}
+body.mm-main-page.FTQuiz2_admin .mc-slot h4{margin:0;font-size:15px}
+body.mm-main-page.FTQuiz2_admin .mc-slot .mc-frame{aspect-ratio:1}
+body.mm-main-page.FTQuiz2_admin .mc-slot .mc-frame img{box-sizing:border-box;padding:36px 12px 12px}
+body.mm-main-page.FTQuiz2_admin .mc-slot .mc-frame.mc-frame-dark{background:var(--ad-navy)}
+body.mm-main-page.FTQuiz2_admin .mc-slot .mc-drop{padding:10px}
+body.mm-main-page.FTQuiz2_admin .mc-reset{display:flex;gap:8px;margin-top:10px;font-weight:600;cursor:pointer}

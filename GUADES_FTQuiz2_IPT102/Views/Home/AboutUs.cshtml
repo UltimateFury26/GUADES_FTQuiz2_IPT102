@@ -1,4 +1,4 @@
-@model GUADES_FTQuiz2_IPT102.FTQuiz2_ViewModels.FTQuiz2_AboutUsViewModel
+﻿@model GUADES_FTQuiz2_IPT102.FTQuiz2_ViewModels.FTQuiz2_AboutUsViewModel
 @using GUADES_FTQuiz2_IPT102.FTQuiz2_ViewModels
 @{
     // One public destination for the company introduction, contact details and owner directory.
@@ -75,7 +75,7 @@
                 </div>
             }
             <span class="mm-ab-hero__sticker" aria-hidden="true"><span>You gotta chew!</span></span>
-            <img class="mm-ab-hero__pop" src="@(media)strawberry.png" alt="" aria-hidden="true" />
+            <img class="mm-ab-hero__pop" src="@GUADES_FTQuiz2_IPT102.FTQuiz2_Helpers.FTQuiz2_BrandImages.Url("about-pop")" alt="" aria-hidden="true" />
         </div>
     </section>
 
@@ -105,9 +105,9 @@
 
             <div class="mm-ab-story__visual" data-mg-reveal aria-hidden="true">
                 <div class="mm-ab-story__disc">
-                    <img class="mm-ab-story__bottle mm-ab-story__bottle--back" src="@(media)lychee.png" alt="" loading="lazy" />
-                    <img class="mm-ab-story__bottle mm-ab-story__bottle--front" src="@(chew)chew-melon.png" alt="" loading="lazy" />
-                    <img class="mm-ab-story__bottle mm-ab-story__bottle--side" src="@(media)strawberry.png" alt="" loading="lazy" />
+                    <img class="mm-ab-story__bottle mm-ab-story__bottle--back" src="@GUADES_FTQuiz2_IPT102.FTQuiz2_Helpers.FTQuiz2_BrandImages.Url("about-back")" alt="" loading="lazy" />
+                    <img class="mm-ab-story__bottle mm-ab-story__bottle--front" src="@GUADES_FTQuiz2_IPT102.FTQuiz2_Helpers.FTQuiz2_BrandImages.Url("about-front")" alt="" loading="lazy" />
+                    <img class="mm-ab-story__bottle mm-ab-story__bottle--side" src="@GUADES_FTQuiz2_IPT102.FTQuiz2_Helpers.FTQuiz2_BrandImages.Url("about-side")" alt="" loading="lazy" />
                 </div>
                 <span class="mm-ab-story__sticker"><span>Since<br />2001</span></span>
             </div>
@@ -131,7 +131,7 @@
             {
                 <a class="mm-ab-hero__btn mm-ab-contact__btn" href="@("mailto:" + Model.Email)">Send an email <span aria-hidden="true">&rarr;</span></a>
             }
-            <img class="mm-ab-contact__bottle" src="@(media)mango.png" alt="" aria-hidden="true" loading="lazy" />
+            <img class="mm-ab-contact__bottle" src="@GUADES_FTQuiz2_IPT102.FTQuiz2_Helpers.FTQuiz2_BrandImages.Url("about-contact")" alt="" aria-hidden="true" loading="lazy" />
         </div>
 
         @if (Model.HasContact)

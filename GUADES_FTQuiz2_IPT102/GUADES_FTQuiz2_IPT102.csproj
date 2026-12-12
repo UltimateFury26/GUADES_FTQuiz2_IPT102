@@ -179,6 +179,7 @@
     <Compile Include="FTQuiz2_Data\FTQuiz2_UserRepository.cs" />
     <Compile Include="FTQuiz2_Data\FTQuiz2_VisitRepository.cs" />
     <Compile Include="FTQuiz2_Helpers\FTQuiz2_ImagePath.cs" />
+    <Compile Include="FTQuiz2_Helpers\FTQuiz2_BrandImages.cs" />
     <Compile Include="FTQuiz2_Helpers\FTQuiz2_FileUploader.cs" />
     <Compile Include="FTQuiz2_Helpers\FTQuiz2_PasswordHash.cs" />
     <Compile Include="FTQuiz2_Helpers\FTQuiz2_UrlGuard.cs" />

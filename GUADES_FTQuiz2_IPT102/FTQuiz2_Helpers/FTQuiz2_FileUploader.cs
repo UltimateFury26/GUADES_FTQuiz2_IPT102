@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Web;
 using System.Web.Hosting;
@@ -177,6 +177,11 @@ namespace GUADES_FTQuiz2_IPT102.FTQuiz2_Helpers
                     && (NormalizePath(profile.HeroImagePath) == target || NormalizePath(profile.AboutImagePath) == target))
                 {
                     return true;
+                }
+
+                foreach (FTQuiz2_BrandImage image in db.Query<FTQuiz2_BrandImage>("usp_BrandImage_GetAll"))
+                {
+                    if (NormalizePath(image.ImagePath) == target) { return true; }
                 }
 
                 foreach (FTQuiz2_OwnerInfo owner in business.GetOwners())

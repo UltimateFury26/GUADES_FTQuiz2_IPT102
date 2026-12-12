@@ -32,7 +32,8 @@
 
     function mark() {
         dirty = fields.some(function (f) { return f.value !== f.defaultValue; }) ||
-                files.some(function (f) { return f.files.length > 0; });
+                files.some(function (f) { return f.files.length > 0; }) ||
+                all('input[type="checkbox"]').some(function (c) { return c.checked; });
         if (status) {
             status.textContent = dirty ? "You have unsaved changes" : "No changes yet";
             status.classList.toggle("dirty", dirty);
@@ -97,10 +98,20 @@
     });
 
     form.addEventListener("input", function () { refresh(); mark(); });
+    form.addEventListener("change", mark);
     form.addEventListener("reset", function () {
         setTimeout(function () { files.forEach(function (f) { f.mcRestore(); }); refresh(); mark(); }, 0);
     });
     form.addEventListener("submit", function (e) {
+        // Web.config accepts 10 MB per request; stop here instead of showing a server error page.
+        var total = files.reduce(function (sum, f) { return sum + (f.files[0] ? f.files[0].size : 0); }, 0);
+        if (total > 9.5 * 1024 * 1024) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            status.textContent = "These images are over 10 MB together. Save a few at a time.";
+            status.classList.add("dirty");
+            return;
+        }
         setTimeout(function () { submitting = !e.defaultPrevented; }, 0);
         submitting = true;
     });

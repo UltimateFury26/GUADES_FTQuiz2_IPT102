@@ -1,4 +1,5 @@
 ﻿@model GUADES_FTQuiz2_IPT102.FTQuiz2_ViewModels.FTQuiz2_BrandMediaEditorViewModel
+@using GUADES_FTQuiz2_IPT102.FTQuiz2_Helpers
 
 @using (Html.BeginForm("SaveBrandMedia", "FTQuiz2_ManageContent", FormMethod.Post, new { @class = "mc-panel", enctype = "multipart/form-data", data_mc_form = "" }))
 {
@@ -39,6 +40,39 @@
             <input id="mc-about" type="file" name="aboutImage" class="mc-file" accept=".jpg,.jpeg,.png,.gif" />
         </section>
     </div>
+
+    <div class="mc-art-head">
+        <h3>Page artwork</h3>
+        <p>Logos and decorative pictures. A transparent PNG looks best. Up to 10 MB in total per save.</p>
+    </div>
+    foreach (var group in FTQuiz2_BrandImages.Slots.GroupBy(x => x.Group))
+    {
+        <details class="mc-art" open="@(group.Key == "Logos" ? "open" : null)">
+            <summary>@group.Key <span>@group.Count() images</span></summary>
+            <div class="mc-art-grid">
+                @foreach (var slot in group)
+                {
+                    string url = FTQuiz2_BrandImages.Url(slot.Key);
+                    bool custom = FTQuiz2_BrandImages.IsCustom(slot.Key);
+                    <section class="mc-slot" data-mc-drop>
+                        <h4>@slot.Title</h4>
+                        <div class="mc-frame @(slot.Key == "logo-white" ? "mc-frame-dark" : "")">
+                            <img src="@url" alt="@slot.Title preview" data-mc-img="mc-@slot.Key" loading="lazy" @(url.Length == 0 ? "hidden" : "") />
+                            <span class="mc-chip" data-mc-state>@(custom ? "Replaced" : "Original")</span>
+                        </div>
+                        <label class="mc-drop" for="mc-@slot.Key">
+                            <strong data-mc-name>Drop or browse</strong>
+                        </label>
+                        <input id="mc-@slot.Key" type="file" name="@slot.Key" class="mc-file" accept=".jpg,.jpeg,.png,.gif" />
+                        @if (custom)
+                        {
+                            <label class="mc-reset"><input type="checkbox" name="reset" value="@slot.Key" /> Restore original</label>
+                        }
+                    </section>
+                }
+            </div>
+        </details>
+    }
     <div class="mc-savebar">
         <p class="mc-status" data-mc-status aria-live="polite">No changes yet</p>
         <button type="reset" class="pill-btn pill-btn-secondary">Undo changes</button>

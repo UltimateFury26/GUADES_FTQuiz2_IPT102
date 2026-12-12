@@ -1,4 +1,6 @@
-using System;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Data.SqlClient;
 using System.Globalization;
 using System.Web;
@@ -279,67 +281,84 @@ namespace GUADES_FTQuiz2_IPT102.Controllers
             bool hasHero = heroImage != null && heroImage.ContentLength > 0;
             bool hasAbout = aboutImage != null && aboutImage.ContentLength > 0;
 
-            if (!hasHero && !hasAbout) { return ShowMedia(NoMediaChosenMessage); }
+            // Page artwork: one optional file per slot, plus the "restore original" ticks.
+            var artwork = FTQuiz2_BrandImages.Slots
+                .Where(x => Request.Files[x.Key] != null && Request.Files[x.Key].ContentLength > 0)
+                .ToList();
+            string[] ticked = Request.Form.GetValues("reset") ?? new string[0];
+            var resets = FTQuiz2_BrandImages.Slots
+                .Where(x => ticked.Contains(x.Key) && !artwork.Contains(x))
+                .ToList();
+
+            if (!hasHero && !hasAbout && artwork.Count == 0 && resets.Count == 0) { return ShowMedia(NoMediaChosenMessage); }
 
             var repo = new FTQuiz2_BusinessRepository();
-            FTQuiz2_BusinessProfile profile;
+            FTQuiz2_BusinessProfile profile = null;
+            Dictionary<string, string> previous = FTQuiz2_BrandImages.Overrides();
 
-            try
+            if (hasHero || hasAbout)
             {
-                profile = repo.GetBusinessProfile();
-            }
-            catch (Exception ex) when (IsDatabaseError(ex))
-            {
-                return ShowMedia(DatabaseMessage);
-            }
+                try { profile = repo.GetBusinessProfile(); }
+                catch (Exception ex) when (IsDatabaseError(ex)) { return ShowMedia(DatabaseMessage); }
 
-            if (profile == null) { return ShowMedia(ProfileMissingMessage); }
-
-            string newHero = null;
-            string newAbout = null;
-
-            if (hasHero)
-            {
-                FTQuiz2_UploadResult upload = FTQuiz2_FileUploader.SaveImage(heroImage);
-                if (!upload.Success) { return ShowMedia("Hero image: " + upload.Error); }
-                newHero = upload.RelativePath;
+                if (profile == null) { return ShowMedia(ProfileMissingMessage); }
             }
 
-            if (hasAbout)
+            // Upload everything first, so one bad file leaves the site unchanged.
+            var uploaded = new Dictionary<string, string>();
+            var files = artwork.Select(x => new { x.Key, x.Title, File = Request.Files[x.Key] }).ToList();
+            if (hasHero) { files.Add(new { Key = "heroImage", Title = "Hero image", File = heroImage }); }
+            if (hasAbout) { files.Add(new { Key = "aboutImage", Title = "About image", File = aboutImage }); }
+
+            foreach (var item in files)
             {
-                FTQuiz2_UploadResult upload = FTQuiz2_FileUploader.SaveImage(aboutImage);
+                FTQuiz2_UploadResult upload = FTQuiz2_FileUploader.SaveImage(item.File);
                 if (!upload.Success)
                 {
-                    FTQuiz2_FileUploader.DeleteIfUploaded(newHero);
-                    return ShowMedia("About image: " + upload.Error);
+                    foreach (string path in uploaded.Values) { FTQuiz2_FileUploader.DeleteIfUploaded(path); }
+                    return ShowMedia(item.Title + ": " + upload.Error);
                 }
-                newAbout = upload.RelativePath;
+                uploaded[item.Key] = upload.RelativePath;
             }
+
+            string newHero = hasHero ? uploaded["heroImage"] : null;
+            string newAbout = hasAbout ? uploaded["aboutImage"] : null;
 
             try
             {
-                // The procedure rewrites the text columns too, so the current text is sent back unchanged;
-                // only the image paths that were just uploaded are set (null = keep the current image).
-                repo.UpdateBusinessProfile(new FTQuiz2_BusinessProfile
+                if (hasHero || hasAbout)
                 {
-                    BusinessName = profile.BusinessName,
-                    Tagline = profile.Tagline,
-                    BrandStory = profile.BrandStory,
-                    Mission = profile.Mission,
-                    Vision = profile.Vision,
-                    HeroImagePath = newHero,
-                    AboutImagePath = newAbout
-                });
+                    // The procedure rewrites the text columns too, so the current text is sent back unchanged;
+                    // only the image paths that were just uploaded are set (null = keep the current image).
+                    repo.UpdateBusinessProfile(new FTQuiz2_BusinessProfile
+                    {
+                        BusinessName = profile.BusinessName,
+                        Tagline = profile.Tagline,
+                        BrandStory = profile.BrandStory,
+                        Mission = profile.Mission,
+                        Vision = profile.Vision,
+                        HeroImagePath = newHero,
+                        AboutImagePath = newAbout
+                    });
+                }
+
+                foreach (var slot in artwork) { FTQuiz2_BrandImages.Save(slot.Key, uploaded[slot.Key]); }
+                foreach (var slot in resets) { FTQuiz2_BrandImages.Reset(slot.Key); }
             }
             catch (Exception ex) when (IsDatabaseError(ex))
             {
-                FTQuiz2_FileUploader.DeleteIfUploaded(newHero);
-                FTQuiz2_FileUploader.DeleteIfUploaded(newAbout);
-                return ShowMedia(DatabaseMessage);
+                foreach (string path in uploaded.Values) { FTQuiz2_FileUploader.DeleteIfUnreferenced(path); }
+                return ShowMedia("The images could not be saved. Check that the Brand Images SQL script has been run, then try again.");
             }
 
             if (newHero != null) { FTQuiz2_FileUploader.DeleteIfUnreferenced(profile.HeroImagePath); }
             if (newAbout != null) { FTQuiz2_FileUploader.DeleteIfUnreferenced(profile.AboutImagePath); }
+
+            foreach (var slot in artwork.Concat(resets))
+            {
+                string old;
+                if (previous.TryGetValue(slot.Key, out old)) { FTQuiz2_FileUploader.DeleteIfUnreferenced(old); }
+            }
 
             return Saved(FTQuiz2_Constants.ContentTabs.Media);
         }

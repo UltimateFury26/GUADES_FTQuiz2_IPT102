@@ -1,4 +1,4 @@
-@model GUADES_FTQuiz2_IPT102.FTQuiz2_ViewModels.FTQuiz2_HomeViewModel
+﻿@model GUADES_FTQuiz2_IPT102.FTQuiz2_ViewModels.FTQuiz2_HomeViewModel
 @{
     // Mogu Mogu homepage. Every piece of content below comes from SQL Server through the controller:
     // business profile (hero, story, mission/vision), latest news and contact information.
@@ -137,7 +137,7 @@
             <div class="mm-tales__art" aria-hidden="true">
                 <span class="mm-tales__cube mm-tales__cube--big"></span>
                 <span class="mm-tales__cube mm-tales__cube--small"></span>
-                <img class="mm-tales__tilted" src="@Url.Content("~/FTQuiz2_Media/Chew/chew-peach.png")" alt="" loading="lazy" />
+                <img class="mm-tales__tilted" src="@GUADES_FTQuiz2_IPT102.FTQuiz2_Helpers.FTQuiz2_BrandImages.Url("home-story")" alt="" loading="lazy" />
             </div>
             <div class="mm-tales__copy">
                 <h2 class="mm-tales__title" id="storyTitle">Our story</h2>
@@ -156,10 +156,10 @@
 
     <div class="mm-tales__tile mm-tales__tile--hero">
         <div class="mm-tales__lineup" aria-hidden="true">
-            <img class="mm-tales__bottle" src="@Url.Content("~/FTQuiz2_Media/Chew/chew-melon.png")" alt="" loading="lazy" />
-            <img class="mm-tales__bottle" src="@Url.Content("~/FTQuiz2_Media/Chew/chew-mango.png")" alt="" loading="lazy" />
-            <img class="mm-tales__bottle" src="@Url.Content("~/FTQuiz2_Media/Chew/chew-lychee.png")" alt="" loading="lazy" />
-            <img class="mm-tales__bottle" src="@Url.Content("~/FTQuiz2_Media/Chew/chew-peach.png")" alt="" loading="lazy" />
+            <img class="mm-tales__bottle" src="@GUADES_FTQuiz2_IPT102.FTQuiz2_Helpers.FTQuiz2_BrandImages.Url("home-lineup-1")" alt="" loading="lazy" />
+            <img class="mm-tales__bottle" src="@GUADES_FTQuiz2_IPT102.FTQuiz2_Helpers.FTQuiz2_BrandImages.Url("home-lineup-2")" alt="" loading="lazy" />
+            <img class="mm-tales__bottle" src="@GUADES_FTQuiz2_IPT102.FTQuiz2_Helpers.FTQuiz2_BrandImages.Url("home-lineup-3")" alt="" loading="lazy" />
+            <img class="mm-tales__bottle" src="@GUADES_FTQuiz2_IPT102.FTQuiz2_Helpers.FTQuiz2_BrandImages.Url("home-lineup-4")" alt="" loading="lazy" />
         </div>
         <h3 class="mm-tales__name">Chewy little bottles of sunshine</h3>
     </div>
@@ -167,7 +167,7 @@
     @if (Model.Mission.Length > 0)
     {
         <article class="mm-tales__tile mm-tales__tile--half">
-            <img class="mm-tales__single" src="@Url.Content("~/FTQuiz2_Media/Chew/chew-mango.png")" alt="" loading="lazy" />
+            <img class="mm-tales__single" src="@GUADES_FTQuiz2_IPT102.FTQuiz2_Helpers.FTQuiz2_BrandImages.Url("home-mission")" alt="" loading="lazy" />
             <h3 class="mm-tales__name">Our mission</h3>
             <p>@Model.Mission</p>
         </article>
@@ -175,7 +175,7 @@
     @if (Model.Vision.Length > 0)
     {
         <article class="mm-tales__tile mm-tales__tile--half">
-            <img class="mm-tales__single" src="@Url.Content("~/FTQuiz2_Media/Chew/chew-melon.png")" alt="" loading="lazy" />
+            <img class="mm-tales__single" src="@GUADES_FTQuiz2_IPT102.FTQuiz2_Helpers.FTQuiz2_BrandImages.Url("home-vision")" alt="" loading="lazy" />
             <h3 class="mm-tales__name">Our vision</h3>
             <p>@Model.Vision</p>
         </article>
