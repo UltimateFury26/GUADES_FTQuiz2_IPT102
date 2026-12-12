@@ -5,7 +5,7 @@
      Navigation › Glass on scroll / Hide on scroll
      Scroll patterns › Scroll triggered reveal, Staggered list entrance,
                        Scroll progress bar
-     Text › Marquee ticker (CSS driven, duplicated here)
+     Text › Marquee ticker (CSS driven, built by the inline script in the layout)
      Buttons › Magnetic button, Button shine sweep (CSS)
      Cards › 3D tilt
      Stats › Count up
@@ -84,49 +84,17 @@
     }
 
     /* ------------------------------------------------------------- marquees */
-    /* Two jobs:
-       1. Duplicate the group INSIDE the flex track, so the -50% keyframe loops
-          with no gap. (The clone used to be appended to the outer wrapper, which
-          left the track holding a single group and produced a visible jump.)
-       2. Start every strip at the phase the wall clock says it should be at.
-          Because the offset comes from Date.now(), a full page load lands on the
-          same point of the loop the previous page left off at, so the band keeps
-          travelling instead of snapping back to the start. */
+    /* The ticker is built and phased by the small inline script that sits right after it in
+       _FTQuiz2_Layout.cshtml (it has to run before the first paint, or the strip would show for a
+       moment at the wrong spot and then jump). This file only asks that script to re-sync when
+       the tab comes back, the window is resized or the page is restored from the back/forward cache. */
     function initMarquees() {
-        document.querySelectorAll("[data-mg-marquee]").forEach(function (wrapper) {
-            var group = wrapper.querySelector(".mg-ticker__group, .mg-band__group");
-            if (!group) { return; }
-
-            var track = group.parentNode;
-            if (wrapper.dataset.mgCloned !== "1") {
-                var seamlessCopy = group.cloneNode(true);
-                seamlessCopy.setAttribute("aria-hidden", "true");
-                track.appendChild(seamlessCopy);
-                wrapper.dataset.mgCloned = "1";
-            }
-
-            var duration = parseFloat(wrapper.getAttribute("data-mg-duration"), 10);
-            if (!duration || duration < 1000) {
-                duration = 34000;
-            }
-
-            // Force one continuous row. The negative epoch-based delay means a
-            // full navigation lands at the current point in the same animation,
-            // rather than replaying from the left edge on every page.
-            track.style.display = "flex";
-            track.style.flexDirection = "row";
-            track.style.flexWrap = "nowrap";
-            track.style.width = "max-content";
-            track.style.animationDuration = duration + "ms";
-            track.style.animationTimingFunction = "linear";
-            track.style.animationIterationCount = "infinite";
-            track.style.animationDelay = "-" + (Date.now() % duration) + "ms";
-        });
+        if (window.mgTickerSync) { window.mgTickerSync(); }
     }
-
-    /* Re-sync after a back/forward cache restore, where the CSS clock froze. */
-    window.addEventListener("pageshow", function (e) {
-        if (e.persisted) { initMarquees(); }
+    window.addEventListener("pageshow", initMarquees);
+    window.addEventListener("resize", initMarquees);
+    document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) { initMarquees(); }
     });
 
     /* --------------------------------------------------------- scroll reveal */

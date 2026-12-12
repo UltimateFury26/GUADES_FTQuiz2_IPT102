@@ -297,7 +297,7 @@ a:hover { color: var(--mg-red); }
     width: max-content;
     animation: mg-marquee 34s linear infinite;
 }
-.mg-ticker:hover .mg-ticker__track { animation-play-state: paused; }
+/* No pause on hover: a paused strip would fall out of step with the wall clock the next page starts from. */
 .mg-ticker__group { display: flex; align-items: center; }
 .mg-ticker__item {
     display: inline-flex;
@@ -312,7 +312,9 @@ a:hover { color: var(--mg-red); }
     color: var(--mg-cream);
 }
 .mg-ticker__item::after { content: "•"; color: var(--mg-yellow); font-size: 13px; }
-@keyframes mg-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+/* --mg-shift is the exact pixel width of ONE group (set by the ticker script in _FTQuiz2_Layout), so the loop
+   lands on an identical picture and restarts invisibly. -50% is only the fallback if the script has not run. */
+@keyframes mg-marquee { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(var(--mg-shift, -50%), 0, 0); } }
 
 /* ---------------------------------------------------------------- 5. HERO */
 .mm-hero {

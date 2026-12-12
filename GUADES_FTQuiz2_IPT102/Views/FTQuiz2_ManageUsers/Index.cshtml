@@ -2,6 +2,7 @@
 @{
     // Keep the IDs and row data attributes below: FTQuiz2_Portfolio.js uses them for live search/filtering.
     ViewBag.Title = "Manage Users";
+    ViewBag.FTQuiz2_HideTicker = true;   // admin pages have no moving strip
     string listUrl = Url.Content("~/FTQuiz2_Admin/FTQuiz2_ManageUsers");
     string sortArg = Model.SortField;
     string dirArg = Model.SortField == null ? null : (Model.SortAsc ? "asc" : "desc");

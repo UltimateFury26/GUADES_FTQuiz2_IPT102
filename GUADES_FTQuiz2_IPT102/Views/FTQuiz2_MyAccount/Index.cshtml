@@ -4,6 +4,7 @@
     // The body.FTQuiz2_account class is set by the controller and scopes the account-page styling.
     // Look: same blue animated canvas as Login / Sign Up (FTQuiz2_Content/FTQuiz2_MyAccountMogu.css).
     ViewBag.Title = "My Account";
+    ViewBag.FTQuiz2_HideTicker = true;   // My Account has no moving strip (the blue canvas runs straight under the header)
     string focusId = ViewBag.FTQuiz2_FocusId as string;
     string accountMessage = ViewBag.FTQuiz2_AccountMessage as string;
     string accountKind = (ViewBag.FTQuiz2_AccountMessageKind as string) ?? "error";

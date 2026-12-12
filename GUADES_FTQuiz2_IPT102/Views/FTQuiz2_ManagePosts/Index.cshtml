@@ -5,6 +5,7 @@
     // Presentation-only refresh of the existing Manage Posts screen.
     // Sorting, routes, form names, POST actions, and anti-forgery protection are unchanged.
     ViewBag.Title = "Manage Posts";
+    ViewBag.FTQuiz2_HideTicker = true;   // admin pages have no moving strip
     string listUrl = Url.Content("~/FTQuiz2_Admin/FTQuiz2_ManagePosts");
     string sortArg = Model.SortField;
     string dirArg = Model.SortField == null ? null : (Model.SortAsc ? "asc" : "desc");

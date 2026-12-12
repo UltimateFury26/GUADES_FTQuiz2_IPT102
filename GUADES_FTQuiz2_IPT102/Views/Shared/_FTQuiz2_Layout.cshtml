@@ -62,8 +62,10 @@
     @Html.Partial("_FTQuiz2_Chrome", chrome)
 
     @* Marquee ticker: the moving brand strip borrowed from the Mogu Mogu look. Shown on every page of this layout.
-       Pages can opt out with ViewBag.FTQuiz2_HideTicker. FTQuiz2_Motion.js sets a negative animation-delay from the wall clock,
-       so the strip keeps its position across page loads instead of restarting from the left edge. *@
+       Pages can opt out with ViewBag.FTQuiz2_HideTicker (My Account and Product details do).
+       The inline script below builds it before first paint: it repeats the group until the strip is wider than the
+       screen (so its end is never visible), loops by exactly one group width, and starts at a position taken from the
+       wall clock, so the next page picks up exactly where this one left off. *@
     @if (isMainPage && showTicker)
     {
         <div class="mg-ticker" data-mg-marquee data-mg-duration="34000" aria-hidden="true">
@@ -78,6 +80,54 @@
                 </div>
             </div>
         </div>
+        <script>
+        (function () {
+            var SPEED = 45;                       // pixels per second, the same on every page
+            var KEY = "mgTickerGroupW";           // group width remembered from the previous page (fonts already loaded there)
+            var root = document.querySelector("[data-mg-marquee]");
+            if (!root) { return; }
+            var track = root.querySelector(".mg-ticker__track");
+            var group = track && track.querySelector(".mg-ticker__group");
+            if (!group) { return; }
+            var lastW = 0;
+
+            function remembered() {
+                try { var v = parseFloat(window.sessionStorage.getItem(KEY)); return v > 50 ? v : 0; } catch (e) { return 0; }
+            }
+            function remember(w) { try { window.sessionStorage.setItem(KEY, String(w)); } catch (e) { } }
+
+            function build(w) {
+                var cover = Math.max(window.innerWidth || 0, window.screen ? window.screen.width : 0);
+                var need = Math.ceil(cover / w) + 1;                 // always one spare group off-screen
+                while (track.children.length < need) {
+                    var copy = group.cloneNode(true);
+                    copy.setAttribute("aria-hidden", "true");
+                    track.appendChild(copy);
+                }
+                if (Math.abs(w - lastW) < 0.5) { return; }
+                lastW = w;
+                var seconds = w / SPEED;
+                track.style.setProperty("--mg-shift", (-w) + "px");
+                track.style.animationDuration = seconds + "s";
+                track.style.animationDelay = "-" + ((Date.now() / 1000) % seconds) + "s";   // wall-clock phase
+            }
+
+            function sync(useMeasured) {
+                var measured = group.getBoundingClientRect().width;
+                var w = useMeasured ? measured : (remembered() || measured);
+                if (w > 50) { build(w); }
+            }
+
+            sync(false);                                   // first frame: remembered width, else measured
+            window.mgTickerSync = function () { sync(true); };
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(function () {
+                    sync(true);
+                    if (lastW) { remember(lastW); }
+                });
+            } else if (lastW) { remember(lastW); }
+        })();
+        </script>
     }
 
     <!-- MAIN BODY -->

@@ -4,6 +4,7 @@
     // Manage Products: the whole product catalogue (published and unpublished). The list is in display
     // order, so the arrows change the order shown to users. Every row button is a POST form.
     ViewBag.Title = "Manage Products";
+    ViewBag.FTQuiz2_HideTicker = true;   // admin pages have no moving strip
     string listUrl = Url.Content("~/FTQuiz2_Admin/FTQuiz2_ManageProducts");
     string addUrl = Url.Action("Index", "FTQuiz2_ManageProducts", new { add = "1" });
     bool anyProducts = !Model.LoadFailed && Model.Products.Count > 0;

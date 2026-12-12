@@ -98,9 +98,9 @@ body.FTQuiz2_account .acct-bg__dot--bokeh {
 @keyframes mmAcctIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 
 /* ------------------------------------------------ page header (white on blue) */
-/* The stage fills the viewport remaining below the shared header and ticker. */
+/* The stage fills the viewport remaining below the shared header (this page has no ticker). */
 body.FTQuiz2_account .acct-stage {
-    --ac-ticker-h: 38px;
+    --ac-ticker-h: 0px;
     --ac-chrome: calc(var(--mm-header-h, 76px) + var(--ac-ticker-h));
     display: flex;
     align-items: center;
@@ -341,7 +341,7 @@ body.FTQuiz2_account .page-inner > .alert,
 body.FTQuiz2_account .page-inner > .mm-notices { position: relative; z-index: 1; }
 
 @media (max-width: 560px) {
-    body.FTQuiz2_account .acct-stage { --ac-ticker-h: 38px; }
+    body.FTQuiz2_account .acct-stage { --ac-ticker-h: 0px; }
     body.FTQuiz2_account .acct-stage .settings-grid { grid-template-columns: 1fr; }
     body.FTQuiz2_account .acct-stage .settings-card-footer { flex-direction: column; align-items: stretch; }
     body.FTQuiz2_account .acct-stage .settings-card .settings-submit { width: 100%; }
