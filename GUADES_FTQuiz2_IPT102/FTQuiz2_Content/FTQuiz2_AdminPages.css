@@ -58,6 +58,7 @@ body.mm-main-page.FTQuiz2_admin .mg-admin-tabs__link:nth-child(2) { animation-de
 body.mm-main-page.FTQuiz2_admin .mg-admin-tabs__link:nth-child(3) { animation-delay: .12s; }
 body.mm-main-page.FTQuiz2_admin .mg-admin-tabs__link:nth-child(4) { animation-delay: .18s; }
 body.mm-main-page.FTQuiz2_admin .mg-admin-tabs__link:nth-child(5) { animation-delay: .24s; }
+body.mm-main-page.FTQuiz2_admin .mg-admin-tabs__link:nth-child(6) { animation-delay: .3s; }
 @keyframes adTabIn { from { opacity: 0; transform: translateY(-14px) scale(.92); } to { opacity: 1; transform: none; } }
 body.mm-main-page.FTQuiz2_admin .mg-admin-tabs__link svg { width: 19px; height: 19px; stroke-width: 1.9; transition: transform .3s ease; }
 body.mm-main-page.FTQuiz2_admin .mg-admin-tabs__link:hover svg { transform: rotate(-12deg) scale(1.12); }
@@ -662,8 +663,32 @@ body.mm-main-page.FTQuiz2_admin .editor-actions { padding-bottom: 4px; overflow:
 }
 
 /* Admin section tabs span the full page width, in equal columns, on every admin page. */
-body.mm-main-page.FTQuiz2_admin .mg-admin-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(8px, 1.4vw, 20px); width: auto; padding: 4px 0 8px; }
-body.mm-main-page.FTQuiz2_admin .mg-admin-tabs__link { justify-content: center; min-height: 52px; }
+body.mm-main-page.FTQuiz2_admin .mg-admin-tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(8px, 1.1vw, 16px); width: auto; padding: 4px 0 8px; }
+body.mm-main-page.FTQuiz2_admin .mg-admin-tabs__link { justify-content: center; min-height: 52px; white-space: nowrap; }
+@media (max-width: 1000px) {
+    body.mm-main-page.FTQuiz2_admin .mg-admin-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 @media (max-width: 700px) {
     body.mm-main-page.FTQuiz2_admin .mg-admin-tabs { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+}
+
+/* ----------------------------------------------------------------- Header: Admin dropdown
+   Two columns of icon tiles in the same outlined style as the admin section tabs. */
+body.mm-main-page .mm-header .mm-adminmenu { left: auto; right: 0; top: calc(100% + 14px); display: none; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 340px; box-sizing: border-box; padding: 16px 18px 18px 16px; border: 2px solid #151f6d; border-radius: 24px; background: #fff; box-shadow: 6px 6px 0 #5bcbf6; }
+body.mm-main-page .mm-header .mm-menu[open] > .mm-adminmenu { display: grid; }
+body.mm-main-page .mm-header .mm-adminmenu::before { content: none; }
+body.mm-main-page .mm-header .mm-adminmenu .mm-adminmenu__title { grid-column: 1 / -1; margin: 0; font-family: var(--mm-type-display); font-size: 17px; color: #151f6d; }
+body.mm-main-page .mm-header .mm-adminmenu .mm-menu__item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; min-height: 92px; padding: 10px 6px; border: 2px solid #151f6d; border-radius: 18px; background: #fff; box-shadow: 3px 3px 0 #151f6d; color: #151f6d; font-size: 14px; font-weight: 700; text-align: center; transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease; }
+body.mm-main-page .mm-header .mm-adminmenu .mm-menu__item:hover, body.mm-main-page .mm-header .mm-adminmenu .mm-menu__item:focus-visible { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 #151f6d; background: #eaf7fd; color: #151f6d; }
+body.mm-main-page .mm-header .mm-adminmenu .mm-menu__item:focus-visible { outline: 3px solid #0a8ccd; outline-offset: 2px; }
+body.mm-main-page .mm-header .mm-adminmenu .mm-menu__item.active { background: #ffd400; color: #151f6d; }
+body.mm-main-page .mm-header .mm-adminmenu .mm-adminmenu__icon { display: grid; place-items: center; width: 40px; height: 40px; border: 2px solid #151f6d; border-radius: 50%; background: #5bcbf6; }
+body.mm-main-page .mm-header .mm-adminmenu .mm-menu__item.active .mm-adminmenu__icon { background: #fff; }
+body.mm-main-page .mm-header .mm-adminmenu .mm-adminmenu__icon svg { width: 21px; height: 21px; fill: none; stroke: #151f6d; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s ease; }
+body.mm-main-page .mm-header .mm-adminmenu .mm-menu__item:hover svg { transform: rotate(-12deg) scale(1.12); }
+@media (max-width: 900px) {
+    body.mm-main-page .mm-header .mm-adminmenu { position: static; width: auto; margin: 8px 24px 12px; box-shadow: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    body.mm-main-page .mm-header .mm-adminmenu .mm-menu__item, body.mm-main-page .mm-header .mm-adminmenu .mm-adminmenu__icon svg { transition: none; }
 }

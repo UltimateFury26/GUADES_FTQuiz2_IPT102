@@ -28,7 +28,7 @@ namespace GUADES_FTQuiz2_IPT102.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Save(string group, string[] keys, string[] values)
         {
-            var originals = FTQuiz2_SiteTextCatalog.Items.ToDictionary(i => i[0], i => i[2]);
+            var originals = FTQuiz2_SiteTextCatalog.Items.ToDictionary(i => i[0], i => i[4]);
             var changes = new Dictionary<string, string>();
 
             for (int i = 0; keys != null && values != null && i < keys.Length && i < values.Length; i++)

@@ -31,13 +31,23 @@
                         Admin
                         <svg class="icon mm-menu__caret" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
                     </summary>
-                    <div class="mm-menu__panel">
-                        <a class="@("mm-menu__item" + Model.ActiveClass("FTQuiz2_ManageUsers"))" aria-current="@current(Model.ActiveClass("FTQuiz2_ManageUsers"))" href="@Url.Content("~/FTQuiz2_Admin/FTQuiz2_ManageUsers")">Users</a>
-                        <a class="@("mm-menu__item" + Model.ActiveClass("FTQuiz2_ManageContent"))" aria-current="@current(Model.ActiveClass("FTQuiz2_ManageContent"))" href="@Url.Content("~/FTQuiz2_Admin/FTQuiz2_ManageContent")">Content</a>
-                        <a class="@("mm-menu__item" + Model.ActiveClass("FTQuiz2_ManageText"))" aria-current="@current(Model.ActiveClass("FTQuiz2_ManageText"))" href="@Url.Content("~/FTQuiz2_Admin/FTQuiz2_ManageText")">Site Text</a>
-                        <a class="@("mm-menu__item" + Model.ActiveClass("FTQuiz2_ManageProducts"))" aria-current="@current(Model.ActiveClass("FTQuiz2_ManageProducts"))" href="@Url.Content("~/FTQuiz2_Admin/FTQuiz2_ManageProducts")">Products</a>
-                        <a class="@("mm-menu__item" + Model.ActiveClass("FTQuiz2_ManagePosts"))" aria-current="@current(Model.ActiveClass("FTQuiz2_ManagePosts"))" href="@Url.Content("~/FTQuiz2_Admin/FTQuiz2_ManagePosts")">Posts</a>
-                        <a class="@("mm-menu__item" + Model.ActiveClass("FTQuiz2_Reports"))" aria-current="@current(Model.ActiveClass("FTQuiz2_Reports"))" href="@Url.Content("~/FTQuiz2_Admin/FTQuiz2_Reports")">Reports</a>
+                    <div class="mm-menu__panel mm-adminmenu">
+                        <p class="mm-adminmenu__title">Admin tools</p>
+                        @foreach (string[] tool in new[]
+                        {
+                            new[] { "FTQuiz2_ManageUsers", "Users", "M9 4.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.2a6.5 6.5 0 0 1 3.5 5.8" },
+                            new[] { "FTQuiz2_ManageContent", "Content", "M5 3.5h14v17H5zM8 9h8M8 13h8M8 17h4.5" },
+                            new[] { "FTQuiz2_ManageText", "Site Text", "M5 6h14M12 6v13M9 19h6" },
+                            new[] { "FTQuiz2_ManageProducts", "Products", "M9.5 3h5v3l1.6 2.4V21H7.9V8.4L9.5 6zM8 12.5h8" },
+                            new[] { "FTQuiz2_ManagePosts", "Posts", "M4 20l1-4.5L16.5 4 20 7.5 8.5 19zM14 6.5l3.5 3.5" },
+                            new[] { "FTQuiz2_Reports", "Reports", "M4 20V10M10 20V4M16 20v-7M21 20H3" }
+                        })
+                        {
+                            <a class="@("mm-menu__item" + Model.ActiveClass(tool[0]))" aria-current="@current(Model.ActiveClass(tool[0]))" href="@Url.Content("~/FTQuiz2_Admin/" + tool[0])">
+                                <span class="mm-adminmenu__icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="@tool[2]" /></svg></span>
+                                <span>@tool[1]</span>
+                            </a>
+                        }
                     </div>
                 </details>
             }

@@ -1,44 +1,149 @@
 ﻿@{
+    // Admin > Site Text. Same layout as Manage Content: banner, tabs, grouped editor, preview and save bar.
     ViewBag.Title = "Site Text";
-    ViewBag.FTQuiz2_HideTicker = true;
+    ViewBag.FTQuiz2_HideTicker = true;   // admin pages have no moving strip
     string group = ViewBag.Group;
+    var items = FTQuiz2_SiteTextCatalog.Items.Where(i => i[1] == group).ToList();
+
+    // Tab name -> short description and icon path.
+    var tabs = new Dictionary<string, string[]>
+    {
+        { "Header and footer", new[] { "Menu and footer", "M4 5h16v14H4zM4 9h16M4 15h16" } },
+        { "Home", new[] { "Banners and headings", "M4 11l8-7 8 7M6 10v10h12V10" } },
+        { "Our Story", new[] { "Story page sections", "M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM9 9h6M9 13h6" } },
+        { "About Us", new[] { "Contacts and company", "M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21a8 8 0 0 1 16 0" } },
+        { "Products", new[] { "Product list page", "M9 3h6v3l2 3v12H7V9l2-3zM7 13h10" } },
+        { "Product details", new[] { "Single flavor page", "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5" } },
+        { "Moving ticker", new[] { "Scrolling messages", "M3 8h18M3 16h18M14 5l4 3-4 3M10 13l-4 3 4 3" } },
+        { "Welcome page", new[] { "First page visitors see", "M5 21V4h11v17M3 21h18M12 12h1" } },
+        { "Login and sign up", new[] { "Account forms", "M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z" } }
+    };
 }
 
 @Html.Partial("_FTQuiz2_AdminNav")
 
-<div class="admin-head">
+<div class="admin-head mc-banner">
+    <img class="mc-bottle mc-bottle-a" src="@Url.Content("~/FTQuiz2_Media/Story/strawberry.png")" alt="" />
+    <img class="mc-bottle mc-bottle-b" src="@Url.Content("~/FTQuiz2_Media/Story/grape.png")" alt="" />
     <div>
         <h1 class="admin-title">Site Text</h1>
-        <p class="admin-sub">Edit the wording on the public pages. Leave a box blank to restore the original.</p>
+        <p class="admin-sub">The headings, buttons and messages on the public pages. Visitors see exactly what you save here.</p>
+    </div>
+    <div class="admin-head-actions">
+        <a class="pill-btn pill-btn-secondary" href="@Url.Content("~/FTQuiz2_Admin/FTQuiz2_ManageContent")">Manage content</a>
     </div>
 </div>
 
-<nav class="mc-tabs" aria-label="Page sections">
+<nav class="mc-tabs mc-tabs-three" aria-label="Page sections">
     @foreach (string name in ViewBag.Groups)
     {
-        <a class="mc-tab@(name == group ? " active" : "")" href="@Url.Action("Index", "FTQuiz2_ManageText", new { group = name })">
-            <span><strong>@name</strong></span>
+        bool active = name == group;
+        <a class="mc-tab@(active ? " active" : "")" aria-current="@(active ? "page" : null)"
+           href="@Url.Action("Index", "FTQuiz2_ManageText", new { group = name })">
+            <span class="mc-tab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="@tabs[name][1]" /></svg></span>
+            <span><strong>@name</strong><small>@tabs[name][0]</small></span>
         </a>
     }
 </nav>
 
-@using (Html.BeginForm("Save", "FTQuiz2_ManageText", FormMethod.Post))
+@using (Html.BeginForm("Save", "FTQuiz2_ManageText", FormMethod.Post, new { @class = "mc-panel", data_mc_form = "" }))
 {
     @Html.AntiForgeryToken()
     <input type="hidden" name="group" value="@group" />
-    int n = 0;
-    foreach (string[] item in FTQuiz2_SiteTextCatalog.Items.Where(i => i[1] == group))
-    {
-        n++;
-        <div class="form-field">
-            <label class="form-label" for="text@(n)">@n. @item[2]</label>
-            <input type="hidden" name="keys" value="@item[0]" />
-            <textarea class="form-input" id="text@(n)" name="values" rows="2" maxlength="1000">@FTQuiz2_Text.Get(item[0])</textarea>
+    <header class="mc-head"><h2>@group</h2><p>Clear a box and save to bring back its original wording.</p></header>
+
+    <div class="mc-layout">
+        <div class="mc-main">
+            @foreach (var block in items.GroupBy(i => i[2]))
+            {
+                <section class="mc-group">
+                    <h3>@block.Key</h3>
+                    <div class="mc-fields">
+                        @foreach (string[] item in block)
+                        {
+                            string id = item[0].Replace('.', '_');
+                            string value = FTQuiz2_Text.Get(item[0]);
+                            bool link = item[0].StartsWith("link.");
+                            bool lines = item[4].Contains("\n");
+                            bool big = lines || link || item[4].Length > 45;
+                            <div class="form-field@(big ? " mc-wide" : "")">
+                                <label class="form-label" for="@id">@item[3]</label>
+                                <input type="hidden" name="keys" value="@item[0]" />
+                                @if (big)
+                                {
+                                    <textarea class="form-input form-textarea" id="@id" name="values" rows="@(item[4].Length > 100 ? 4 : 2)" maxlength="1000" data-original="@item[4]">@value</textarea>
+                                }
+                                else
+                                {
+                                    <input type="text" class="form-input" id="@id" name="values" value="@value" maxlength="1000" data-original="@item[4]" />
+                                }
+                                @if (lines)
+                                {
+                                    <p class="form-hint">Press Enter to start a new line.</p>
+                                }
+                                @if (link)
+                                {
+                                    <p class="form-hint">Full web address starting with https://</p>
+                                }
+                                @if (item[5].Length > 0)
+                                {
+                                    <p class="form-hint">Also shown on: @item[5]</p>
+                                }
+                            </div>
+                        }
+                    </div>
+                </section>
+            }
         </div>
-    }
-    <button type="submit" class="pill-btn pill-btn-primary">Save changes</button>
+        <aside class="mc-side">
+            <div class="mc-preview mc-preview-blue">
+                <span class="mc-chip">Live preview</span>
+                <h4 data-st-label>@items[0][3]</h4>
+                <p class="mc-lead mc-pre" data-st-text>@FTQuiz2_Text.Get(items[0][0])</p>
+            </div>
+            <div class="mc-meter">
+                <p data-st-count>0 changed from the original</p>
+                <div class="mc-track"><span data-st-bar></span></div>
+            </div>
+        </aside>
+    </div>
+    <div class="mc-savebar">
+        <p class="mc-status" data-mc-status aria-live="polite">No changes yet</p>
+        <button type="reset" class="pill-btn pill-btn-secondary">Undo changes</button>
+        <button type="submit" class="pill-btn pill-btn-primary">Save site text</button>
+    </div>
 }
 
 @section FTQuiz2_Head {
-    <link rel="stylesheet" href="@Url.Content("~/FTQuiz2_Content/FTQuiz2_ContentPages.css")" />
+    <link rel="stylesheet" href="@Url.Content("~/FTQuiz2_Content/FTQuiz2_ContentPages.css")?v=2" />
+}
+
+@section FTQuiz2_Scripts {
+    <script src="@Url.Content("~/FTQuiz2_Scripts/FTQuiz2_ContentPages.js")"></script>
+    <script>
+        // Preview follows the box being edited; the bar counts boxes that differ from the original.
+        (function () {
+            var form = document.querySelector("[data-mc-form]");
+            if (!form) { return; }
+            var fields = Array.prototype.slice.call(form.querySelectorAll("[data-original]"));
+            var label = form.querySelector("[data-st-label]");
+            var text = form.querySelector("[data-st-text]");
+            function show(field) {
+                label.textContent = form.querySelector('label[for="' + field.id + '"]').textContent;
+                text.textContent = field.value || field.getAttribute("data-original");
+            }
+            function count() {
+                var changed = fields.filter(function (f) {
+                    var value = f.value.replace(/\r\n/g, "\n").trim();
+                    return value && value !== f.getAttribute("data-original");
+                }).length;
+                form.querySelector("[data-st-count]").textContent = changed + " of " + fields.length + " changed from the original";
+                form.querySelector("[data-st-bar]").style.width = (changed / fields.length * 100) + "%";
+            }
+            form.addEventListener("focusin", function (e) { if (e.target.hasAttribute("data-original")) { show(e.target); } });
+            form.addEventListener("input", function (e) { show(e.target); count(); });
+            form.addEventListener("reset", function () { setTimeout(function () { show(fields[0]); count(); }, 0); });
+            count();
+        })();
+    </script>
 }

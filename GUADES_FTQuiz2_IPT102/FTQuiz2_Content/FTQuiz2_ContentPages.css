@@ -102,3 +102,9 @@ body.mm-main-page.FTQuiz2_admin .mc-filters{display:flex;gap:10px}
 body.mm-main-page.FTQuiz2_admin .mc-filters .row-btn[aria-pressed=true]{background:var(--ad-yellow)}
 body.mm-main-page.FTQuiz2_admin .mc-empty[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.mc-item,.mc-stage img{animation:none!important;transition:none!important}}
+/* Site Text: three tabs per row (nine tabs) and two short fields per row. */
+@media(min-width:1101px){body.mm-main-page.FTQuiz2_admin .mc-tabs.mc-tabs-three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+body.mm-main-page.FTQuiz2_admin .mc-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;align-items:start}
+body.mm-main-page.FTQuiz2_admin .mc-wide{grid-column:1/-1}
+body.mm-main-page.FTQuiz2_admin .mc-pre{white-space:pre-line}
+@media(max-width:560px){body.mm-main-page.FTQuiz2_admin .mc-fields{grid-template-columns:minmax(0,1fr)}}

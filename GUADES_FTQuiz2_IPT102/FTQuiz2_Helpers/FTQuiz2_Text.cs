@@ -13,7 +13,7 @@ namespace GUADES_FTQuiz2_IPT102.FTQuiz2_Helpers
         private const string BrandKey = "FTQuiz2_Brand";
 
         private static readonly Dictionary<string, string> Originals =
-            FTQuiz2_SiteTextCatalog.Items.ToDictionary(i => i[0], i => i[2]);
+            FTQuiz2_SiteTextCatalog.Items.ToDictionary(i => i[0], i => i[4]);
 
         public static string Get(string key)
         {
