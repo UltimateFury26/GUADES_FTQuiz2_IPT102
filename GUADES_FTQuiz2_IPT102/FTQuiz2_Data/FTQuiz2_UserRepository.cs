@@ -1,14 +1,14 @@
 using System;
 using System.Collections.Generic;
+using System.Data.Entity;
 using System.Linq;
 using GUADES_FTQuiz2_IPT102.FTQuiz2_Models;
 
 namespace GUADES_FTQuiz2_IPT102.FTQuiz2_Data
 {
     /// <summary>
-    /// The columns usp_User_GetById and usp_Admin_GetUsers actually return. EF's SqlQuery requires the
-    /// result set to contain every property of the target type, and these procedures deliberately do
-    /// NOT return PasswordHash / PasswordSalt, so they cannot be read straight into FTQuiz2_User.
+    /// The account columns the app reads. The LINQ queries project into this class so PasswordHash and
+    /// PasswordSalt are never selected from the database (EF cannot project into a mapped entity).
     /// </summary>
     internal class FTQuiz2_UserRow
     {
@@ -33,9 +33,11 @@ namespace GUADES_FTQuiz2_IPT102.FTQuiz2_Data
 
     /// <summary>
     /// One-for-one port of source Data/UserRepository.cs (9 methods).
-    /// Every method stays on its original stored procedure (ADR-001).
+    /// The two read-only queries (GetById, GetUsers) use Entity Framework LINQ over the Users DbSet.
+    /// Register, Login, UpdateAccount, ChangePassword, SetUserStatus and DeleteUser stay on their stored
+    /// procedures on purpose: password hashing and the account rules must run inside SQL Server (ADR-002).
     /// Passwords are only ever passed in as parameters; they are never logged
-    /// and no hash/salt is read here (the procedures do not return them).
+    /// and no hash/salt is read here.
     /// </summary>
     public class FTQuiz2_UserRepository
     {
@@ -65,8 +67,14 @@ namespace GUADES_FTQuiz2_IPT102.FTQuiz2_Data
         // null when the user does not exist (source: Rows.Count == 0 -> null)
         public FTQuiz2_User GetById(int userId)
         {
-            FTQuiz2_UserRow row = _db.QueryFirstOrDefault<FTQuiz2_UserRow>("usp_User_GetById",
-                FTQuiz2_Db.P("@UserId", userId));
+            FTQuiz2_UserRow row = _db.Context.Users.AsNoTracking()
+                .Where(u => u.UserId == userId)
+                .Select(u => new FTQuiz2_UserRow
+                {
+                    UserId = u.UserId, Username = u.Username, Email = u.Email, Phone = u.Phone,
+                    Role = u.Role, Status = u.Status, CreatedAt = u.CreatedAt, LastLoginAt = u.LastLoginAt
+                })
+                .FirstOrDefault();
             return row == null ? null : row.ToUser();
         }
 
@@ -88,12 +96,31 @@ namespace GUADES_FTQuiz2_IPT102.FTQuiz2_Data
                 FTQuiz2_Db.P("@NewPassword", newPassword)).ResultCode;
         }
 
-        // Newest first (ordering is done inside the procedure). Null/blank search or status = no filter.
+        // Newest first. Null/blank search or status = no filter. Search matches username, email or phone.
         public List<FTQuiz2_User> GetUsers(string search, string status)
         {
-            return _db.Query<FTQuiz2_UserRow>("usp_Admin_GetUsers",
-                FTQuiz2_Db.P("@Search", search),
-                FTQuiz2_Db.P("@Status", status)).Select(r => r.ToUser()).ToList();
+            string term = FTQuiz2_Db.NullIfBlank(search);
+            string wantedStatus = FTQuiz2_Db.NullIfBlank(status);
+
+            IQueryable<FTQuiz2_User> query = _db.Context.Users.AsNoTracking();
+
+            if (wantedStatus != null) { query = query.Where(u => u.Status == wantedStatus); }
+
+            if (term != null)
+            {
+                query = query.Where(u => u.Username.Contains(term) || u.Email.Contains(term) || u.Phone.Contains(term));
+            }
+
+            return query
+                .OrderByDescending(u => u.CreatedAt).ThenByDescending(u => u.UserId)
+                .Select(u => new FTQuiz2_UserRow
+                {
+                    UserId = u.UserId, Username = u.Username, Email = u.Email, Phone = u.Phone,
+                    Role = u.Role, Status = u.Status, CreatedAt = u.CreatedAt, LastLoginAt = u.LastLoginAt
+                })
+                .ToList()
+                .Select(r => r.ToUser())
+                .ToList();
         }
 
         // 0 = OK, 1 = not found, 2 = cannot act on self, 3 = cannot act on admin,

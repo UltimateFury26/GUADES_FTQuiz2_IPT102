@@ -8,9 +8,11 @@ namespace GUADES_FTQuiz2_IPT102.FTQuiz2_Data
 {
     /// <summary>
     /// The single gateway to MoguMogu_DB (replaces source Data/Db.cs).
-    /// Every call is a parameterized stored-procedure call through EF
-    /// (Database.SqlQuery / ExecuteSqlCommand). No SQL is string-concatenated
-    /// with values; only the procedure name and @parameter names are in the text.
+    /// Content (products, posts, business profile, contact, owners), page visits and read-only user lists
+    /// go through the EF DbSets on <see cref="Context"/> (LINQ + SaveChanges).
+    /// The procedure helpers below (Database.SqlQuery / ExecuteSqlCommand) remain only for the work that
+    /// must stay inside SQL Server: password hashing, login, account rules and the report aggregates.
+    /// Every call is parameterized; no SQL is string-concatenated with values.
     /// </summary>
     public class FTQuiz2_Db : IDisposable
     {
@@ -29,6 +31,22 @@ namespace GUADES_FTQuiz2_IPT102.FTQuiz2_Data
         }
 
         public FTQuiz2_PortfolioDbContext Context { get { return _context; } }
+
+        // ---- small helpers shared by the EF repositories -------------------
+
+        /// <summary>Trimmed text, or null when it is null / blank (same as SQL NULLIF(LTRIM(RTRIM(x)), '')).</summary>
+        public static string NullIfBlank(string value)
+        {
+            if (value == null) { return null; }
+            string trimmed = value.Trim();
+            return trimmed.Length == 0 ? null : trimmed;
+        }
+
+        /// <summary>The app server's clock, used where the old procedures wrote SYSDATETIME().</summary>
+        public static DateTime Now()
+        {
+            return DateTime.Now;
+        }
 
         // ---- stored-procedure helpers -------------------------------------
 

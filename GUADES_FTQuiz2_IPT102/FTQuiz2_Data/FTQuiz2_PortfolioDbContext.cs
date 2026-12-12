@@ -6,6 +6,10 @@ using GUADES_FTQuiz2_IPT102.FTQuiz2_Models;
 
 namespace GUADES_FTQuiz2_IPT102.FTQuiz2_Data
 {
+    /// <summary>
+    /// The Entity Framework 6 context for MoguMogu_DB (Code First, mapped with the Fluent API configurations).
+    /// The repositories query and save through these DbSets with LINQ and SaveChanges().
+    /// </summary>
     public class FTQuiz2_PortfolioDbContext : DbContext
     {
         /// <summary>
@@ -23,6 +27,12 @@ namespace GUADES_FTQuiz2_IPT102.FTQuiz2_Data
         {
             Configuration.LazyLoadingEnabled = false;
             Configuration.ProxyCreationEnabled = false;
+
+            // The forms are validated in the view models and the database enforces its own NOT NULL / length /
+            // CHECK constraints. Leaving EF's second validation pass off means a bad value is reported by
+            // SQL Server (a SqlException inside the DbUpdateException) exactly as the old procedures did,
+            // which the controllers already handle.
+            Configuration.ValidateOnSaveEnabled = false;
         }
 
         public DbSet<FTQuiz2_User> Users { get; set; }

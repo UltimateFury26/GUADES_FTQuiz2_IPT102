@@ -1,7 +1,7 @@
 # Mogu Mogu — Dynamic Business Website (IPT102 FT Quiz 2)
 
 **Student:** Guades  
-**Stack:** ASP.NET MVC 5 (.NET Framework 4.8) · Entity Framework 6 · Microsoft SQL Server (stored procedures)
+**Stack:** ASP.NET MVC 5 (.NET Framework 4.8) · Entity Framework 6 (Code First) · Microsoft SQL Server
 
 A Mogu Mogu brand website with a public side (Home, Our Story, Products, About Us), user sign up / login,
 a My Account page, and an Admin area (Users, Content, Products, Posts, Reports).
@@ -94,7 +94,58 @@ On the Welcome page click **Log in** (or **Sign up** to create an account), then
 
 ---
 
-## 6. Troubleshooting
+## 6. How Entity Framework is used
+
+**Entity Framework (EF)** is Microsoft's object-relational mapper. It lets the code work with C# objects
+(a `Product`, a `Post`) instead of writing SQL by hand: EF turns LINQ queries into SQL, runs them, and turns the
+rows back into objects. Saving is done with `SaveChanges()`.
+
+### The building blocks
+
+| Piece | Where | What it does |
+|---|---|---|
+| Entities | `FTQuiz2_Models/` | One plain C# class per table (`FTQuiz2_Product`, `FTQuiz2_Post`, `FTQuiz2_OwnerInfo`, ...). |
+| Mappings (Fluent API) | `FTQuiz2_Data/FTQuiz2_Configurations/` | Tell EF which table and columns each class maps to (`ToTable`, `HasKey`, `HasMaxLength`, relationships). |
+| DbContext | `FTQuiz2_Data/FTQuiz2_PortfolioDbContext.cs` | The connection to `MoguMogu_DB`. It exposes one `DbSet` per table: `Users`, `Products`, `Posts`, `BusinessProfiles`, `ContactInfos`, `Owners`, `PageVisits`. |
+| Repositories | `FTQuiz2_Data/*Repository.cs` | The only classes that talk to the database. Controllers call them and never touch SQL. |
+| Connection string | `Web.config` (`FTQuiz2_PortfolioDb`) | Points EF at `MoguMogu_DB`. |
+
+The database itself is created by the SQL script (section 2). EF is set not to create, drop or migrate it.
+
+### How a page gets its data
+
+```
+ProductsController -> FTQuiz2_ProductRepository.GetPublishedProducts()
+   -> context.Products.Where(p => p.IsPublished).OrderBy(p => p.SortOrder).ToList()
+      -> EF generates the SELECT, runs it on SQL Server, returns FTQuiz2_Product objects
+```
+
+Saving works the same way: the repository changes an object, then `SaveChanges()` writes it.
+
+```csharp
+var row = context.Products.FirstOrDefault(p => p.ProductId == id);   // read
+row.IsPublished = true;                                               // change
+context.SaveChanges();                                                // EF writes the UPDATE
+```
+
+### What uses EF and what does not
+
+| Feature | How |
+|---|---|
+| Products, Posts (announcements), Business profile, Contact info, Owners | EF: LINQ over the DbSets, `Add`, `Remove` and `SaveChanges()` (create, read, update, delete). |
+| Page visit recording | EF: checks the user's role, then adds a `PageVisit`. |
+| User list and account lookup | EF: LINQ query that never selects the password hash or salt. |
+| Sign up, login, change password, activate / deactivate / delete user | Stored procedures, called through EF. Passwords are hashed and the admin rules are enforced inside SQL Server. |
+| Admin reports | Stored procedures (aggregate counts and monthly totals). |
+
+Notes:
+- Announcements join to `Users` through the `Post.Author` relationship, so the author name comes from EF's generated JOIN.
+- Singleton tables (`BusinessProfile`, `ContactInfo`) always use row id 1.
+- All values are sent as parameters, so there is no SQL injection risk.
+
+---
+
+## 7. Troubleshooting
 
 | Problem | Fix |
 |---|---|

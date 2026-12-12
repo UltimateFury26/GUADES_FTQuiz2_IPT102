@@ -1,12 +1,15 @@
 using System;
 using System.Collections.Generic;
+using System.Data.Entity;
+using System.Linq;
+using GUADES_FTQuiz2_IPT102.FTQuiz2_Models;
 
 namespace GUADES_FTQuiz2_IPT102.FTQuiz2_Data
 {
     /// <summary>
-    /// Row shape returned by usp_Post_GetPublished / GetAll / GetById.
-    /// The procedures JOIN Users and return AuthorName (the source Post class has it);
-    /// the FTQuiz2_Post entity has no such column, so this projection DTO carries it.
+    /// Read shape for announcements: the Post columns plus the author's username.
+    /// The FTQuiz2_Post entity has no AuthorName column, so the LINQ query projects into this class
+    /// (it follows the Post.Author navigation property, which EF turns into a JOIN on Users).
     /// </summary>
     public class FTQuiz2_PostView
     {
@@ -19,7 +22,7 @@ namespace GUADES_FTQuiz2_IPT102.FTQuiz2_Data
         public string AuthorName { get; set; }
     }
 
-    /// <summary>One-for-one port of source Data/PostRepository.cs (7 methods), all on original procedures.</summary>
+    /// <summary>Announcements on Entity Framework: LINQ over the Posts DbSet, saved with SaveChanges().</summary>
     public class FTQuiz2_PostRepository
     {
         private readonly FTQuiz2_Db _db;
@@ -27,55 +30,104 @@ namespace GUADES_FTQuiz2_IPT102.FTQuiz2_Data
         public FTQuiz2_PostRepository() : this(new FTQuiz2_Db()) { }
         public FTQuiz2_PostRepository(FTQuiz2_Db db) { _db = db; }
 
-        // Newest first; only IsPublished = 1 (ordering/filter live in the procedure).
+        private DbSet<FTQuiz2_Post> Posts { get { return _db.Context.Posts; } }
+
+        // Newest first, with the author's username (EF builds the JOIN from p.Author).
+        private static IQueryable<FTQuiz2_PostView> ToViews(IQueryable<FTQuiz2_Post> posts)
+        {
+            return posts
+                .OrderByDescending(p => p.CreatedAt).ThenByDescending(p => p.PostId)
+                .Select(p => new FTQuiz2_PostView
+                {
+                    PostId = p.PostId,
+                    Title = p.Title,
+                    Body = p.Body,
+                    IsPublished = p.IsPublished,
+                    CreatedAt = p.CreatedAt,
+                    UpdatedAt = p.UpdatedAt,
+                    AuthorName = p.Author.Username
+                });
+        }
+
+        // Newest first; only published posts.
         public List<FTQuiz2_PostView> GetPublished()
         {
-            return _db.Query<FTQuiz2_PostView>("usp_Post_GetPublished");
+            return ToViews(Posts.Where(p => p.IsPublished)).ToList();
         }
 
         public List<FTQuiz2_PostView> GetAll()
         {
-            return _db.Query<FTQuiz2_PostView>("usp_Post_GetAll");
+            return ToViews(Posts).ToList();
         }
 
         // null when not found
         public FTQuiz2_PostView GetById(int postId)
         {
-            return _db.QueryFirstOrDefault<FTQuiz2_PostView>("usp_Post_GetById",
-                FTQuiz2_Db.P("@PostId", postId));
+            return ToViews(Posts.Where(p => p.PostId == postId)).FirstOrDefault();
         }
 
-        // Returns NewId. Procedure throws (SqlException) when title or body is blank.
+        // Returns the new PostId. Title and message are required.
         public int Insert(string title, string body, bool isPublished, int authorId)
         {
-            return _db.QuerySingle<FTQuiz2_NewIdResult>("usp_Post_Insert",
-                FTQuiz2_Db.P("@Title", title),
-                FTQuiz2_Db.P("@Body", body),
-                FTQuiz2_Db.P("@IsPublished", isPublished),
-                FTQuiz2_Db.P("@AuthorId", authorId)).NewId;
+            string cleanTitle = FTQuiz2_Db.NullIfBlank(title);
+            if (cleanTitle == null || FTQuiz2_Db.NullIfBlank(body) == null)
+            {
+                throw new ArgumentException("Title and message are required.");
+            }
+
+            var row = new FTQuiz2_Post
+            {
+                Title = cleanTitle,
+                Body = body,
+                IsPublished = isPublished,
+                AuthorId = authorId,
+                CreatedAt = FTQuiz2_Db.Now()
+            };
+
+            Posts.Add(row);
+            _db.Context.SaveChanges();
+            return row.PostId;
         }
 
-        // Returns rows affected. Procedure throws (SqlException) when title or body is blank.
+        // Returns rows affected (0 = the post no longer exists). Title and message are required.
         public int Update(int postId, string title, string body, bool isPublished)
         {
-            return _db.QuerySingle<FTQuiz2_AffectedResult>("usp_Post_Update",
-                FTQuiz2_Db.P("@PostId", postId),
-                FTQuiz2_Db.P("@Title", title),
-                FTQuiz2_Db.P("@Body", body),
-                FTQuiz2_Db.P("@IsPublished", isPublished)).Affected;
+            string cleanTitle = FTQuiz2_Db.NullIfBlank(title);
+            if (cleanTitle == null || FTQuiz2_Db.NullIfBlank(body) == null)
+            {
+                throw new ArgumentException("Title and message are required.");
+            }
+
+            FTQuiz2_Post row = Posts.FirstOrDefault(p => p.PostId == postId);
+            if (row == null) { return 0; }
+
+            row.Title = cleanTitle;
+            row.Body = body;
+            row.IsPublished = isPublished;
+            row.UpdatedAt = FTQuiz2_Db.Now();
+            _db.Context.SaveChanges();
+            return 1;
         }
 
         public int SetPublished(int postId, bool isPublished)
         {
-            return _db.QuerySingle<FTQuiz2_AffectedResult>("usp_Post_SetPublished",
-                FTQuiz2_Db.P("@PostId", postId),
-                FTQuiz2_Db.P("@IsPublished", isPublished)).Affected;
+            FTQuiz2_Post row = Posts.FirstOrDefault(p => p.PostId == postId);
+            if (row == null) { return 0; }
+
+            row.IsPublished = isPublished;
+            row.UpdatedAt = FTQuiz2_Db.Now();
+            _db.Context.SaveChanges();
+            return 1;
         }
 
         public int Delete(int postId)
         {
-            return _db.QuerySingle<FTQuiz2_AffectedResult>("usp_Post_Delete",
-                FTQuiz2_Db.P("@PostId", postId)).Affected;
+            FTQuiz2_Post row = Posts.FirstOrDefault(p => p.PostId == postId);
+            if (row == null) { return 0; }
+
+            Posts.Remove(row);
+            _db.Context.SaveChanges();
+            return 1;
         }
     }
 }
