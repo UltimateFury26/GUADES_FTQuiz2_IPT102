@@ -55,6 +55,11 @@
     @Styles.Render("~/FTQuiz2_Content/admin")
     @Styles.Render("~/FTQuiz2_Content/refresh")
     @RenderSection("FTQuiz2_Head", required: false)
+<script>
+    // Back/Forward must never show a page from before sign-in or sign-out: if the browser restores this page
+    // from its back-forward cache, fetch it again so the server decides what the visitor may see.
+    window.addEventListener("pageshow", function (e) { if (e.persisted) { window.location.reload(); } });
+</script>
 </head>
 <body class="@("mm-site " + bodyClass + (isMainPage ? " mm-main-page" : string.Empty))">
     <a class="mm-skip-link" href="#top">Skip to content</a>

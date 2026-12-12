@@ -8,6 +8,7 @@ namespace GUADES_FTQuiz2_IPT102
         {
             filters.Add(new HandleErrorAttribute());
             filters.Add(new FTQuiz2_Security.FTQuiz2_NoticeFilter());
+            filters.Add(new FTQuiz2_Security.FTQuiz2_NoCacheAttribute());
         }
     }
 }

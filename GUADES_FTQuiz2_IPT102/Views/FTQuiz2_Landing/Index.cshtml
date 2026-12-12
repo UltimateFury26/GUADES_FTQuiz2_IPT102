@@ -12,10 +12,6 @@
     string loginUrl = Url.Content("~/FTQuiz2_Login") + "?entry=landing";
     string signupUrl = Url.Content("~/FTQuiz2_Signup");
 
-    // A visitor who is already signed in still sees this page at "/", but gets a way into the site instead of Log in / Sign up.
-    bool signedIn = GUADES_FTQuiz2_IPT102.FTQuiz2_Security.FTQuiz2_CurrentUser.IsAuthenticated;
-    string homeUrl = Url.Content("~/Home");
-
     string[] words = { "You", "gotta", "chew!" };
     int letter = 0;
 }
@@ -33,6 +29,11 @@
     <link rel="icon" type="image/x-icon" href="@brandIcon" />
     @Styles.Render("~/FTQuiz2_Content/fonts")
     <link rel="stylesheet" href="@Url.Content("~/FTQuiz2_Content/FTQuiz2_Landing.css")?v=1" />
+<script>
+    // Back/Forward must never show a page from before sign-in or sign-out: if the browser restores this page
+    // from its back-forward cache, fetch it again so the server decides what the visitor may see.
+    window.addEventListener("pageshow", function (e) { if (e.persisted) { window.location.reload(); } });
+</script>
 </head>
 <body class="mm-landing">
 
@@ -63,15 +64,8 @@
                 }
             </a>
             <nav class="ld-top__actions" aria-label="Account">
-                @if (signedIn)
-                {
-                    <a class="ld-btn ld-btn--small" href="@homeUrl">Go to Home</a>
-                }
-                else
-                {
-                    <a class="ld-link" href="@loginUrl">Log in</a>
-                    <a class="ld-btn ld-btn--small" href="@signupUrl">Sign up</a>
-                }
+                <a class="ld-link" href="@loginUrl">Log in</a>
+                <a class="ld-btn ld-btn--small" href="@signupUrl">Sign up</a>
             </nav>
         </header>
 
@@ -93,15 +87,8 @@
                 </p>
 
                 <div class="ld-actions">
-                    @if (signedIn)
-                    {
-                        <a class="ld-btn ld-btn--primary" href="@homeUrl">Go to Home</a>
-                    }
-                    else
-                    {
-                        <a class="ld-btn ld-btn--primary" href="@loginUrl">Log in</a>
-                        <a class="ld-btn ld-btn--ghost" href="@signupUrl">Create an account</a>
-                    }
+                    <a class="ld-btn ld-btn--primary" href="@loginUrl">Log in</a>
+                    <a class="ld-btn ld-btn--ghost" href="@signupUrl">Create an account</a>
                 </div>
 
                 <ul class="ld-points">

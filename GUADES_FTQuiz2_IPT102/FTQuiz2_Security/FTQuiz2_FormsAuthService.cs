@@ -52,6 +52,9 @@ namespace GUADES_FTQuiz2_IPT102.FTQuiz2_Security
             FormsAuthentication.SignOut();
 
             if (http.Session != null) { http.Session.Abandon(); }
+
+            // Also tell the browser to drop anything it cached for this site, so Back cannot show old pages.
+            http.Response.AppendHeader("Clear-Site-Data", "\"cache\"");
         }
     }
 }

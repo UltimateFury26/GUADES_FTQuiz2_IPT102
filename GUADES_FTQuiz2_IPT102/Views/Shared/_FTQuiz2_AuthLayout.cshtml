@@ -45,6 +45,11 @@
         <link rel="stylesheet" href="@Url.Content("~/FTQuiz2_Content/FTQuiz2_MoguLogin.css")?v=8" />
     }
     @RenderSection("FTQuiz2_Head", required: false)
+<script>
+    // Back/Forward must never show a page from before sign-in or sign-out: if the browser restores this page
+    // from its back-forward cache, fetch it again so the server decides what the visitor may see.
+    window.addEventListener("pageshow", function (e) { if (e.persisted) { window.location.reload(); } });
+</script>
 </head>
 <body class="@(moguLogin ? "mm-site mm-auth mm-login" + ((ViewBag.FTQuiz2_AuthPage as string) == "signup" ? " mm-signup" : "") : "mm-site mm-auth")">
     @if (moguLogin)
