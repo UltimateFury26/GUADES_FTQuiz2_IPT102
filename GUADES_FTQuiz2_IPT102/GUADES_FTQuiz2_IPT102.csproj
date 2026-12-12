@@ -171,11 +171,6 @@
     <Compile Include="FTQuiz2_ViewModels\FTQuiz2_SignupViewModel.cs" />
     <Compile Include="FTQuiz2_Helpers\FTQuiz2_AppSettings.cs" />
     <Compile Include="FTQuiz2_Data\FTQuiz2_PortfolioDbContext.cs" />
-    <Compile Include="FTQuiz2_Migrations\202611172202304_FTQuiz2_Baseline.cs" />
-    <Compile Include="FTQuiz2_Migrations\202611172202304_FTQuiz2_Baseline.Designer.cs">
-      <DependentUpon>202611172202304_FTQuiz2_Baseline.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FTQuiz2_Migrations\Configuration.cs" />
     <Compile Include="FTQuiz2_Models\FTQuiz2_PageVisit.cs" />
     <Compile Include="FTQuiz2_Models\FTQuiz2_Post.cs" />
     <Compile Include="FTQuiz2_Models\FTQuiz2_User.cs" />
@@ -354,11 +349,6 @@
   <ItemGroup>
     <None Include="packages.config" />
     <Content Include="Scripts\jquery-3.7.0.min.map" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="FTQuiz2_Migrations\202611172202304_FTQuiz2_Baseline.resx">
-      <DependentUpon>202611172202304_FTQuiz2_Baseline.cs</DependentUpon>
-    </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Models\" />

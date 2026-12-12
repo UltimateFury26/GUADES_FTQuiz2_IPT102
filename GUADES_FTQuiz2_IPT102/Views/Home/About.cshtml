@@ -1,4 +1,4 @@
-﻿@model GUADES_FTQuiz2_IPT102.FTQuiz2_ViewModels.FTQuiz2_AboutViewModel
+﻿﻿﻿@model GUADES_FTQuiz2_IPT102.FTQuiz2_ViewModels.FTQuiz2_AboutViewModel
 @{
     // Our Story, laid out after mogumogu.com/our-story and ordered as a story:
     //   1 The brand story  ->  2 What is in the bottle  ->  3 Mission and vision
@@ -95,33 +95,11 @@
             <div class="mm-os-cards">
                 @if (Model.Mission.Length > 0)
                 {
-                    <article class="mm-os-card mm-os-card--coconut" data-mg-reveal>
-                        <div class="mm-os-card__shot">
-                            <span class="mm-os-card__num" aria-hidden="true">01</span>
-                            <span class="mm-os-card__cube mm-os-card__cube--a" aria-hidden="true"></span>
-                            <span class="mm-os-card__cube mm-os-card__cube--b" aria-hidden="true"></span>
-                            <img src="@GUADES_FTQuiz2_IPT102.FTQuiz2_Helpers.FTQuiz2_BrandImages.Url("story-coconut")" alt="@(FTQuiz2_Text.Get("story.purpose.coconutAlt"))" loading="lazy" />
-                        </div>
-                        <div class="mm-os-card__body">
-                            <h3>@(FTQuiz2_Text.Get("home.mission.title"))</h3>
-                            <p>@Model.Mission</p>
-                        </div>
-                    </article>
+                    @PurposeCard("coconut", "01", "story-coconut", FTQuiz2_Text.Get("story.purpose.coconutAlt"), FTQuiz2_Text.Get("home.mission.title"), Model.Mission)
                 }
                 @if (Model.Vision.Length > 0)
                 {
-                    <article class="mm-os-card mm-os-card--grape" data-mg-reveal>
-                        <div class="mm-os-card__shot">
-                            <span class="mm-os-card__num" aria-hidden="true">02</span>
-                            <span class="mm-os-card__cube mm-os-card__cube--a" aria-hidden="true"></span>
-                            <span class="mm-os-card__cube mm-os-card__cube--b" aria-hidden="true"></span>
-                            <img src="@GUADES_FTQuiz2_IPT102.FTQuiz2_Helpers.FTQuiz2_BrandImages.Url("story-grape")" alt="@(FTQuiz2_Text.Get("story.purpose.grapeAlt"))" loading="lazy" />
-                        </div>
-                        <div class="mm-os-card__body">
-                            <h3>@(FTQuiz2_Text.Get("home.vision.title"))</h3>
-                            <p>@Model.Vision</p>
-                        </div>
-                    </article>
+                    @PurposeCard("grape", "02", "story-grape", FTQuiz2_Text.Get("story.purpose.grapeAlt"), FTQuiz2_Text.Get("home.vision.title"), Model.Vision)
                 }
             </div>
         </section>
@@ -179,3 +157,20 @@
     </section>
 
 </div>
+
+@* One mission / vision card of "What it stands for". brandImage is the FTQuiz2_BrandImages key of its bottle picture. *@
+@helper PurposeCard(string flavour, string number, string brandImage, string imageAlt, string title, string text)
+{
+    <article class="@("mm-os-card mm-os-card--" + flavour)" data-mg-reveal>
+        <div class="mm-os-card__shot">
+            <span class="mm-os-card__num" aria-hidden="true">@number</span>
+            <span class="mm-os-card__cube mm-os-card__cube--a" aria-hidden="true"></span>
+            <span class="mm-os-card__cube mm-os-card__cube--b" aria-hidden="true"></span>
+            <img src="@FTQuiz2_BrandImages.Url(brandImage)" alt="@imageAlt" loading="lazy" />
+        </div>
+        <div class="mm-os-card__body">
+            <h3>@title</h3>
+            <p>@text</p>
+        </div>
+    </article>
+}

@@ -1,4 +1,4 @@
-﻿using System;
+﻿﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
@@ -22,7 +22,13 @@ namespace GUADES_FTQuiz2_IPT102.Controllers
             return View();
         }
 
-        // Angle brackets are allowed here because every value is HTML-encoded when shown.
+        // ASP.NET's request validation is switched off for this one action only, so the admin can save wording that
+        // contains characters such as < and & (for example "Tea & Coffee"). That is safe here because:
+        //   1. only an authenticated admin can reach it (FTQuiz2_AdminController) and the form carries an anti-forgery token;
+        //   2. only keys that exist in FTQuiz2_SiteTextCatalog are accepted, and each value is limited to MaxLength;
+        //   3. nothing is ever written to a page as raw HTML: FTQuiz2_Text.Get / Lines are HTML-encoded by Razor / HttpUtility,
+        //      and "link." values must be http(s) addresses (FTQuiz2_Text.IsWebAddress), which rules out javascript: links;
+        //   4. the database is only reached through EF, so every value is sent as a parameter.
         [HttpPost]
         [ValidateInput(false)]
         [ValidateAntiForgeryToken]

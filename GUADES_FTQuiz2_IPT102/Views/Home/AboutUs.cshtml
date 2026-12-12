@@ -1,4 +1,4 @@
-﻿@model GUADES_FTQuiz2_IPT102.FTQuiz2_ViewModels.FTQuiz2_AboutUsViewModel
+﻿﻿@model GUADES_FTQuiz2_IPT102.FTQuiz2_ViewModels.FTQuiz2_AboutUsViewModel
 @using GUADES_FTQuiz2_IPT102.FTQuiz2_ViewModels
 @{
     // One public destination for the company introduction, contact details and owner directory.
@@ -30,6 +30,41 @@
         string last = slash >= 0 ? path.Substring(slash + 1) : string.Empty;
         return last.Length > 0 ? "@" + last : path;
     };
+
+    // Inner SVG shapes of the contact card icons (24 x 24 grid), written once here and drawn by ContactCard below.
+    var IconEmail = new HtmlString("<rect x='3' y='5' width='18' height='14' rx='3' /><path d='M4 7l8 6 8-6' />");
+    var IconPhone = new HtmlString("<path d='M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z' />");
+    var IconPin = new HtmlString("<path d='M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z' /><circle cx='12' cy='10' r='2.4' />");
+    var IconFacebook = new HtmlString("<path d='M14 8.5V7c0-.8.4-1.2 1.2-1.2H17V3h-2.6C11.7 3 10.5 4.6 10.5 6.8v1.7H8V11.5h2.5V21H14v-9.5h2.6l.4-3z' />");
+    var IconInstagram = new HtmlString("<rect x='3.5' y='3.5' width='17' height='17' rx='5' /><circle cx='12' cy='12' r='4' /><circle cx='17.2' cy='6.8' r='1' />");
+}
+
+@* One contact card. href == null draws a plain card with no link and no arrow (a phone number that cannot be dialled). *@
+@helper ContactCard(string href, IHtmlString icon, string label, string value, bool external = false, string title = null)
+{
+    if (href == null)
+    {
+        <div class="mm-ab-card" data-mg-reveal>
+            @ContactCardBody(icon, label, value, false)
+        </div>
+    }
+    else
+    {
+        <a class="mm-ab-card" href="@href" target="@(external ? "_blank" : null)" rel="@(external ? "noopener" : null)" title="@title" data-mg-reveal>
+            @ContactCardBody(icon, label, value, true)
+        </a>
+    }
+}
+
+@helper ContactCardBody(IHtmlString icon, string label, string value, bool arrow)
+{
+    <span class="mm-ab-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24">@icon</svg></span>
+    <span class="mm-ab-card__label">@label</span>
+    <span class="mm-ab-card__value">@value</span>
+    if (arrow)
+    {
+        <span class="mm-ab-card__go" aria-hidden="true">&rarr;</span>
+    }
 }
 
 <div class="mm-ab">
@@ -139,59 +174,24 @@
             <div class="mm-ab-cards">
                 @if (Model.Email.Length > 0)
                 {
-                    <a class="mm-ab-card" href="@("mailto:" + Model.Email)" data-mg-reveal>
-                        <span class="mm-ab-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="M4 7l8 6 8-6" /></svg></span>
-                        <span class="mm-ab-card__label">@(FTQuiz2_Text.Get("about.contact.emailLabel"))</span>
-                        <span class="mm-ab-card__value">@Model.Email</span>
-                        <span class="mm-ab-card__go" aria-hidden="true">&rarr;</span>
-                    </a>
+                    @ContactCard("mailto:" + Model.Email, IconEmail, FTQuiz2_Text.Get("about.contact.emailLabel"), Model.Email)
                 }
                 @if (Model.PhoneDisplay.Length > 0)
                 {
-                    if (Model.PhoneHref.Length > 0)
-                    {
-                        <a class="mm-ab-card" href="@("tel:" + Model.PhoneHref)" data-mg-reveal>
-                            <span class="mm-ab-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z" /></svg></span>
-                            <span class="mm-ab-card__label">@(FTQuiz2_Text.Get("about.contact.phoneLabel"))</span>
-                            <span class="mm-ab-card__value">@Model.PhoneDisplay</span>
-                            <span class="mm-ab-card__go" aria-hidden="true">&rarr;</span>
-                        </a>
-                    }
-                    else
-                    {
-                        <div class="mm-ab-card" data-mg-reveal>
-                            <span class="mm-ab-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z" /></svg></span>
-                            <span class="mm-ab-card__label">@(FTQuiz2_Text.Get("about.contact.phoneLabel"))</span>
-                            <span class="mm-ab-card__value">@Model.PhoneDisplay</span>
-                        </div>
-                    }
+                    @* No link (and no arrow) when the number cannot be dialled. *@
+                    @ContactCard(Model.PhoneHref.Length > 0 ? "tel:" + Model.PhoneHref : null, IconPhone, FTQuiz2_Text.Get("about.contact.phoneLabel"), Model.PhoneDisplay)
                 }
                 @if (Model.Address.Length > 0)
                 {
-                    <a class="mm-ab-card" href="@("https://www.google.com/maps/search/?api=1&query=" + Uri.EscapeDataString(Model.Address))" target="_blank" rel="noopener" data-mg-reveal>
-                        <span class="mm-ab-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" /><circle cx="12" cy="10" r="2.4" /></svg></span>
-                        <span class="mm-ab-card__label">@(FTQuiz2_Text.Get("about.contact.addressLabel"))</span>
-                        <span class="mm-ab-card__value">@Model.Address</span>
-                        <span class="mm-ab-card__go" aria-hidden="true">&rarr;</span>
-                    </a>
+                    @ContactCard("https://www.google.com/maps/search/?api=1&query=" + Uri.EscapeDataString(Model.Address), IconPin, FTQuiz2_Text.Get("about.contact.addressLabel"), Model.Address, external: true)
                 }
                 @if (Model.FacebookUrl.Length > 0)
                 {
-                    <a class="mm-ab-card" href="@Model.FacebookUrl" target="_blank" rel="noopener" title="@FTQuiz2_BusinessFormat.DisplayUrl(Model.FacebookUrl)" data-mg-reveal>
-                        <span class="mm-ab-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 8.5V7c0-.8.4-1.2 1.2-1.2H17V3h-2.6C11.7 3 10.5 4.6 10.5 6.8v1.7H8V11.5h2.5V21H14v-9.5h2.6l.4-3z" /></svg></span>
-                        <span class="mm-ab-card__label">@(FTQuiz2_Text.Get("about.contact.facebookLabel"))</span>
-                        <span class="mm-ab-card__value">@handle(Model.FacebookUrl)</span>
-                        <span class="mm-ab-card__go" aria-hidden="true">&rarr;</span>
-                    </a>
+                    @ContactCard(Model.FacebookUrl, IconFacebook, FTQuiz2_Text.Get("about.contact.facebookLabel"), handle(Model.FacebookUrl), external: true, title: FTQuiz2_BusinessFormat.DisplayUrl(Model.FacebookUrl))
                 }
                 @if (Model.InstagramUrl.Length > 0)
                 {
-                    <a class="mm-ab-card" href="@Model.InstagramUrl" target="_blank" rel="noopener" title="@FTQuiz2_BusinessFormat.DisplayUrl(Model.InstagramUrl)" data-mg-reveal>
-                        <span class="mm-ab-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="1" /></svg></span>
-                        <span class="mm-ab-card__label">@(FTQuiz2_Text.Get("about.contact.instagramLabel"))</span>
-                        <span class="mm-ab-card__value">@handle(Model.InstagramUrl)</span>
-                        <span class="mm-ab-card__go" aria-hidden="true">&rarr;</span>
-                    </a>
+                    @ContactCard(Model.InstagramUrl, IconInstagram, FTQuiz2_Text.Get("about.contact.instagramLabel"), handle(Model.InstagramUrl), external: true, title: FTQuiz2_BusinessFormat.DisplayUrl(Model.InstagramUrl))
                 }
             </div>
         }
