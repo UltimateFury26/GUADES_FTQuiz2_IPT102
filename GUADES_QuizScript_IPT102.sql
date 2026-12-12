@@ -1,4 +1,31 @@
 /* =====================================================================
+   MoguMogu_DB - COMPLETE DATABASE SETUP (ONE SCRIPT)
+   IPT102 FT Quiz 2 - Mogu Mogu dynamic business website (ASP.NET MVC 5 + EF6 + MS SQL)
+
+   HOW TO USE
+     Open this file in SSMS, connect to your SQL Server and press F5 (Execute).
+     It creates the database MoguMogu_DB if it is missing, then everything the website needs.
+     Run it once on a fresh server. It is also safe to run again: tables are created only if
+     missing, procedures use CREATE OR ALTER and every seed insert is guarded.
+
+   WHAT IS INSIDE (in the order it runs)
+     1. Base database      tables, helper functions, procedures, admin account, demo data
+     2. Business content   BusinessProfile, ContactInfo, Owners, Products
+     3. Product colour     Products.BackgroundColor
+     4. Remaining flavours the rest of the Mogu Mogu range
+     5. Product pictures   500 ML / fruit / cold / wide pictures on the product page
+     6. Brand images       editable brand images (Admin > Content > Brand Media)
+     7. Reports            product + content summary procedures
+
+   LOGIN CREATED BY THIS SCRIPT
+     Username: admin      Password: Admin_123      (change it in My Account)
+   ===================================================================== */
+
+/* #####################################################################
+   PART 1 - BASE DATABASE: tables, procedures, admin account (original quiz script)
+   ##################################################################### */
+
+/* =====================================================================
    MoguMogu_DB - COMPLETE DATABASE SCRIPT
    IPT102 Online Quiz 1 - Personal Website (ASP.NET Web Forms + MS SQL)
 
@@ -13,9 +40,8 @@
    ===================================================================== */
 
 
-
 /* #####################################################################
-   PART 1 OF 3 — PHASE 1: TABLES
+   1a. PHASE 1: TABLES
    ##################################################################### */
 
 /* =====================================================================
@@ -230,19 +256,9 @@ IF NOT EXISTS (SELECT 1 FROM sys.indexes
     CREATE INDEX IX_Posts_IsPublished_CreatedAt ON dbo.Posts (IsPublished, CreatedAt DESC);
 GO
 
-/* ---------------------------------------------------------------------
-   CHECK: this should list 8 tables
-   Education, GalleryItems, Hobbies, PersonalInfo, Posts, Projects,
-   Skills, Users
-   --------------------------------------------------------------------- */
-SELECT TABLE_NAME
-FROM   INFORMATION_SCHEMA.TABLES
-WHERE  TABLE_SCHEMA = 'dbo' AND TABLE_TYPE = 'BASE TABLE'
-ORDER  BY TABLE_NAME;
-GO
 
 /* #####################################################################
-   PART 2 OF 3 — PHASE 2: STORED PROCEDURES AND SEED DATA
+   1b. PHASE 2: STORED PROCEDURES AND SEED DATA
    ##################################################################### */
 
 /* =====================================================================
@@ -274,8 +290,6 @@ GO
      - Passwords are hashed here: SHA2_256(password + salt), salt = NEWID().
    ===================================================================== */
 
-USE MoguMogu_DB;
-GO
 
 /* =====================================================================
    A. SCHEMA ADJUSTMENT
@@ -1484,30 +1498,8 @@ SET    PasswordHash = dbo.fn_HashPassword(N'Demo_1234', PasswordSalt)
 WHERE  Username LIKE N'demo[_]%' AND PasswordHash = 0x;
 GO
 
-/* =====================================================================
-   CHECKS (run after the script)
-   ===================================================================== */
--- 1) Stored procedures created (expect 46)
-SELECT COUNT(*) AS StoredProcedures FROM sys.procedures WHERE name LIKE N'usp[_]%';
-
--- 2) Rows seeded (expect: Users 7, PersonalInfo 1, Education 4, Skills 6,
---    Hobbies 6, Projects 3, Gallery 6, Posts 1)
-SELECT (SELECT COUNT(*) FROM dbo.Users)        AS Users,
-       (SELECT COUNT(*) FROM dbo.PersonalInfo) AS PersonalInfo,
-       (SELECT COUNT(*) FROM dbo.Education)    AS Education,
-       (SELECT COUNT(*) FROM dbo.Skills)       AS Skills,
-       (SELECT COUNT(*) FROM dbo.Hobbies)      AS Hobbies,
-       (SELECT COUNT(*) FROM dbo.Projects)     AS Projects,
-       (SELECT COUNT(*) FROM dbo.GalleryItems) AS Gallery,
-       (SELECT COUNT(*) FROM dbo.Posts)        AS Posts;
-
--- 3) Login test (expect ResultCode 0 for the admin, 1 for a wrong password)
-EXEC dbo.usp_User_Login N'admin', N'Admin_123';
-EXEC dbo.usp_User_Login N'admin', N'wrong-password';
-GO
-
 /* #####################################################################
-   PART 3 OF 3 — ADD-ON: USER VISIT TRACKING
+   1c. ADD-ON: USER VISIT TRACKING
    ##################################################################### */
 
 /* =====================================================================
@@ -1529,8 +1521,6 @@ GO
    MoguMogu_DB, the same way the earlier phase scripts were run.
    ===================================================================== */
 
-USE MoguMogu_DB;
-GO
 
 /* ---------------------------------------------------------------------
    TABLE: PageVisits
@@ -1627,12 +1617,899 @@ BEGIN
 END
 GO
 
+
+/* #####################################################################
+   PART 2 - BUSINESS CONTENT: profile, contact, owners, products
+   ##################################################################### */
+
+/* =====================================================================
+   MoguMogu_DB - PHASE 2: BUSINESS CONTENT UPGRADE
+   IPT102 - Mogu Mogu dynamic business website (ASP.NET MVC 5 + EF6 + MS SQL)
+
+   Run AFTER GUADES_QuizScript_IPT102.sql (it needs dbo.Users and the existing
+   portfolio tables to be present). This script is ADDITIVE and re-runnable:
+     - it creates 4 new tables (BusinessProfile, ContactInfo, Owners, Products)
+     - it creates 17 new stored procedures (CREATE OR ALTER)
+     - it seeds only verified or clearly-marked placeholder data, guarded by IF NOT EXISTS
+     - it does NOT drop or change Users, PageVisits, Posts or the old portfolio tables
+       (the old portfolio tables are retired in the final cleanup phase)
+
+   Business facts that are not verified are left NULL or marked
+   "[Placeholder ...]" so the administrator can complete them from the Admin pages.
+   ===================================================================== */
+
+
 /* ---------------------------------------------------------------------
-   CHECK: confirms the table and all three procedures exist
+   1. BUSINESSPROFILE  (About the Business/Company - singleton row)
    --------------------------------------------------------------------- */
-SELECT 'Table'     AS Kind, name AS ObjectName FROM sys.tables     WHERE name = 'PageVisits'
-UNION ALL
-SELECT 'Procedure' AS Kind, name AS ObjectName FROM sys.procedures WHERE name IN
-    ('usp_Visit_Record', 'usp_Report_VisitSummary', 'usp_Report_VisitsByMonth')
-ORDER BY Kind, ObjectName;
+IF OBJECT_ID(N'dbo.BusinessProfile', N'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.BusinessProfile
+    (
+        BusinessProfileId INT           NOT NULL CONSTRAINT DF_BusinessProfile_Id DEFAULT (1),
+        BusinessName      NVARCHAR(100) NOT NULL,
+        Tagline           NVARCHAR(200) NULL,
+        BrandStory        NVARCHAR(MAX) NULL,
+        Mission           NVARCHAR(500) NULL,
+        Vision            NVARCHAR(500) NULL,
+        AboutImagePath    NVARCHAR(260) NULL,
+        HeroImagePath     NVARCHAR(260) NULL,
+        UpdatedAt         DATETIME2(0)  NOT NULL CONSTRAINT DF_BusinessProfile_UpdatedAt DEFAULT (SYSDATETIME()),
+
+        CONSTRAINT PK_BusinessProfile           PRIMARY KEY (BusinessProfileId),
+        CONSTRAINT CK_BusinessProfile_SingleRow CHECK (BusinessProfileId = 1)
+    );
+END
+GO
+
+/* ---------------------------------------------------------------------
+   2. CONTACTINFO  (Contact Information - singleton row)
+   --------------------------------------------------------------------- */
+IF OBJECT_ID(N'dbo.ContactInfo', N'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.ContactInfo
+    (
+        ContactInfoId INT           NOT NULL CONSTRAINT DF_ContactInfo_Id DEFAULT (1),
+        Email         NVARCHAR(100) NULL,
+        Phone         VARCHAR(20)   NULL,
+        [Address]     NVARCHAR(250) NULL,
+        FacebookUrl   NVARCHAR(250) NULL,
+        InstagramUrl  NVARCHAR(250) NULL,
+        UpdatedAt     DATETIME2(0)  NOT NULL CONSTRAINT DF_ContactInfo_UpdatedAt DEFAULT (SYSDATETIME()),
+
+        CONSTRAINT PK_ContactInfo           PRIMARY KEY (ContactInfoId),
+        CONSTRAINT CK_ContactInfo_SingleRow CHECK (ContactInfoId = 1)
+    );
+END
+GO
+
+/* ---------------------------------------------------------------------
+   3. OWNERS  (Owners Information - one row per owner / company representative)
+   --------------------------------------------------------------------- */
+IF OBJECT_ID(N'dbo.Owners', N'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.Owners
+    (
+        OwnerId   INT IDENTITY(1,1) NOT NULL,
+        FullName  NVARCHAR(100)     NOT NULL,
+        Position  NVARCHAR(100)     NULL,
+        Bio       NVARCHAR(1000)    NULL,
+        Email     NVARCHAR(100)     NULL,
+        PhotoPath NVARCHAR(260)     NULL,
+        SortOrder INT               NOT NULL CONSTRAINT DF_Owners_SortOrder DEFAULT (0),
+
+        CONSTRAINT PK_Owners PRIMARY KEY (OwnerId)
+    );
+END
+GO
+
+/* ---------------------------------------------------------------------
+   4. PRODUCTS  (Products and Services - the product catalogue)
+   Size, price, ingredients and nutrition are intentionally NOT columns:
+   they are only added if verified product data is supplied.
+   --------------------------------------------------------------------- */
+IF OBJECT_ID(N'dbo.Products', N'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.Products
+    (
+        ProductId        INT IDENTITY(1,1) NOT NULL,
+        ProductName      NVARCHAR(100)     NOT NULL,
+        Flavor           NVARCHAR(50)      NULL,
+        ShortDescription NVARCHAR(250)     NULL,
+        FullDescription  NVARCHAR(MAX)     NULL,
+        ImagePath        NVARCHAR(260)     NULL,
+        SortOrder        INT               NOT NULL CONSTRAINT DF_Products_SortOrder   DEFAULT (0),
+        IsPublished      BIT               NOT NULL CONSTRAINT DF_Products_IsPublished DEFAULT (1),
+        CreatedAt        DATETIME2(0)      NOT NULL CONSTRAINT DF_Products_CreatedAt   DEFAULT (SYSDATETIME()),
+        UpdatedAt        DATETIME2(0)      NULL,
+
+        CONSTRAINT PK_Products PRIMARY KEY (ProductId)
+    );
+END
+GO
+
+IF NOT EXISTS (SELECT 1 FROM sys.indexes
+               WHERE name = N'IX_Products_IsPublished_SortOrder' AND object_id = OBJECT_ID(N'dbo.Products'))
+    CREATE INDEX IX_Products_IsPublished_SortOrder ON dbo.Products (IsPublished, SortOrder, ProductId);
+GO
+
+/* =====================================================================
+   STORED PROCEDURES
+   Conventions copied from the existing script: SET NOCOUNT ON; validation uses
+   THROW 50001+; INSERT returns NewId; UPDATE/DELETE return Affected; a NULL image
+   path on UPDATE means "keep the current image"; a NULL sort order means "last"
+   on INSERT and "keep current" on UPDATE.
+   ===================================================================== */
+
+/* ---------- BusinessProfile ---------- */
+CREATE OR ALTER PROCEDURE dbo.usp_BusinessProfile_Get
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT BusinessProfileId, BusinessName, Tagline, BrandStory, Mission, Vision,
+           AboutImagePath, HeroImagePath, UpdatedAt
+    FROM   dbo.BusinessProfile
+    WHERE  BusinessProfileId = 1;
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.usp_BusinessProfile_Update
+    @BusinessName   NVARCHAR(100),
+    @Tagline        NVARCHAR(200) = NULL,
+    @BrandStory     NVARCHAR(MAX) = NULL,
+    @Mission        NVARCHAR(500) = NULL,
+    @Vision         NVARCHAR(500) = NULL,
+    @AboutImagePath NVARCHAR(260) = NULL,     -- NULL = keep current image
+    @HeroImagePath  NVARCHAR(260) = NULL      -- NULL = keep current image
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    IF LEN(LTRIM(RTRIM(ISNULL(@BusinessName, N'')))) = 0
+        THROW 50001, 'Business name is required.', 1;
+
+    IF EXISTS (SELECT 1 FROM dbo.BusinessProfile WHERE BusinessProfileId = 1)
+        UPDATE dbo.BusinessProfile
+        SET    BusinessName   = LTRIM(RTRIM(@BusinessName)),
+               Tagline        = @Tagline,
+               BrandStory     = @BrandStory,
+               Mission        = @Mission,
+               Vision         = @Vision,
+               AboutImagePath = ISNULL(@AboutImagePath, AboutImagePath),
+               HeroImagePath  = ISNULL(@HeroImagePath, HeroImagePath),
+               UpdatedAt      = SYSDATETIME()
+        WHERE  BusinessProfileId = 1;
+    ELSE
+        INSERT INTO dbo.BusinessProfile (BusinessName, Tagline, BrandStory, Mission, Vision, AboutImagePath, HeroImagePath)
+        VALUES (LTRIM(RTRIM(@BusinessName)), @Tagline, @BrandStory, @Mission, @Vision, @AboutImagePath, @HeroImagePath);
+
+    SELECT 1 AS Affected;
+END
+GO
+
+/* ---------- ContactInfo ---------- */
+CREATE OR ALTER PROCEDURE dbo.usp_ContactInfo_Get
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT ContactInfoId, Email, Phone, [Address], FacebookUrl, InstagramUrl, UpdatedAt
+    FROM   dbo.ContactInfo
+    WHERE  ContactInfoId = 1;
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.usp_ContactInfo_Update
+    @Email        NVARCHAR(100) = NULL,
+    @Phone        VARCHAR(20)   = NULL,
+    @Address      NVARCHAR(250) = NULL,
+    @FacebookUrl  NVARCHAR(250) = NULL,
+    @InstagramUrl NVARCHAR(250) = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    IF NULLIF(LTRIM(RTRIM(@Email)), N'') IS NOT NULL AND dbo.fn_IsValidEmail(LTRIM(RTRIM(@Email))) = 0     -- blank = no email
+        THROW 50002, 'The business email address is not valid.', 1;
+
+    IF EXISTS (SELECT 1 FROM dbo.ContactInfo WHERE ContactInfoId = 1)
+        UPDATE dbo.ContactInfo
+        SET    Email = NULLIF(LTRIM(RTRIM(@Email)), N''), Phone = @Phone, [Address] = @Address,
+               FacebookUrl = @FacebookUrl, InstagramUrl = @InstagramUrl, UpdatedAt = SYSDATETIME()
+        WHERE  ContactInfoId = 1;
+    ELSE
+        INSERT INTO dbo.ContactInfo (Email, Phone, [Address], FacebookUrl, InstagramUrl)
+        VALUES (NULLIF(LTRIM(RTRIM(@Email)), N''), @Phone, @Address, @FacebookUrl, @InstagramUrl);
+
+    SELECT 1 AS Affected;
+END
+GO
+
+/* ---------- Owners ---------- */
+CREATE OR ALTER PROCEDURE dbo.usp_Owner_GetAll
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT OwnerId, FullName, Position, Bio, Email, PhotoPath, SortOrder
+    FROM   dbo.Owners
+    ORDER BY SortOrder, OwnerId;
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.usp_Owner_GetById
+    @OwnerId INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT OwnerId, FullName, Position, Bio, Email, PhotoPath, SortOrder
+    FROM   dbo.Owners
+    WHERE  OwnerId = @OwnerId;
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.usp_Owner_Insert
+    @FullName  NVARCHAR(100),
+    @Position  NVARCHAR(100)  = NULL,
+    @Bio       NVARCHAR(1000) = NULL,
+    @Email     NVARCHAR(100)  = NULL,
+    @PhotoPath NVARCHAR(260)  = NULL,
+    @SortOrder INT            = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    IF LEN(LTRIM(RTRIM(ISNULL(@FullName, N'')))) = 0
+        THROW 50001, 'Owner name is required.', 1;
+
+    INSERT INTO dbo.Owners (FullName, Position, Bio, Email, PhotoPath, SortOrder)
+    VALUES (LTRIM(RTRIM(@FullName)), @Position, @Bio, @Email, @PhotoPath,
+            ISNULL(@SortOrder, (SELECT ISNULL(MAX(SortOrder), 0) + 10 FROM dbo.Owners)));
+
+    SELECT CAST(SCOPE_IDENTITY() AS INT) AS NewId;
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.usp_Owner_Update
+    @OwnerId   INT,
+    @FullName  NVARCHAR(100),
+    @Position  NVARCHAR(100)  = NULL,
+    @Bio       NVARCHAR(1000) = NULL,
+    @Email     NVARCHAR(100)  = NULL,
+    @PhotoPath NVARCHAR(260)  = NULL,     -- NULL = keep current photo
+    @SortOrder INT            = NULL      -- NULL = keep current order
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    IF LEN(LTRIM(RTRIM(ISNULL(@FullName, N'')))) = 0
+        THROW 50001, 'Owner name is required.', 1;
+
+    UPDATE dbo.Owners
+    SET    FullName  = LTRIM(RTRIM(@FullName)),
+           Position  = @Position,
+           Bio       = @Bio,
+           Email     = @Email,
+           PhotoPath = ISNULL(@PhotoPath, PhotoPath),
+           SortOrder = ISNULL(@SortOrder, SortOrder)
+    WHERE  OwnerId = @OwnerId;
+
+    SELECT @@ROWCOUNT AS Affected;
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.usp_Owner_Delete
+    @OwnerId INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    DELETE FROM dbo.Owners WHERE OwnerId = @OwnerId;
+    SELECT @@ROWCOUNT AS Affected;
+END
+GO
+
+/* ---------- Products ---------- */
+CREATE OR ALTER PROCEDURE dbo.usp_Product_GetAll          -- admin list: published and unpublished
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT ProductId, ProductName, Flavor, ShortDescription, FullDescription, ImagePath,
+           SortOrder, IsPublished, CreatedAt, UpdatedAt
+    FROM   dbo.Products
+    ORDER BY SortOrder, ProductId;
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.usp_Product_GetPublished    -- public catalogue: published only
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT ProductId, ProductName, Flavor, ShortDescription, FullDescription, ImagePath,
+           SortOrder, IsPublished, CreatedAt, UpdatedAt
+    FROM   dbo.Products
+    WHERE  IsPublished = 1
+    ORDER BY SortOrder, ProductId;
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.usp_Product_GetById
+    @ProductId INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT ProductId, ProductName, Flavor, ShortDescription, FullDescription, ImagePath,
+           SortOrder, IsPublished, CreatedAt, UpdatedAt
+    FROM   dbo.Products
+    WHERE  ProductId = @ProductId;
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.usp_Product_Insert
+    @ProductName      NVARCHAR(100),
+    @Flavor           NVARCHAR(50)  = NULL,
+    @ShortDescription NVARCHAR(250) = NULL,
+    @FullDescription  NVARCHAR(MAX) = NULL,
+    @ImagePath        NVARCHAR(260) = NULL,
+    @SortOrder        INT           = NULL,
+    @IsPublished      BIT           = 1
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    IF LEN(LTRIM(RTRIM(ISNULL(@ProductName, N'')))) = 0
+        THROW 50001, 'Product name is required.', 1;
+
+    INSERT INTO dbo.Products (ProductName, Flavor, ShortDescription, FullDescription, ImagePath, SortOrder, IsPublished)
+    VALUES (LTRIM(RTRIM(@ProductName)), NULLIF(LTRIM(RTRIM(@Flavor)), N''), @ShortDescription, @FullDescription, @ImagePath,
+            ISNULL(@SortOrder, (SELECT ISNULL(MAX(SortOrder), 0) + 10 FROM dbo.Products)),
+            ISNULL(@IsPublished, 1));
+
+    SELECT CAST(SCOPE_IDENTITY() AS INT) AS NewId;
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.usp_Product_Update
+    @ProductId        INT,
+    @ProductName      NVARCHAR(100),
+    @Flavor           NVARCHAR(50)  = NULL,
+    @ShortDescription NVARCHAR(250) = NULL,
+    @FullDescription  NVARCHAR(MAX) = NULL,
+    @ImagePath        NVARCHAR(260) = NULL,   -- NULL = keep current image
+    @SortOrder        INT           = NULL,   -- NULL = keep current order
+    @IsPublished      BIT           = NULL    -- NULL = keep current status
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    IF LEN(LTRIM(RTRIM(ISNULL(@ProductName, N'')))) = 0
+        THROW 50001, 'Product name is required.', 1;
+
+    UPDATE dbo.Products
+    SET    ProductName      = LTRIM(RTRIM(@ProductName)),
+           Flavor           = NULLIF(LTRIM(RTRIM(@Flavor)), N''),
+           ShortDescription = @ShortDescription,
+           FullDescription  = @FullDescription,
+           ImagePath        = ISNULL(@ImagePath, ImagePath),
+           SortOrder        = ISNULL(@SortOrder, SortOrder),
+           IsPublished      = ISNULL(@IsPublished, IsPublished),
+           UpdatedAt        = SYSDATETIME()
+    WHERE  ProductId = @ProductId;
+
+    SELECT @@ROWCOUNT AS Affected;
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.usp_Product_SetPublished
+    @ProductId   INT,
+    @IsPublished BIT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    UPDATE dbo.Products
+    SET    IsPublished = @IsPublished, UpdatedAt = SYSDATETIME()
+    WHERE  ProductId = @ProductId;
+
+    SELECT @@ROWCOUNT AS Affected;
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.usp_Product_SetSortOrder
+    @ProductId INT,
+    @SortOrder INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    UPDATE dbo.Products
+    SET    SortOrder = @SortOrder, UpdatedAt = SYSDATETIME()
+    WHERE  ProductId = @ProductId;
+
+    SELECT @@ROWCOUNT AS Affected;
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.usp_Product_Delete
+    @ProductId INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    DELETE FROM dbo.Products WHERE ProductId = @ProductId;
+    SELECT @@ROWCOUNT AS Affected;
+END
+GO
+
+/* =====================================================================
+   SEED DATA (guarded; safe to re-run)
+   ===================================================================== */
+
+/* Business profile: name and tagline are the brand's own public wording; the story is a placeholder. */
+IF NOT EXISTS (SELECT 1 FROM dbo.BusinessProfile)
+    INSERT INTO dbo.BusinessProfile (BusinessName, Tagline, BrandStory, Mission, Vision, AboutImagePath, HeroImagePath)
+    VALUES (N'Mogu Mogu',
+            N'The world''s favorite nata de coco drink!',
+            N'[Placeholder - replace with the approved Mogu Mogu brand story in Admin > Business Profile.]',
+            NULL, NULL, NULL, NULL);
+GO
+
+/* Contact information: intentionally empty. Do not invent contact details. */
+IF NOT EXISTS (SELECT 1 FROM dbo.ContactInfo)
+    INSERT INTO dbo.ContactInfo (Email, Phone, [Address], FacebookUrl, InstagramUrl)
+    VALUES (NULL, NULL, NULL, NULL, NULL);
+GO
+
+/* Owners: one clearly marked placeholder to be replaced with the real, verified owner / company details. */
+IF NOT EXISTS (SELECT 1 FROM dbo.Owners)
+    INSERT INTO dbo.Owners (FullName, Position, Bio, Email, PhotoPath, SortOrder)
+    VALUES (N'[Owner name - to be completed]', N'[Position - to be completed]',
+            N'[Placeholder - enter the verified owner or company representative information in Admin > Owners.]',
+            NULL, NULL, 10);
+GO
+
+/* Products: flavors listed by retailers of the Mogu Mogu range. No size, price or nutrition is claimed;
+   images are added by the administrator. Review the list against the official product page. */
+IF NOT EXISTS (SELECT 1 FROM dbo.Products)
+    INSERT INTO dbo.Products (ProductName, Flavor, ShortDescription, FullDescription, ImagePath, SortOrder, IsPublished)
+    VALUES
+        (N'Mogu Mogu Lychee', N'Lychee', N'Lychee flavoured drink with nata de coco.', NULL, NULL, 10, 1),
+        (N'Mogu Mogu Mango',  N'Mango',  N'Mango flavoured drink with nata de coco.',  NULL, NULL, 20, 1),
+        (N'Mogu Mogu Melon',  N'Melon',  N'Melon flavoured drink with nata de coco.',  NULL, NULL, 30, 1),
+        (N'Mogu Mogu Peach',  N'Peach',  N'Peach flavoured drink with nata de coco.',  NULL, NULL, 40, 1);
+GO
+
+
+/* #####################################################################
+   PART 3 - PRODUCT BACKGROUND COLOUR
+   ##################################################################### */
+
+/* =====================================================================
+   MoguMogu_DB - PRODUCT BACKGROUND COLOR UPGRADE
+   Run AFTER GUADES_MoguMogu_BusinessUpgrade_IPT102.sql. Re-runnable.
+
+   Adds dbo.Products.BackgroundColor (a hex colour such as #FDE3A3) so the Admin can
+   match the Products page carousel background to the colour of each drink.
+     - NULL means "automatic": the site falls back to its default pastel rotation.
+     - The five usp_Product_* procedures that read or write a product are replaced.
+       usp_Product_Update: @BackgroundColor NULL = keep current, N'' = clear (automatic).
+   ===================================================================== */
+
+IF COL_LENGTH(N'dbo.Products', N'BackgroundColor') IS NULL
+    ALTER TABLE dbo.Products ADD BackgroundColor NVARCHAR(7) NULL;
+GO
+
+IF NOT EXISTS (SELECT 1 FROM sys.check_constraints
+               WHERE name = N'CK_Products_BackgroundColor' AND parent_object_id = OBJECT_ID(N'dbo.Products'))
+    ALTER TABLE dbo.Products ADD CONSTRAINT CK_Products_BackgroundColor
+        CHECK (BackgroundColor IS NULL
+               OR BackgroundColor LIKE N'#[0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f]');
+GO
+
+/* ---------- Readers: same rows as before plus BackgroundColor ---------- */
+CREATE OR ALTER PROCEDURE dbo.usp_Product_GetAll
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT ProductId, ProductName, Flavor, ShortDescription, FullDescription, ImagePath,
+           SortOrder, IsPublished, CreatedAt, UpdatedAt, BackgroundColor
+    FROM   dbo.Products
+    ORDER BY SortOrder, ProductId;
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.usp_Product_GetPublished
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT ProductId, ProductName, Flavor, ShortDescription, FullDescription, ImagePath,
+           SortOrder, IsPublished, CreatedAt, UpdatedAt, BackgroundColor
+    FROM   dbo.Products
+    WHERE  IsPublished = 1
+    ORDER BY SortOrder, ProductId;
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.usp_Product_GetById
+    @ProductId INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT ProductId, ProductName, Flavor, ShortDescription, FullDescription, ImagePath,
+           SortOrder, IsPublished, CreatedAt, UpdatedAt, BackgroundColor
+    FROM   dbo.Products
+    WHERE  ProductId = @ProductId;
+END
+GO
+
+/* ---------- Writers ---------- */
+CREATE OR ALTER PROCEDURE dbo.usp_Product_Insert
+    @ProductName      NVARCHAR(100),
+    @Flavor           NVARCHAR(50)  = NULL,
+    @ShortDescription NVARCHAR(250) = NULL,
+    @FullDescription  NVARCHAR(MAX) = NULL,
+    @ImagePath        NVARCHAR(260) = NULL,
+    @SortOrder        INT           = NULL,
+    @IsPublished      BIT           = 1,
+    @BackgroundColor  NVARCHAR(7)   = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    IF LEN(LTRIM(RTRIM(ISNULL(@ProductName, N'')))) = 0
+        THROW 50001, 'Product name is required.', 1;
+
+    INSERT INTO dbo.Products (ProductName, Flavor, ShortDescription, FullDescription, ImagePath, SortOrder, IsPublished, BackgroundColor)
+    VALUES (LTRIM(RTRIM(@ProductName)), NULLIF(LTRIM(RTRIM(@Flavor)), N''), @ShortDescription, @FullDescription, @ImagePath,
+            ISNULL(@SortOrder, (SELECT ISNULL(MAX(SortOrder), 0) + 10 FROM dbo.Products)),
+            ISNULL(@IsPublished, 1),
+            NULLIF(LTRIM(RTRIM(@BackgroundColor)), N''));
+
+    SELECT CAST(SCOPE_IDENTITY() AS INT) AS NewId;
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.usp_Product_Update
+    @ProductId        INT,
+    @ProductName      NVARCHAR(100),
+    @Flavor           NVARCHAR(50)  = NULL,
+    @ShortDescription NVARCHAR(250) = NULL,
+    @FullDescription  NVARCHAR(MAX) = NULL,
+    @ImagePath        NVARCHAR(260) = NULL,   -- NULL = keep current image
+    @SortOrder        INT           = NULL,   -- NULL = keep current order
+    @IsPublished      BIT           = NULL,   -- NULL = keep current status
+    @BackgroundColor  NVARCHAR(7)   = NULL    -- NULL = keep current colour, N'' = clear (automatic)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    IF LEN(LTRIM(RTRIM(ISNULL(@ProductName, N'')))) = 0
+        THROW 50001, 'Product name is required.', 1;
+
+    UPDATE dbo.Products
+    SET    ProductName      = LTRIM(RTRIM(@ProductName)),
+           Flavor           = NULLIF(LTRIM(RTRIM(@Flavor)), N''),
+           ShortDescription = @ShortDescription,
+           FullDescription  = @FullDescription,
+           ImagePath        = ISNULL(@ImagePath, ImagePath),
+           SortOrder        = ISNULL(@SortOrder, SortOrder),
+           IsPublished      = ISNULL(@IsPublished, IsPublished),
+           BackgroundColor  = CASE WHEN @BackgroundColor IS NULL THEN BackgroundColor
+                                   ELSE NULLIF(LTRIM(RTRIM(@BackgroundColor)), N'') END,
+           UpdatedAt        = SYSDATETIME()
+    WHERE  ProductId = @ProductId;
+
+    SELECT @@ROWCOUNT AS Affected;
+END
+GO
+
+/* ---------- Starting colours for the four seeded flavours (only where none is set yet) ---------- */
+UPDATE dbo.Products SET BackgroundColor = N'#F8D3E1' WHERE BackgroundColor IS NULL AND ProductName = N'Mogu Mogu Lychee';
+UPDATE dbo.Products SET BackgroundColor = N'#FDE3A3' WHERE BackgroundColor IS NULL AND ProductName = N'Mogu Mogu Mango';
+UPDATE dbo.Products SET BackgroundColor = N'#DCEBB8' WHERE BackgroundColor IS NULL AND ProductName = N'Mogu Mogu Melon';
+UPDATE dbo.Products SET BackgroundColor = N'#F9CDBD' WHERE BackgroundColor IS NULL AND ProductName = N'Mogu Mogu Peach';
+GO
+
+
+/* #####################################################################
+   PART 4 - REMAINING FLAVOURS
+   ##################################################################### */
+
+/* =====================================================================
+   MoguMogu_DB - ADD THE REMAINING FLAVOURS
+   Run AFTER GUADES_MoguMogu_ProductColorUpgrade_IPT102.sql. Re-runnable:
+   a product whose name already exists is skipped.
+   Grapefruit and Passion Fruit are saved as DRAFTS (no clean bottle photo
+   in FTQuiz2_Media). Upload one in Admin > Products, then Publish.
+   ===================================================================== */
+
+INSERT INTO dbo.Products (ProductName, Flavor, ShortDescription, ImagePath, SortOrder, IsPublished, BackgroundColor, CreatedAt)
+
+
+/* #####################################################################
+   PART 5 - PRODUCT PAGE PICTURES
+   ##################################################################### */
+
+/* =====================================================================
+   MoguMogu_DB - PRODUCT PAGE PICTURES UPGRADE
+   Run AFTER GUADES_MoguMogu_MoreFlavors_IPT102.sql. Re-runnable.
+
+   Moves the extra product-page pictures into the database so the Admin can add, replace
+   and remove them in Manage Products (they used to be found by file name on disk):
+     Image500Path    NVARCHAR(260) NULL  500 ML bottle picture (no picture = no 500 ML size button)
+     FruitImagePath  NVARCHAR(260) NULL  square "fruit splash" picture
+     ColdImagePath   NVARCHAR(260) NULL  square "Enjoy me cold!" picture
+     WideImagePath   NVARCHAR(260) NULL  wide lifestyle photo under the gallery
+
+   Procedures replaced: usp_Product_GetAll / GetPublished / GetById / Insert / Update.
+   usp_Product_Update, for each of the four columns:
+       NULL = keep the stored path, N'' = remove the picture, any other value = the new path.
+
+   The backfill at the bottom fills the four columns for the products that already exist, using the
+   same pictures the site was showing before (only where a column is still NULL).
+   ===================================================================== */
+
+IF COL_LENGTH(N'dbo.Products', N'Image500Path')   IS NULL ALTER TABLE dbo.Products ADD Image500Path   NVARCHAR(260) NULL;
+IF COL_LENGTH(N'dbo.Products', N'FruitImagePath') IS NULL ALTER TABLE dbo.Products ADD FruitImagePath NVARCHAR(260) NULL;
+IF COL_LENGTH(N'dbo.Products', N'ColdImagePath')  IS NULL ALTER TABLE dbo.Products ADD ColdImagePath  NVARCHAR(260) NULL;
+IF COL_LENGTH(N'dbo.Products', N'WideImagePath')  IS NULL ALTER TABLE dbo.Products ADD WideImagePath  NVARCHAR(260) NULL;
+GO
+
+/* ---------- Readers: same rows as before plus the four picture columns ---------- */
+CREATE OR ALTER PROCEDURE dbo.usp_Product_GetAll
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT ProductId, ProductName, Flavor, ShortDescription, FullDescription, ImagePath,
+           SortOrder, IsPublished, CreatedAt, UpdatedAt, BackgroundColor,
+           Image500Path, FruitImagePath, ColdImagePath, WideImagePath
+    FROM   dbo.Products
+    ORDER BY SortOrder, ProductId;
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.usp_Product_GetPublished
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT ProductId, ProductName, Flavor, ShortDescription, FullDescription, ImagePath,
+           SortOrder, IsPublished, CreatedAt, UpdatedAt, BackgroundColor,
+           Image500Path, FruitImagePath, ColdImagePath, WideImagePath
+    FROM   dbo.Products
+    WHERE  IsPublished = 1
+    ORDER BY SortOrder, ProductId;
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.usp_Product_GetById
+    @ProductId INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT ProductId, ProductName, Flavor, ShortDescription, FullDescription, ImagePath,
+           SortOrder, IsPublished, CreatedAt, UpdatedAt, BackgroundColor,
+           Image500Path, FruitImagePath, ColdImagePath, WideImagePath
+    FROM   dbo.Products
+    WHERE  ProductId = @ProductId;
+END
+GO
+
+/* ---------- Writers ---------- */
+CREATE OR ALTER PROCEDURE dbo.usp_Product_Insert
+    @ProductName      NVARCHAR(100),
+    @Flavor           NVARCHAR(50)  = NULL,
+    @ShortDescription NVARCHAR(250) = NULL,
+    @FullDescription  NVARCHAR(MAX) = NULL,
+    @ImagePath        NVARCHAR(260) = NULL,
+    @SortOrder        INT           = NULL,
+    @IsPublished      BIT           = 1,
+    @BackgroundColor  NVARCHAR(7)   = NULL,
+    @Image500Path     NVARCHAR(260) = NULL,
+    @FruitImagePath   NVARCHAR(260) = NULL,
+    @ColdImagePath    NVARCHAR(260) = NULL,
+    @WideImagePath    NVARCHAR(260) = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    IF LEN(LTRIM(RTRIM(ISNULL(@ProductName, N'')))) = 0
+        THROW 50001, 'Product name is required.', 1;
+
+    INSERT INTO dbo.Products (ProductName, Flavor, ShortDescription, FullDescription, ImagePath, SortOrder, IsPublished, BackgroundColor,
+                              Image500Path, FruitImagePath, ColdImagePath, WideImagePath)
+    VALUES (LTRIM(RTRIM(@ProductName)), NULLIF(LTRIM(RTRIM(@Flavor)), N''), @ShortDescription, @FullDescription, @ImagePath,
+            ISNULL(@SortOrder, (SELECT ISNULL(MAX(SortOrder), 0) + 10 FROM dbo.Products)),
+            ISNULL(@IsPublished, 1),
+            NULLIF(LTRIM(RTRIM(@BackgroundColor)), N''),
+            NULLIF(LTRIM(RTRIM(@Image500Path)), N''),
+            NULLIF(LTRIM(RTRIM(@FruitImagePath)), N''),
+            NULLIF(LTRIM(RTRIM(@ColdImagePath)), N''),
+            NULLIF(LTRIM(RTRIM(@WideImagePath)), N''));
+
+    SELECT CAST(SCOPE_IDENTITY() AS INT) AS NewId;
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.usp_Product_Update
+    @ProductId        INT,
+    @ProductName      NVARCHAR(100),
+    @Flavor           NVARCHAR(50)  = NULL,
+    @ShortDescription NVARCHAR(250) = NULL,
+    @FullDescription  NVARCHAR(MAX) = NULL,
+    @ImagePath        NVARCHAR(260) = NULL,   -- NULL = keep current image
+    @SortOrder        INT           = NULL,   -- NULL = keep current order
+    @IsPublished      BIT           = NULL,   -- NULL = keep current status
+    @BackgroundColor  NVARCHAR(7)   = NULL,   -- NULL = keep current colour, N'' = clear (automatic)
+    @Image500Path     NVARCHAR(260) = NULL,   -- NULL = keep, N'' = remove the picture
+    @FruitImagePath   NVARCHAR(260) = NULL,   -- NULL = keep, N'' = remove the picture
+    @ColdImagePath    NVARCHAR(260) = NULL,   -- NULL = keep, N'' = remove the picture
+    @WideImagePath    NVARCHAR(260) = NULL    -- NULL = keep, N'' = remove the picture
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    IF LEN(LTRIM(RTRIM(ISNULL(@ProductName, N'')))) = 0
+        THROW 50001, 'Product name is required.', 1;
+
+    UPDATE dbo.Products
+    SET    ProductName      = LTRIM(RTRIM(@ProductName)),
+           Flavor           = NULLIF(LTRIM(RTRIM(@Flavor)), N''),
+           ShortDescription = @ShortDescription,
+           FullDescription  = @FullDescription,
+           ImagePath        = ISNULL(@ImagePath, ImagePath),
+           SortOrder        = ISNULL(@SortOrder, SortOrder),
+           IsPublished      = ISNULL(@IsPublished, IsPublished),
+           BackgroundColor  = CASE WHEN @BackgroundColor IS NULL THEN BackgroundColor
+                                   ELSE NULLIF(LTRIM(RTRIM(@BackgroundColor)), N'') END,
+           Image500Path     = CASE WHEN @Image500Path   IS NULL THEN Image500Path
+                                   ELSE NULLIF(LTRIM(RTRIM(@Image500Path)), N'') END,
+           FruitImagePath   = CASE WHEN @FruitImagePath IS NULL THEN FruitImagePath
+                                   ELSE NULLIF(LTRIM(RTRIM(@FruitImagePath)), N'') END,
+           ColdImagePath    = CASE WHEN @ColdImagePath  IS NULL THEN ColdImagePath
+                                   ELSE NULLIF(LTRIM(RTRIM(@ColdImagePath)), N'') END,
+           WideImagePath    = CASE WHEN @WideImagePath  IS NULL THEN WideImagePath
+                                   ELSE NULLIF(LTRIM(RTRIM(@WideImagePath)), N'') END,
+           UpdatedAt        = SYSDATETIME()
+    WHERE  ProductId = @ProductId;
+
+    SELECT @@ROWCOUNT AS Affected;
+END
+GO
+
+/* =====================================================================
+   BACKFILL: the pictures the site already ships in FTQuiz2_Media/Products
+   (only products whose ImagePath is FTQuiz2_Media/Products/product-<flavour>.png, and only
+   where the column is still NULL, so nothing the Admin has set is overwritten).
+     500 ML   -> FTQuiz2_Media/Products/500ml/product-<flavour>.png   (8 flavours have one)
+     Fruit    -> FTQuiz2_Media/Products/Details/<key>-fruit.jpg
+     Cold     -> FTQuiz2_Media/Products/Details/<key>-cold.jpg
+     Wide     -> FTQuiz2_Media/Products/Details/wide-1..4.jpg  (rotating by ProductId, as before)
+   <key> is the flavour with "product-" and every "-" removed (pink-guava -> pinkguava).
+   Peach has no Fruit / Cold pictures, so it keeps the drawn cards.
+   ===================================================================== */
+;WITH src AS (
+    SELECT p.ProductId,
+           f.FileName,
+           REPLACE(REPLACE(REPLACE(f.FileName, N'product-', N''), N'-', N''), N'.png', N'') AS FlavourKey
+    FROM   dbo.Products p
+    CROSS APPLY (SELECT SUBSTRING(p.ImagePath, LEN(N'FTQuiz2_Media/Products/') + 1, 260) AS FileName) f
+    WHERE  p.ImagePath LIKE N'FTQuiz2_Media/Products/product-%.png'
+)
+UPDATE p
+SET    Image500Path   = CASE WHEN p.Image500Path IS NULL
+                                  AND s.FlavourKey IN (N'blackcurrant', N'coconut', N'grape', N'lychee', N'mango', N'melon', N'pineapple', N'strawberry')
+                             THEN N'FTQuiz2_Media/Products/500ml/' + s.FileName ELSE p.Image500Path END,
+       FruitImagePath = CASE WHEN p.FruitImagePath IS NULL
+                                  AND s.FlavourKey IN (N'apple', N'blackcurrant', N'bubblegum', N'coconut', N'cottoncandy', N'grape', N'lychee', N'mango', N'melon',
+                                                       N'orange', N'passionfruit', N'pinacolada', N'pineapple', N'pinkguava', N'raspberry', N'strawberry', N'watermelon', N'yogurt')
+                             THEN N'FTQuiz2_Media/Products/Details/' + s.FlavourKey + N'-fruit.jpg' ELSE p.FruitImagePath END,
+       ColdImagePath  = CASE WHEN p.ColdImagePath IS NULL
+                                  AND s.FlavourKey IN (N'apple', N'blackcurrant', N'bubblegum', N'coconut', N'cottoncandy', N'grape', N'lychee', N'mango', N'melon',
+                                                       N'orange', N'passionfruit', N'pinacolada', N'pineapple', N'pinkguava', N'raspberry', N'strawberry', N'watermelon', N'yogurt')
+                             THEN N'FTQuiz2_Media/Products/Details/' + s.FlavourKey + N'-cold.jpg' ELSE p.ColdImagePath END
+FROM   dbo.Products p
+JOIN   src s ON s.ProductId = p.ProductId;
+GO
+
+UPDATE dbo.Products
+SET    WideImagePath = N'FTQuiz2_Media/Products/Details/wide-' + CAST(ProductId % 4 + 1 AS NVARCHAR(1)) + N'.jpg'
+WHERE  WideImagePath IS NULL
+  AND  ImagePath IS NOT NULL;
+GO
+
+
+/* #####################################################################
+   PART 6 - EDITABLE BRAND IMAGES
+   ##################################################################### */
+
+/* MoguMogu_DB - editable brand images (Admin > Manage Content > Brand Media).
+   Run AFTER the earlier upgrade scripts. Safe to run again.
+   A row exists only for an image the Admin has replaced; no row = the original file in FTQuiz2_Media. */
+
+IF OBJECT_ID(N'dbo.BrandImages', N'U') IS NULL
+    CREATE TABLE dbo.BrandImages
+    (
+        SlotKey   NVARCHAR(50)  NOT NULL CONSTRAINT PK_BrandImages PRIMARY KEY,
+        ImagePath NVARCHAR(260) NOT NULL,
+        UpdatedAt DATETIME2     NOT NULL CONSTRAINT DF_BrandImages_UpdatedAt DEFAULT SYSDATETIME()
+    );
+GO
+
+CREATE OR ALTER PROCEDURE dbo.usp_BrandImage_GetAll
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT SlotKey, ImagePath FROM dbo.BrandImages;
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.usp_BrandImage_Save
+    @SlotKey NVARCHAR(50), @ImagePath NVARCHAR(260)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    UPDATE dbo.BrandImages SET ImagePath = @ImagePath, UpdatedAt = SYSDATETIME() WHERE SlotKey = @SlotKey;
+    IF @@ROWCOUNT = 0
+        INSERT INTO dbo.BrandImages (SlotKey, ImagePath) VALUES (@SlotKey, @ImagePath);
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.usp_BrandImage_Reset
+    @SlotKey NVARCHAR(50)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    DELETE FROM dbo.BrandImages WHERE SlotKey = @SlotKey;
+END
+GO
+
+
+/* #####################################################################
+   PART 7 - BUSINESS REPORTS
+   ##################################################################### */
+
+/* =====================================================================
+   MoguMogu_DB - PHASE 7: BUSINESS REPORTS UPGRADE
+   Run AFTER GUADES_QuizScript_IPT102.sql and GUADES_MoguMogu_BusinessUpgrade_IPT102.sql.
+   Re-runnable (CREATE OR ALTER only). Creates/changes procedures; no table is touched.
+     - usp_Report_ProductSummary  NEW      total / published / unpublished products
+     - usp_Report_ContentSummary  REPLACED business content records instead of portfolio tables
+   ===================================================================== */
+
+CREATE OR ALTER PROCEDURE dbo.usp_Report_ProductSummary
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT COUNT(*)                                                       AS TotalProducts,
+           ISNULL(SUM(CASE WHEN IsPublished = 1 THEN 1 ELSE 0 END), 0)    AS PublishedProducts,
+           ISNULL(SUM(CASE WHEN IsPublished = 0 THEN 1 ELSE 0 END), 0)    AS UnpublishedProducts
+    FROM   dbo.Products;
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.usp_Report_ContentSummary
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT N'Business profile (About)'     AS Section, COUNT(*) AS Items FROM dbo.BusinessProfile
+    UNION ALL SELECT N'Contact information',            COUNT(*) FROM dbo.ContactInfo
+    UNION ALL SELECT N'Owners / company information',   COUNT(*) FROM dbo.Owners
+    UNION ALL SELECT N'Products (published)',           COUNT(*) FROM dbo.Products WHERE IsPublished = 1
+    UNION ALL SELECT N'Products (unpublished)',         COUNT(*) FROM dbo.Products WHERE IsPublished = 0
+    UNION ALL SELECT N'Announcements (published)',      COUNT(*) FROM dbo.Posts    WHERE IsPublished = 1
+    UNION ALL SELECT N'Announcements (draft)',          COUNT(*) FROM dbo.Posts    WHERE IsPublished = 0;
+END
 GO
