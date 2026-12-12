@@ -4,20 +4,6 @@
     ViewBag.FTQuiz2_HideTicker = true;   // admin pages have no moving strip
     string group = ViewBag.Group;
     var items = FTQuiz2_SiteTextCatalog.Items.Where(i => i[1] == group).ToList();
-
-    // Tab name -> short description and icon path.
-    var tabs = new Dictionary<string, string[]>
-    {
-        { "Header and footer", new[] { "Menu and footer", "M4 5h16v14H4zM4 9h16M4 15h16" } },
-        { "Home", new[] { "Banners and headings", "M4 11l8-7 8 7M6 10v10h12V10" } },
-        { "Our Story", new[] { "Story page sections", "M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM9 9h6M9 13h6" } },
-        { "About Us", new[] { "Contacts and company", "M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21a8 8 0 0 1 16 0" } },
-        { "Products", new[] { "Product list page", "M9 3h6v3l2 3v12H7V9l2-3zM7 13h10" } },
-        { "Product details", new[] { "Single flavor page", "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5" } },
-        { "Moving ticker", new[] { "Scrolling messages", "M3 8h18M3 16h18M14 5l4 3-4 3M10 13l-4 3 4 3" } },
-        { "Welcome page", new[] { "First page visitors see", "M5 21V4h11v17M3 21h18M12 12h1" } },
-        { "Login and sign up", new[] { "Account forms", "M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z" } }
-    };
 }
 
 @Html.Partial("_FTQuiz2_AdminNav")
@@ -34,15 +20,12 @@
     </div>
 </div>
 
-<nav class="mc-tabs mc-tabs-three" aria-label="Page sections">
+<nav class="st-pages" aria-label="Page sections">
     @foreach (string name in ViewBag.Groups)
     {
         bool active = name == group;
-        <a class="mc-tab@(active ? " active" : "")" aria-current="@(active ? "page" : null)"
-           href="@Url.Action("Index", "FTQuiz2_ManageText", new { group = name })">
-            <span class="mc-tab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="@tabs[name][1]" /></svg></span>
-            <span><strong>@name</strong><small>@tabs[name][0]</small></span>
-        </a>
+        <a class="st-page@(active ? " active" : "")" aria-current="@(active ? "page" : null)"
+           href="@Url.Action("Index", "FTQuiz2_ManageText", new { group = name })">@name</a>
     }
 </nav>
 
@@ -115,7 +98,7 @@
 }
 
 @section FTQuiz2_Head {
-    <link rel="stylesheet" href="@Url.Content("~/FTQuiz2_Content/FTQuiz2_ContentPages.css")?v=2" />
+    <link rel="stylesheet" href="@Url.Content("~/FTQuiz2_Content/FTQuiz2_ContentPages.css")?v=3" />
 }
 
 @section FTQuiz2_Scripts {

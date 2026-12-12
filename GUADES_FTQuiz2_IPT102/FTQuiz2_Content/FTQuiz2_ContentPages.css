@@ -102,8 +102,12 @@ body.mm-main-page.FTQuiz2_admin .mc-filters{display:flex;gap:10px}
 body.mm-main-page.FTQuiz2_admin .mc-filters .row-btn[aria-pressed=true]{background:var(--ad-yellow)}
 body.mm-main-page.FTQuiz2_admin .mc-empty[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.mc-item,.mc-stage img{animation:none!important;transition:none!important}}
-/* Site Text: three tabs per row (nine tabs) and two short fields per row. */
-@media(min-width:1101px){body.mm-main-page.FTQuiz2_admin .mc-tabs.mc-tabs-three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Site Text: compact page picker and two short fields per row. */
+body.mm-main-page.FTQuiz2_admin .st-pages{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 22px;padding:10px;border:2px solid var(--ad-navy);border-radius:28px;background:#fff}
+body.mm-main-page.FTQuiz2_admin .st-page{padding:8px 16px;border:2px solid transparent;border-radius:999px;color:var(--ad-navy);font-size:15px;font-weight:600;line-height:1.3;text-decoration:none;transition:background-color .15s,border-color .15s}
+body.mm-main-page.FTQuiz2_admin .st-page:hover{background:var(--ad-sky);color:var(--ad-navy);text-decoration:none}
+body.mm-main-page.FTQuiz2_admin .st-page:focus-visible{outline:3px solid var(--ad-blue);outline-offset:2px}
+body.mm-main-page.FTQuiz2_admin .st-page.active{border-color:var(--ad-navy);background:var(--ad-yellow)}
 body.mm-main-page.FTQuiz2_admin .mc-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;align-items:start}
 body.mm-main-page.FTQuiz2_admin .mc-wide{grid-column:1/-1}
 body.mm-main-page.FTQuiz2_admin .mc-pre{white-space:pre-line}
