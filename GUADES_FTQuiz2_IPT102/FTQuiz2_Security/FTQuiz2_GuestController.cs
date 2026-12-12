@@ -22,11 +22,11 @@ namespace GUADES_FTQuiz2_IPT102.FTQuiz2_Security
             if (IsAdminUrl(filterContext.HttpContext.Request.QueryString[ReturnUrlKey]))
             {
                 filterContext.Result = new RedirectResult(
-                    "~/?" + FTQuiz2_Constants.Notices.Key + "=" + FTQuiz2_Constants.Notices.NoAccess);
+                    "~/Home?" + FTQuiz2_Constants.Notices.Key + "=" + FTQuiz2_Constants.Notices.NoAccess);
                 return;
             }
 
-            filterContext.Result = new RedirectResult("~/");
+            filterContext.Result = new RedirectResult("~/Home");
         }
 
         // True when the path points into the admin area. Query ignored; as in the source,

@@ -13,12 +13,12 @@
 <header class="mm-header" id="mmHeader">
     <div class="mm-header__inner">
 
-        <a class="mm-brand" href="@Url.Content("~/")" aria-label="Mogu Mogu - home">
+        <a class="mm-brand" href="@Url.Content("~/Home")" aria-label="Mogu Mogu - home">
             @Html.Partial("_FTQuiz2_BrandLogo")
         </a>
 
         <nav class="mm-nav" id="mmNav" aria-label="Primary">
-            <a class="@("mm-nav__link" + Model.HomeActiveClass())" aria-current="@current(Model.HomeActiveClass())" href="@Url.Content("~/")">Home</a>
+            <a class="@("mm-nav__link" + Model.HomeActiveClass())" aria-current="@current(Model.HomeActiveClass())" href="@Url.Content("~/Home")">Home</a>
             <a class="@("mm-nav__link" + Model.ActiveClass("Home", "About"))" aria-current="@current(Model.ActiveClass("Home", "About"))" href="@Url.Action("About", "Home")">Our Story</a>
             <a class="@("mm-nav__link" + Model.ActiveClass("FTQuiz2_Products"))" aria-current="@current(Model.ActiveClass("FTQuiz2_Products"))" href="@Url.Action("Index", "FTQuiz2_Products")">Products</a>
             <a class="@("mm-nav__link" + Model.ActiveClass("Home", "AboutUs"))" aria-current="@current(Model.ActiveClass("Home", "AboutUs"))" href="@Url.Action("AboutUs", "Home")">About Us</a>

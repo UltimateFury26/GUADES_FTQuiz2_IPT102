@@ -374,6 +374,8 @@
           <DevelopmentServerPort>50423</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
           <IISUrl>https://localhost:44351/</IISUrl>
+          <StartAction>SpecificPage</StartAction>
+          <StartPageUrl>Welcome</StartPageUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

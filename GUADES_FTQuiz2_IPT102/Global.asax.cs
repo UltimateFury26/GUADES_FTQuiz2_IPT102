@@ -12,6 +12,17 @@ namespace GUADES_FTQuiz2_IPT102
 {
     public class MvcApplication : HttpApplication
     {
+        // The site root (https://localhost:44351/) IS the Welcome page. It is served by the "Welcome" route
+        // but the address stays "/". Doing it here, before URL authorization, is what lets a signed-out
+        // visitor open "/" without being bounced to Login; the home page now lives at /Home.
+        protected void Application_BeginRequest(object sender, EventArgs e)
+        {
+            if (string.Equals(Request.AppRelativeCurrentExecutionFilePath, "~/", StringComparison.Ordinal))
+            {
+                Context.RewritePath("~/Welcome", string.Empty, Request.Url.Query.TrimStart('?'));
+            }
+        }
+
         protected void Application_Start()
         {
             AreaRegistration.RegisterAllAreas();

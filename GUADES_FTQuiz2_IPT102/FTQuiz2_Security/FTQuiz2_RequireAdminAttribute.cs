@@ -26,7 +26,7 @@ namespace GUADES_FTQuiz2_IPT102.FTQuiz2_Security
             if (!FTQuiz2_CurrentUser.IsAdmin)
             {
                 filterContext.Result = new RedirectResult(
-                    "~/?" + FTQuiz2_Constants.Notices.Key + "=" + FTQuiz2_Constants.Notices.NoAccess);
+                    "~/Home?" + FTQuiz2_Constants.Notices.Key + "=" + FTQuiz2_Constants.Notices.NoAccess);
             }
         }
     }

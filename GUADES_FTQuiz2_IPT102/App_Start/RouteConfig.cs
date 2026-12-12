@@ -13,6 +13,11 @@ namespace GUADES_FTQuiz2_IPT102
             routes.MapRoute("FTQuiz2_Landing", "Welcome",
                 new { controller = "FTQuiz2_Landing", action = "Index" });
 
+            // Home page: now at /Home (the site root is the Welcome page). Must stay above the default
+            // route, which would otherwise generate "/" for Home/Index.
+            routes.MapRoute("FTQuiz2_Home", "Home",
+                new { controller = "Home", action = "Index" });
+
             // Original page names: Login.aspx, Signup.aspx, Error.aspx, logout link.
             routes.MapRoute("FTQuiz2_Login", "FTQuiz2_Login",
                 new { controller = "FTQuiz2_Login", action = "Index" });

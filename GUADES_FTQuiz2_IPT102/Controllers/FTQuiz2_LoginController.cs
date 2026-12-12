@@ -13,10 +13,10 @@ namespace GUADES_FTQuiz2_IPT102.Controllers
     /// </summary>
     public class FTQuiz2_LoginController : FTQuiz2_GuestController
     {
-        private const string HomePath = "~/";
+        private const string HomePath = "~/Home";
         private const string ReturnUrlKey = "ReturnUrl";
         private const string EntryKey = "entry";          // the Welcome page's buttons add ?entry=landing
-        private const string WelcomePath = "~/Welcome";
+        private const string WelcomePath = "~/";
 
         private const string InvalidCredentialsMessage = "That username, email or password isn't right. Check them and try again.";
         private const string InactiveMessage = "This account has been deactivated. Ask the site admin to turn it back on.";

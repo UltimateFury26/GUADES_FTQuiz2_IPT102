@@ -12,6 +12,10 @@
     string loginUrl = Url.Content("~/FTQuiz2_Login") + "?entry=landing";
     string signupUrl = Url.Content("~/FTQuiz2_Signup");
 
+    // A visitor who is already signed in still sees this page at "/", but gets a way into the site instead of Log in / Sign up.
+    bool signedIn = GUADES_FTQuiz2_IPT102.FTQuiz2_Security.FTQuiz2_CurrentUser.IsAuthenticated;
+    string homeUrl = Url.Content("~/Home");
+
     string[] words = { "You", "gotta", "chew!" };
     int letter = 0;
 }
@@ -48,7 +52,7 @@
     <div class="ld-page">
 
         <header class="ld-top">
-            <a class="ld-logo" href="@Url.Content("~/Welcome")" aria-label="Mogu Mogu">
+            <a class="ld-logo" href="@Url.Content("~/")" aria-label="Mogu Mogu">
                 @if (whiteLogo.Length > 0)
                 {
                     <img src="@whiteLogo" alt="Mogu Mogu" />
@@ -59,8 +63,15 @@
                 }
             </a>
             <nav class="ld-top__actions" aria-label="Account">
-                <a class="ld-link" href="@loginUrl">Log in</a>
-                <a class="ld-btn ld-btn--small" href="@signupUrl">Sign up</a>
+                @if (signedIn)
+                {
+                    <a class="ld-btn ld-btn--small" href="@homeUrl">Go to Home</a>
+                }
+                else
+                {
+                    <a class="ld-link" href="@loginUrl">Log in</a>
+                    <a class="ld-btn ld-btn--small" href="@signupUrl">Sign up</a>
+                }
             </nav>
         </header>
 
@@ -82,8 +93,15 @@
                 </p>
 
                 <div class="ld-actions">
-                    <a class="ld-btn ld-btn--primary" href="@loginUrl">Log in</a>
-                    <a class="ld-btn ld-btn--ghost" href="@signupUrl">Create an account</a>
+                    @if (signedIn)
+                    {
+                        <a class="ld-btn ld-btn--primary" href="@homeUrl">Go to Home</a>
+                    }
+                    else
+                    {
+                        <a class="ld-btn ld-btn--primary" href="@loginUrl">Log in</a>
+                        <a class="ld-btn ld-btn--ghost" href="@signupUrl">Create an account</a>
+                    }
                 </div>
 
                 <ul class="ld-points">
