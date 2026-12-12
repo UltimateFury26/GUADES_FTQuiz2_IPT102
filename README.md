@@ -135,11 +135,13 @@ context.SaveChanges();                                                // EF writ
 | Products, Posts (announcements), Business profile, Contact info, Owners | EF: LINQ over the DbSets, `Add`, `Remove` and `SaveChanges()` (create, read, update, delete). |
 | Page visit recording | EF: checks the user's role, then adds a `PageVisit`. |
 | User list and account lookup | EF: LINQ query that never selects the password hash or salt. |
-| Sign up, login, change password, activate / deactivate / delete user | Stored procedures, called through EF. Passwords are hashed and the admin rules are enforced inside SQL Server. |
-| Admin reports | Stored procedures (aggregate counts and monthly totals). |
+| Admin activate / deactivate / delete user | EF: the admin rules are checked with LINQ, then only the `Status` column is updated, or the row is removed. |
+| Admin reports | EF: `Count`, `Where`, `GroupBy` and `Distinct` over the DbSets. |
+| Sign up, login, change password, update account | Stored procedures, called through EF. Passwords are hashed, and email / phone are validated, inside SQL Server. |
 
 Notes:
 - Announcements join to `Users` through the `Post.Author` relationship, so the author name comes from EF's generated JOIN.
+- Month-by-month report totals are grouped by EF; empty months are filled in with C#.
 - Singleton tables (`BusinessProfile`, `ContactInfo`) always use row id 1.
 - All values are sent as parameters, so there is no SQL injection risk.
 

@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Data.Entity;
+using System.Data.Entity.Infrastructure;
 using System.Linq;
 using GUADES_FTQuiz2_IPT102.FTQuiz2_Models;
+using GUADES_FTQuiz2_IPT102.FTQuiz2_Security;
 
 namespace GUADES_FTQuiz2_IPT102.FTQuiz2_Data
 {
@@ -33,9 +35,9 @@ namespace GUADES_FTQuiz2_IPT102.FTQuiz2_Data
 
     /// <summary>
     /// One-for-one port of source Data/UserRepository.cs (9 methods).
-    /// The two read-only queries (GetById, GetUsers) use Entity Framework LINQ over the Users DbSet.
-    /// Register, Login, UpdateAccount, ChangePassword, SetUserStatus and DeleteUser stay on their stored
-    /// procedures on purpose: password hashing and the account rules must run inside SQL Server (ADR-002).
+    /// GetById, GetUsers, SetUserStatus and DeleteUser use Entity Framework (LINQ, Attach, Remove, SaveChanges).
+    /// Register, Login, UpdateAccount and ChangePassword stay on their stored procedures on purpose:
+    /// password hashing and the SQL e-mail / phone validation functions must run inside SQL Server (ADR-002).
     /// Passwords are only ever passed in as parameters; they are never logged
     /// and no hash/salt is read here.
     /// </summary>
@@ -127,18 +129,65 @@ namespace GUADES_FTQuiz2_IPT102.FTQuiz2_Data
         // 4 = invalid status, 5 = not an admin
         public int SetUserStatus(int actingAdminId, int userId, string status)
         {
-            return _db.QuerySingle<FTQuiz2_CodeResult>("usp_Admin_SetUserStatus",
-                FTQuiz2_Db.P("@ActingAdminId", actingAdminId),
-                FTQuiz2_Db.P("@UserId", userId),
-                FTQuiz2_Db.P("@Status", status)).ResultCode;
+            if (status != FTQuiz2_Constants.Status.Active && status != FTQuiz2_Constants.Status.Inactive)
+            {
+                return FTQuiz2_Constants.AdminActionCodes.InvalidStatus;
+            }
+
+            int? refused = CheckAdminAction(actingAdminId, userId);
+            if (refused.HasValue) { return refused.Value; }
+
+            // Update only the Status column: attach a stub with the key and mark that one property as changed,
+            // so the password hash and salt are never read or rewritten.
+            var user = new FTQuiz2_User { UserId = userId, Status = status };
+            _db.Context.Users.Attach(user);
+            _db.Context.Entry(user).Property(u => u.Status).IsModified = true;
+            _db.Context.SaveChanges();
+
+            return FTQuiz2_Constants.AdminActionCodes.Ok;
         }
 
         // 0 = OK, 1 = not found, 2 = cannot act on self, 3 = cannot act on admin, 5 = not an admin
         public int DeleteUser(int actingAdminId, int userId)
         {
-            return _db.QuerySingle<FTQuiz2_CodeResult>("usp_Admin_DeleteUser",
-                FTQuiz2_Db.P("@ActingAdminId", actingAdminId),
-                FTQuiz2_Db.P("@UserId", userId)).ResultCode;
+            int? refused = CheckAdminAction(actingAdminId, userId);
+            if (refused.HasValue) { return refused.Value; }
+
+            // The key is enough to delete. The database removes the user's PageVisits (ON DELETE CASCADE).
+            var user = new FTQuiz2_User { UserId = userId };
+            _db.Context.Users.Attach(user);
+            _db.Context.Users.Remove(user);
+
+            try
+            {
+                _db.Context.SaveChanges();
+            }
+            catch (DbUpdateConcurrencyException)
+            {
+                return FTQuiz2_Constants.AdminActionCodes.UserNotFound;     // already deleted by someone else
+            }
+
+            return FTQuiz2_Constants.AdminActionCodes.Ok;
+        }
+
+        // The admin rules shared by SetUserStatus and DeleteUser. Returns the refusal code, or null when allowed:
+        // the caller must be an active Admin, cannot act on themselves, and the target must exist and be a User.
+        private int? CheckAdminAction(int actingAdminId, int userId)
+        {
+            var users = _db.Context.Users;
+
+            bool callerIsAdmin = users.Any(u => u.UserId == actingAdminId
+                                             && u.Role == FTQuiz2_Constants.Roles.Admin
+                                             && u.Status == FTQuiz2_Constants.Status.Active);
+            if (!callerIsAdmin) { return FTQuiz2_Constants.AdminActionCodes.NotAnAdmin; }
+
+            if (userId == actingAdminId) { return FTQuiz2_Constants.AdminActionCodes.CannotActOnSelf; }
+
+            string targetRole = users.Where(u => u.UserId == userId).Select(u => u.Role).FirstOrDefault();
+            if (targetRole == null) { return FTQuiz2_Constants.AdminActionCodes.UserNotFound; }
+            if (targetRole == FTQuiz2_Constants.Roles.Admin) { return FTQuiz2_Constants.AdminActionCodes.CannotActOnAdmin; }
+
+            return null;
         }
     }
 }
