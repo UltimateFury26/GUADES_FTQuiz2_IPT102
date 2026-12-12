@@ -65,7 +65,21 @@ namespace GUADES_FTQuiz2_IPT102.Controllers
                 }
             }
 
-            model.LifestyleImageUrl = FTQuiz2_Helpers.FTQuiz2_ImagePath.Resolve("FTQuiz2_Media/Brand/mogu-mogu-hero.jpg");
+            // Gallery pictures from the Mogu Mogu website pack (FTQuiz2_Media/Products/Details/). The flavour key comes from the
+            // bottle file name: product-cotton-candy.png -> "cottoncandy". A flavour with no pictures on disk (e.g. Peach)
+            // keeps the drawn cards; the wide lifestyle photo rotates through four shared photos so every flavour gets one.
+            string flavourKey = System.IO.Path.GetFileNameWithoutExtension(model.Product.ImageUrl ?? string.Empty)
+                .Replace("product-", string.Empty).Replace("-", string.Empty).ToLowerInvariant();
+            if (flavourKey.Length > 0)
+            {
+                model.FruitImageUrl = FTQuiz2_Helpers.FTQuiz2_ImagePath.Resolve("FTQuiz2_Media/Products/Details/" + flavourKey + "-fruit.jpg");
+                model.ColdImageUrl = FTQuiz2_Helpers.FTQuiz2_ImagePath.Resolve("FTQuiz2_Media/Products/Details/" + flavourKey + "-cold.jpg");
+            }
+            model.LifestyleImageUrl = FTQuiz2_Helpers.FTQuiz2_ImagePath.Resolve("FTQuiz2_Media/Products/Details/wide-" + (productId % 4 + 1) + ".jpg");
+            if (model.LifestyleImageUrl.Length == 0)
+            {
+                model.LifestyleImageUrl = FTQuiz2_Helpers.FTQuiz2_ImagePath.Resolve("FTQuiz2_Media/Brand/mogu-mogu-hero.jpg");
+            }
 
             ViewBag.Title = model.Product.Name;
             return View(model);

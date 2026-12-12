@@ -692,9 +692,160 @@ body.mm-main-page .mm-flavors-heading__lead {
 /* ---------- buy box ---------- */
 .mm-pd__info {
     position: sticky;
+    align-self: start;
     top: calc(var(--mm-header-h, 72px) + 24px);
     padding-top: 26px;
 }
+/* ---------- gallery card design (matches the Our Story / Products pages: navy outline, hard offset shadow,
+   rounded corners, dotted + dashed Mogu Mogu details) ---------- */
+.mm-pd__gallery { gap: 20px; padding: 0 6px 6px 0; }   /* the right/bottom padding leaves room for the offset shadow */
+.mm-pd__tile {
+    isolation: isolate;
+    border: 2px solid var(--pd-navy);
+    border-radius: 22px;
+    box-shadow: 5px 5px 0 var(--pd-navy);
+}
+/* Hero card: soft spotlight in the flavour colour, a dashed ring and a few sparkles behind the bottle. */
+.mm-pd__tile--main {
+    background:
+        radial-gradient(circle at 50% 44%, color-mix(in srgb, var(--pd-main) 55%, #fff) 0%, var(--pd-main) 58%, var(--pd-deep) 135%);
+}
+.mm-pd__tile--main::before {
+    content: "";
+    position: absolute;
+    left: 50%; top: 47%;
+    width: 78%; aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border: 2px dashed rgba(255, 255, 255, .6);
+    border-radius: 50%;
+    box-shadow: 0 0 0 clamp(10px, 1.4vw, 18px) rgba(255, 255, 255, .13);
+    z-index: 0;
+}
+.mm-pd__tile--main::after {
+    content: "";
+    position: absolute;
+    left: 7%; top: 8%;
+    width: 11px; height: 11px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 0 5px rgba(255, 255, 255, .28),
+                34px 42px 0 -2px rgba(255, 255, 255, .85),
+                -2px 85px 0 -3px rgba(255, 255, 255, .7);
+    z-index: 0;
+}
+.mm-pd__bottle { z-index: 1; }
+/* Flavour card: diagonal stripes over the deep flavour colour, big ghost name, tilted bottle. */
+.mm-pd__tile--flavor {
+    background:
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, .09) 0 14px, transparent 14px 28px),
+        linear-gradient(160deg, color-mix(in srgb, var(--pd-deep) 82%, #fff), var(--pd-deep));
+}
+.mm-pd__ghost { color: rgba(255, 255, 255, .2); }
+/* "Enjoy me cold!" card: navy with a dotted pattern and a bold offset text shadow. */
+.mm-pd__tile--cold {
+    background:
+        radial-gradient(rgba(255, 255, 255, .14) 2px, transparent 2.5px) 0 0 / 22px 22px,
+        linear-gradient(160deg, #22307f, var(--pd-navy));
+}
+.mm-pd__cold { text-shadow: 3px 3px 0 var(--pd-red); letter-spacing: .01em; }
+.mm-pd__ice i { border: 2px solid var(--pd-navy); }
+/* Photo card: cream mat so the photo reads like a framed sticker. */
+.mm-pd__tile--wide { background: #fff; }
+
+/* Real pictures from the Mogu Mogu website pack (fruit splash + "Enjoy me cold!" squares). */
+.mm-pd__tile--flavor.mm-pd__tile--photo,
+.mm-pd__tile--cold.mm-pd__tile--photo { display: block; background: var(--pd-deep); }
+.mm-pd__tile--flavor.mm-pd__tile--photo img,
+.mm-pd__tile--cold.mm-pd__tile--photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: none;
+    filter: none;
+}
+.mm-pd__tile--wide img { object-position: 50% 36%; }
+
+/* Desktop: the gallery cards AND the buy box stay pinned together while the page scrolls. The gallery is sized to fit
+   the screen (so every card is visible at once) and both columns span an extra "pin" row, because a sticky box can only
+   travel inside its own grid area. Phones/tablets (<= 900px) keep the normal stacked, scrolling layout. */
+@media (min-width: 901px) {
+    .mm-pd {
+        --pd-top: calc(var(--mm-header-h, 72px) + 24px);
+        --pd-fit: max(420px, calc(100vh - var(--pd-top) - 90px));   /* room for the breadcrumb so the whole gallery is in view on arrival */
+        --pd-pin: clamp(140px, 30vh, 300px);                        /* how long the cards stay pinned after the page has started scrolling */
+        /* Gallery width = its column, but never wider than the screen height allows; its height follows from that. */
+        --pd-gw: min(calc((min(1180px, 100vw) - 2 * clamp(16px, 3vw, 32px) - clamp(28px, 5vw, 64px)) / 2), calc(var(--pd-fit) * 1.07));
+        --pd-gh: calc(var(--pd-gw) * .93 + 10px);
+    }
+    .mm-pd__layout {
+        grid-template-rows: var(--pd-gh) var(--pd-pin);
+        margin-bottom: 0;
+    }
+    .mm-pd__gallery,
+    .mm-pd__info {
+        position: sticky;
+        top: var(--pd-top);
+        align-self: start;
+        grid-row: 1 / span 2;
+    }
+    /* Mosaic that fits one screen: big bottle card (2 columns x 2 rows), the two square pictures stacked beside it,
+       wide photo underneath. */
+    .mm-pd__gallery {
+        grid-column: 1;
+        width: min(100%, calc(var(--pd-fit) * 1.07));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+    }
+    /* The bottom design slides up over the pinned area, so no empty gap is left under the product. */
+    .mm-pd .mm-pd-band { margin-top: calc(-1 * var(--pd-pin) + 24px); }
+    .mm-pd__info { grid-column: 2; }
+    .mm-pd__gallery .mm-pd__tile--main { grid-column: 1 / 3; grid-row: 1 / 3; aspect-ratio: auto; min-height: 0; }
+    .mm-pd__gallery .mm-pd__tile--flavor { grid-column: 3; grid-row: 1; aspect-ratio: 1 / 1; }
+    .mm-pd__gallery .mm-pd__tile--cold { grid-column: 3; grid-row: 2; aspect-ratio: 1 / 1; }
+    .mm-pd__gallery .mm-pd__tile--wide { grid-column: 1 / -1; grid-row: 3; aspect-ratio: 4 / 1; }
+    .mm-pd__tile--flavor .mm-pd__ghost { font-size: clamp(1rem, 1.7vw, 1.5rem); }
+    .mm-pd__tile--cold:not(.mm-pd__tile--photo) .mm-pd__cold { font-size: clamp(1.1rem, 1.8vw, 1.5rem); margin-bottom: 22px; }
+}
+
+/* ---------- bottom design: purple shapes + marshmallow + red ticker (as at the foot of mogumogu.com/products/details) ---------- */
+.mm-pd-band {
+    --pd-band: color-mix(in srgb, var(--pd-main, #b36fbb) 86%, #7b3f98);
+    position: relative;
+    width: 100vw;
+    z-index: 3;
+    background: var(--mg-cream, #fef9f3);
+    margin: clamp(8px, 2vw, 28px) 0 calc(-1 * clamp(40px, 6vw, 80px)) calc(50% - 50vw);
+    overflow: hidden;
+}
+.mm-pd-band__art { display: block; width: 100%; height: auto; aspect-ratio: 1440 / 300; min-height: 150px; }
+.mm-pd-band__fill { fill: var(--pd-band); }
+/* The site-wide icon rule paints every plain <svg> as a navy outline; this artwork is flat colour, so switch that off. */
+body.mm-site svg.mm-pd-band__art:not([data-mg-icon]):not(.mm-logo-img) { stroke: none; }
+.mm-pd-band__cream { fill: var(--mg-cream, #fef9f3); }
+.mm-pd-band__ticker { background: #e40046; overflow: hidden; }
+.mm-pd-band__track {
+    display: flex;
+    width: max-content;
+    animation: mm-pd-tick 60s linear infinite;
+}
+.mm-pd-band__track span {
+    flex: none;
+    padding: 12px 0;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+.mm-pd-band__track span::after { content: "\2022"; margin: 0 22px; opacity: .9; }
+@keyframes mm-pd-tick { to { transform: translateX(-50%); } }
+/* The band is wider than the page column, so clip it at the page edge (no sideways scrollbar), and let it meet the footer. */
+.page-inner:has(.mm-pd-band) { overflow-x: clip; }
+body.mm-site:has(.mm-pd-band) .mm-footer { margin-top: 0; }
+@media (prefers-reduced-motion: reduce) { .mm-pd-band__track { animation: none; } }
 .mm-pd__eyebrow {
     margin: 0 0 10px;
     color: var(--pd-red);

@@ -239,6 +239,7 @@
     <Content Include="FTQuiz2_Media\Products\product-peach.png" />
     <Content Include="FTQuiz2_Media\Products\product-yogurt.png" />
     <Content Include="FTQuiz2_Media\Products\500ml\*.png" />
+    <Content Include="FTQuiz2_Media\Products\Details\*.jpg" />
     <Content Include="FTQuiz2_Media\Products\500ml\README.txt" />
     <Content Include="FTQuiz2_Content\FTQuiz2_HomeStory.css" />
     <Content Include="FTQuiz2_Content\FTQuiz2_OurStory.css" />

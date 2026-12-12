@@ -199,12 +199,20 @@ namespace GUADES_FTQuiz2_IPT102.FTQuiz2_ViewModels
         /// <summary>Wide lifestyle picture under the gallery; empty when it is not on disk.</summary>
         public string LifestyleImageUrl { get; set; }
 
+        /// <summary>Square "fruit splash" picture for this flavour (FTQuiz2_Media/Products/Details/&lt;flavour&gt;-fruit.jpg); empty when not on disk.</summary>
+        public string FruitImageUrl { get; set; }
+
+        /// <summary>Square "Enjoy me cold!" picture for this flavour (&lt;flavour&gt;-cold.jpg); empty when not on disk.</summary>
+        public string ColdImageUrl { get; set; }
+
         public FTQuiz2_ProductDetailsViewModel()
         {
             BusinessName = "Mogu Mogu";
             OtherProducts = new List<FTQuiz2_ProductCardView>();
             AllProducts = new List<FTQuiz2_ProductCardView>();
             LifestyleImageUrl = string.Empty;
+            FruitImageUrl = string.Empty;
+            ColdImageUrl = string.Empty;
         }
 
         /// <summary>Big gallery panel colour: the product colour made bolder (like the purple Grape panel on mogumogu.com).</summary>
