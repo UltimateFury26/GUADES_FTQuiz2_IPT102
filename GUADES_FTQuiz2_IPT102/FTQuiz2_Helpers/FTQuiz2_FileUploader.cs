@@ -186,7 +186,14 @@ namespace GUADES_FTQuiz2_IPT102.FTQuiz2_Helpers
 
                 foreach (FTQuiz2_Product product in new FTQuiz2_ProductRepository(db).GetProducts())
                 {
-                    if (NormalizePath(product.ImagePath) == target) { return true; }
+                    if (NormalizePath(product.ImagePath) == target
+                        || NormalizePath(product.Image500Path) == target
+                        || NormalizePath(product.FruitImagePath) == target
+                        || NormalizePath(product.ColdImagePath) == target
+                        || NormalizePath(product.WideImagePath) == target)
+                    {
+                        return true;
+                    }
                 }
             }
 

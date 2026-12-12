@@ -57,6 +57,7 @@ namespace GUADES_FTQuiz2_IPT102.Controllers
             {
                 Apply(model, null, null);
                 model.ShowForm = true;
+                FillPictures(model, null);
                 return View(model);
             }
 
@@ -90,7 +91,7 @@ namespace GUADES_FTQuiz2_IPT102.Controllers
                     model.IsPublished = product.IsPublished;
                     model.BackgroundColor = FTQuiz2_BusinessFormat.SafeColor(product.BackgroundColor);
                     model.UseDefaultBackground = model.BackgroundColor.Length == 0;
-                    model.CurrentPhotoUrl = FTQuiz2_ImagePath.Resolve(product.ImagePath);
+                    FillPictures(model, product);
                     return View(model);
                 }
 
@@ -106,7 +107,8 @@ namespace GUADES_FTQuiz2_IPT102.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Save(FTQuiz2_ManageProductsViewModel model, HttpPostedFileBase image)
+        public ActionResult Save(FTQuiz2_ManageProductsViewModel model, HttpPostedFileBase image,
+            HttpPostedFileBase image500, HttpPostedFileBase fruitImage, HttpPostedFileBase coldImage, HttpPostedFileBase wideImage)
         {
             Reset(model);
 
@@ -114,24 +116,54 @@ namespace GUADES_FTQuiz2_IPT102.Controllers
 
             var repo = new FTQuiz2_ProductRepository();
             bool isEdit = model.ProductId > 0;
-            string oldImagePath = null;
-            string newImagePath = null;
 
-            if (image != null)
+            // The five pictures. Each one: a new file = saved and stored; "Remove" ticked = the stored path is cleared;
+            // neither = the stored path is passed as null = "keep the current picture". Only the main bottle cannot be removed.
+            var slots = new List<PictureSlot>
             {
-                if (isEdit)
-                {
-                    try
-                    {
-                        FTQuiz2_Product existing = repo.GetProductById(model.ProductId);
-                        oldImagePath = existing == null ? null : existing.ImagePath;
-                    }
-                    catch (Exception ex) when (IsDatabaseError(ex)) { return ShowForm(model, DatabaseMessage); }
-                }
+                new PictureSlot("Product image", image, false),
+                new PictureSlot("500 ML bottle picture", image500, model.Remove500),
+                new PictureSlot("Fruit splash picture", fruitImage, model.RemoveFruit),
+                new PictureSlot("Enjoy me cold picture", coldImage, model.RemoveCold),
+                new PictureSlot("Wide photo", wideImage, model.RemoveWide)
+            };
 
-                FTQuiz2_UploadResult upload = FTQuiz2_FileUploader.SaveImage(image);
-                if (!upload.Success) { return ShowForm(model, upload.Error); }
-                newImagePath = upload.RelativePath;
+            bool anyChange = slots.Exists(x => x.File != null || x.Remove);
+
+            // The stored paths are needed to delete an old uploaded file once it has been replaced or removed.
+            if (isEdit && anyChange)
+            {
+                try
+                {
+                    FTQuiz2_Product existing = repo.GetProductById(model.ProductId);
+                    if (existing != null)
+                    {
+                        slots[0].OldPath = existing.ImagePath;
+                        slots[1].OldPath = existing.Image500Path;
+                        slots[2].OldPath = existing.FruitImagePath;
+                        slots[3].OldPath = existing.ColdImagePath;
+                        slots[4].OldPath = existing.WideImagePath;
+                    }
+                }
+                catch (Exception ex) when (IsDatabaseError(ex)) { return ShowForm(model, DatabaseMessage); }
+            }
+
+            foreach (PictureSlot slot in slots)
+            {
+                if (slot.File != null)
+                {
+                    FTQuiz2_UploadResult upload = FTQuiz2_FileUploader.SaveImage(slot.File);
+                    if (!upload.Success)
+                    {
+                        DeleteNewUploads(slots);        // nothing is kept when one of the pictures is refused
+                        return ShowForm(model, slot.Label + ": " + upload.Error);
+                    }
+                    slot.NewPath = upload.RelativePath;
+                }
+                else if (slot.Remove && isEdit)
+                {
+                    slot.NewPath = string.Empty;        // "" = clear the stored picture
+                }
             }
 
             var product = new FTQuiz2_Product
@@ -141,7 +173,11 @@ namespace GUADES_FTQuiz2_IPT102.Controllers
                 Flavor = NullIfBlank(model.Flavor),
                 ShortDescription = NullIfBlank(model.ShortDescription),
                 FullDescription = NullIfBlank(model.FullDescription),
-                ImagePath = newImagePath,           // null = keep the current image
+                ImagePath = slots[0].NewPath,           // null = keep the current image
+                Image500Path = slots[1].NewPath,        // null = keep, "" = remove
+                FruitImagePath = slots[2].NewPath,
+                ColdImagePath = slots[3].NewPath,
+                WideImagePath = slots[4].NewPath,
                 IsPublished = model.IsPublished,
                 // "" = automatic (clears the colour); "#RRGGBB" = the admin's pick; null = keep the stored colour.
                 BackgroundColor = model.UseDefaultBackground
@@ -159,19 +195,50 @@ namespace GUADES_FTQuiz2_IPT102.Controllers
             }
             catch (Exception ex) when (IsDatabaseError(ex))
             {
-                FTQuiz2_FileUploader.DeleteIfUploaded(newImagePath);
+                DeleteNewUploads(slots);
                 return ShowForm(model, DatabaseMessage);
             }
 
             if (affected == 0)
             {
-                FTQuiz2_FileUploader.DeleteIfUploaded(newImagePath);
+                DeleteNewUploads(slots);
                 return Fail(GoneMessage);
             }
 
-            if (newImagePath != null) { FTQuiz2_FileUploader.DeleteIfUnreferenced(oldImagePath); }
+            // The database now points at the new files, so the replaced / removed uploads can go
+            // (unless some other record still uses them).
+            foreach (PictureSlot slot in slots)
+            {
+                if (slot.NewPath != null) { FTQuiz2_FileUploader.DeleteIfUnreferenced(slot.OldPath); }
+            }
 
             return Done(isEdit ? FTQuiz2_Constants.ProductQuery.Updated : FTQuiz2_Constants.ProductQuery.Created);
+        }
+
+        // One picture field of the form while Save runs.
+        private sealed class PictureSlot
+        {
+            public readonly string Label;
+            public readonly HttpPostedFileBase File;
+            public readonly bool Remove;
+            public string OldPath;      // path stored before this save (edit only)
+            public string NewPath;      // null = keep, "" = remove, otherwise the freshly uploaded file
+
+            public PictureSlot(string label, HttpPostedFileBase file, bool remove)
+            {
+                Label = label;
+                File = file;
+                Remove = remove;
+            }
+        }
+
+        // Deletes the files this save has just written (used when the save is abandoned).
+        private static void DeleteNewUploads(List<PictureSlot> slots)
+        {
+            foreach (PictureSlot slot in slots)
+            {
+                if (!string.IsNullOrEmpty(slot.NewPath)) { FTQuiz2_FileUploader.DeleteIfUploaded(slot.NewPath); }
+            }
         }
 
         // =====================================================================================
@@ -253,8 +320,12 @@ namespace GUADES_FTQuiz2_IPT102.Controllers
 
                 if (repo.DeleteProduct(productId) == 0) { return Fail(GoneMessage); }
 
-                // The row is gone, so its uploaded image can go too (unless another record still uses it).
+                // The row is gone, so its uploaded pictures can go too (unless another record still uses it).
                 FTQuiz2_FileUploader.DeleteIfUnreferenced(product.ImagePath);
+                FTQuiz2_FileUploader.DeleteIfUnreferenced(product.Image500Path);
+                FTQuiz2_FileUploader.DeleteIfUnreferenced(product.FruitImagePath);
+                FTQuiz2_FileUploader.DeleteIfUnreferenced(product.ColdImagePath);
+                FTQuiz2_FileUploader.DeleteIfUnreferenced(product.WideImagePath);
             }
             catch (Exception ex) when (IsDatabaseError(ex))
             {
@@ -291,17 +362,54 @@ namespace GUADES_FTQuiz2_IPT102.Controllers
             model.ShowForm = true;
             model.IsEdit = model.ProductId > 0;
 
+            FTQuiz2_Product p = null;
+
             if (model.IsEdit)
             {
-                try
-                {
-                    FTQuiz2_Product p = new FTQuiz2_ProductRepository().GetProductById(model.ProductId);
-                    model.CurrentPhotoUrl = p == null ? string.Empty : FTQuiz2_ImagePath.Resolve(p.ImagePath);
-                }
+                try { p = new FTQuiz2_ProductRepository().GetProductById(model.ProductId); }
                 catch (Exception ex) when (IsDatabaseError(ex)) { }
             }
 
+            FillPictures(model, p);
             return View("Index", model);
+        }
+
+        // Current main picture + the four gallery picture fields the form draws. product = null for a new product.
+        private static void FillPictures(FTQuiz2_ManageProductsViewModel model, FTQuiz2_Product product)
+        {
+            model.CurrentPhotoUrl = product == null ? string.Empty : FTQuiz2_ImagePath.Resolve(product.ImagePath);
+
+            model.GallerySlots = new List<FTQuiz2_GallerySlotView>
+            {
+                Slot("500 ML bottle picture (optional)",
+                     "Transparent PNG of the 500 ML bottle. The 500 ML size button on the product page only appears when this picture is set.",
+                     "image500", "Remove500", "gallery-slot--bottle", product == null ? null : product.Image500Path, model.Remove500),
+                Slot("Fruit splash picture (optional)",
+                     "Square picture (about 1:1) shown beside the bottle on the product page. Empty = a drawn card is shown instead.",
+                     "fruitImage", "RemoveFruit", "gallery-slot--square", product == null ? null : product.FruitImagePath, model.RemoveFruit),
+                Slot("\u201CEnjoy me cold!\u201D picture (optional)",
+                     "Square picture (about 1:1) under the fruit splash on the product page. Empty = a drawn card is shown instead.",
+                     "coldImage", "RemoveCold", "gallery-slot--square", product == null ? null : product.ColdImagePath, model.RemoveCold),
+                Slot("Wide photo (optional)",
+                     "Wide lifestyle photo (about 4:1) under the gallery. Empty = the Mogu Mogu hero photo is used.",
+                     "wideImage", "RemoveWide", "gallery-slot--wide", product == null ? null : product.WideImagePath, model.RemoveWide)
+            };
+        }
+
+        private static FTQuiz2_GallerySlotView Slot(string title, string hint, string fileName, string removeName,
+            string cssClass, string storedPath, bool removeChecked)
+        {
+            return new FTQuiz2_GallerySlotView
+            {
+                Title = title,
+                Hint = hint,
+                FileName = fileName,
+                RemoveName = removeName,
+                CssClass = cssClass,
+                CurrentUrl = FTQuiz2_ImagePath.Resolve(storedPath),
+                HasStored = !string.IsNullOrWhiteSpace(storedPath),
+                RemoveChecked = removeChecked
+            };
         }
 
         private ActionResult Done(string code)

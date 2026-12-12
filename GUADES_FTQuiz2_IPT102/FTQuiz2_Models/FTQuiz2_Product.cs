@@ -16,5 +16,9 @@ namespace GUADES_FTQuiz2_IPT102.FTQuiz2_Models
         public DateTime CreatedAt { get; set; }          // DATETIME2(0) NOT NULL, default SYSDATETIME()
         public DateTime? UpdatedAt { get; set; }         // DATETIME2(0) NULL
         public string BackgroundColor { get; set; }      // NVARCHAR(7) NULL, "#RRGGBB"; null = automatic
+        public string Image500Path { get; set; }         // NVARCHAR(260) NULL, 500 ML bottle picture; null = no 500 ML size
+        public string FruitImagePath { get; set; }       // NVARCHAR(260) NULL, square "fruit splash" picture on the details page
+        public string ColdImagePath { get; set; }        // NVARCHAR(260) NULL, square "Enjoy me cold!" picture on the details page
+        public string WideImagePath { get; set; }        // NVARCHAR(260) NULL, wide lifestyle photo under the details gallery
     }
 }

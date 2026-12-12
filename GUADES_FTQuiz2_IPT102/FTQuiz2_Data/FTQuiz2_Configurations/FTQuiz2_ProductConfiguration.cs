@@ -23,6 +23,10 @@ namespace GUADES_FTQuiz2_IPT102.FTQuiz2_Data.FTQuiz2_Configurations
             Property(p => p.CreatedAt).IsRequired().HasPrecision(0);     // DATETIME2(0), default SYSDATETIME()
             Property(p => p.UpdatedAt).IsOptional().HasPrecision(0);     // DATETIME2(0) NULL
             Property(p => p.BackgroundColor).IsOptional().HasMaxLength(7); // "#RRGGBB"
+            Property(p => p.Image500Path).IsOptional().HasMaxLength(260);
+            Property(p => p.FruitImagePath).IsOptional().HasMaxLength(260);
+            Property(p => p.ColdImagePath).IsOptional().HasMaxLength(260);
+            Property(p => p.WideImagePath).IsOptional().HasMaxLength(260);
         }
     }
 }

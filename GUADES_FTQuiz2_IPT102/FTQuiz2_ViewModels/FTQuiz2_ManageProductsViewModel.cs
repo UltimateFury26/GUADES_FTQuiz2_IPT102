@@ -41,11 +41,22 @@ namespace GUADES_FTQuiz2_IPT102.FTQuiz2_ViewModels
 
         public bool UseDefaultBackground { get; set; }
 
+        // "Remove this picture" tick boxes of the four gallery pictures (the uploads themselves arrive as separate
+        // HttpPostedFileBase arguments of Save: image500, fruitImage, coldImage, wideImage).
+        public bool Remove500 { get; set; }
+        public bool RemoveFruit { get; set; }
+        public bool RemoveCold { get; set; }
+        public bool RemoveWide { get; set; }
+
+        /// <summary>The four gallery picture fields the form draws (filled by the controller; display only, never posted back).</summary>
+        public List<FTQuiz2_GallerySlotView> GallerySlots { get; set; }
+
         public const string DefaultPickerColor = "#FDE3A3";
 
         public FTQuiz2_ManageProductsViewModel()
         {
             Products = new List<FTQuiz2_Product>();
+            GallerySlots = new List<FTQuiz2_GallerySlotView>();
             IsPublished = true;
             UseDefaultBackground = true;
         }
@@ -92,5 +103,21 @@ namespace GUADES_FTQuiz2_IPT102.FTQuiz2_ViewModels
 
         public string StatusText(bool isPublished) { return isPublished ? "Published" : "Draft"; }
         public string StatusBadgeClass(bool isPublished) { return isPublished ? "badge badge-active" : "badge badge-user"; }
+    }
+}
+
+namespace GUADES_FTQuiz2_IPT102.FTQuiz2_ViewModels
+{
+    /// <summary>One gallery picture field of the Manage Products form (500 ML bottle, fruit splash, "Enjoy me cold!", wide photo).</summary>
+    public class FTQuiz2_GallerySlotView
+    {
+        public string Title { get; set; }          // label above the field
+        public string Hint { get; set; }           // what the picture is for and what size works best
+        public string FileName { get; set; }       // name of the file input (matches the Save argument)
+        public string RemoveName { get; set; }     // name of the "Remove" tick box (matches a Remove... property)
+        public string CssClass { get; set; }       // shape of the preview: gallery-slot--bottle / --square / --wide
+        public string CurrentUrl { get; set; }     // current picture on disk, or empty
+        public bool HasStored { get; set; }        // a path is stored in the database (even if the file is missing)
+        public bool RemoveChecked { get; set; }    // the "Remove" box was ticked on the post that is being redisplayed
     }
 }

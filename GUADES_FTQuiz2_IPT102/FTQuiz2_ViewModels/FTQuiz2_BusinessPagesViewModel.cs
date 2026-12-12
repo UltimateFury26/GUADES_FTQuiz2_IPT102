@@ -131,7 +131,7 @@ namespace GUADES_FTQuiz2_IPT102.FTQuiz2_ViewModels
                 ShortDescription = product.ShortDescription ?? string.Empty,
                 FullDescription = product.FullDescription ?? string.Empty,
                 ImageUrl = FTQuiz2_ImagePath.Resolve(product.ImagePath),
-                Image500Url = FTQuiz2_ImagePath.Resolve(FTQuiz2_ImagePath.SizeVariant(product.ImagePath, "500ml")),
+                Image500Url = FTQuiz2_ImagePath.Resolve(product.Image500Path),
                 BackgroundColor = SafeColor(product.BackgroundColor)
             };
         }
@@ -196,13 +196,13 @@ namespace GUADES_FTQuiz2_IPT102.FTQuiz2_ViewModels
         /// <summary>Every published product in display order, the current one included (the Flavor picker).</summary>
         public List<FTQuiz2_ProductCardView> AllProducts { get; set; }
 
-        /// <summary>Wide lifestyle picture under the gallery; empty when it is not on disk.</summary>
+        /// <summary>Wide lifestyle picture under the gallery (Products.WideImagePath, else the brand hero photo); empty when neither is on disk.</summary>
         public string LifestyleImageUrl { get; set; }
 
-        /// <summary>Square "fruit splash" picture for this flavour (FTQuiz2_Media/Products/Details/&lt;flavour&gt;-fruit.jpg); empty when not on disk.</summary>
+        /// <summary>Square "fruit splash" picture for this flavour (Products.FruitImagePath, set in Admin); empty when not set or not on disk.</summary>
         public string FruitImageUrl { get; set; }
 
-        /// <summary>Square "Enjoy me cold!" picture for this flavour (&lt;flavour&gt;-cold.jpg); empty when not on disk.</summary>
+        /// <summary>Square "Enjoy me cold!" picture for this flavour (Products.ColdImagePath, set in Admin); empty when not set or not on disk.</summary>
         public string ColdImageUrl { get; set; }
 
         public FTQuiz2_ProductDetailsViewModel()

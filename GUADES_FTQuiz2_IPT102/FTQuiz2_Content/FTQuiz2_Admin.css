@@ -2418,3 +2418,80 @@ body.FTQuiz2_account button { min-height:36px; }
     body.FTQuiz2_account .settings-card { padding:18px; }
     body.FTQuiz2_account .settings-grid { width:100%; }
 }
+
+
+/* ---------------------------------------------------------------------------------------------------------------
+   Manage Products: product-page pictures (500 ML bottle, fruit splash, "Enjoy me cold!", wide photo)
+   - form: one small card per picture with a preview, the file input and a "Remove" tick box
+   - inventory: a row of four mini thumbnails under the product name (a dash = not set)
+   --------------------------------------------------------------------------------------------------------------- */
+body.FTQuiz2_admin .gallery-fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+body.FTQuiz2_admin .gallery-fieldset legend { padding: 0; }
+body.FTQuiz2_admin .gallery-fieldset__intro { margin: .15rem 0 .8rem; }
+body.FTQuiz2_admin .gallery-slots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+}
+body.FTQuiz2_admin .gallery-slot {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid #eadfd3;
+    border-radius: 14px;
+    background: #fffdf9;
+}
+body.FTQuiz2_admin .gallery-slot__title { color: #17216c; font-size: .9rem; font-weight: 800; }
+body.FTQuiz2_admin .gallery-slot__preview {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 128px;
+    overflow: hidden;
+    border: 1px dashed #d9cbbb;
+    border-radius: 12px;
+    background: #f7efe5;
+}
+body.FTQuiz2_admin .gallery-slot__preview img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }   /* absolute: a % height inside a grid cell would not resolve */
+body.FTQuiz2_admin .gallery-slot--bottle .gallery-slot__preview img { object-fit: contain; padding: 6px; box-sizing: border-box; }
+body.FTQuiz2_admin .gallery-slot--wide { grid-column: 1 / -1; }
+body.FTQuiz2_admin .gallery-slot--wide .gallery-slot__preview { height: 96px; }
+body.FTQuiz2_admin .gallery-slot__empty { color: #a99580; font-size: .8rem; font-weight: 700; }
+body.FTQuiz2_admin .gallery-slot .form-file { max-width: 100%; }
+body.FTQuiz2_admin .gallery-slot .form-hint { margin: 0; }
+body.FTQuiz2_admin .gallery-slot__remove { align-items: center; }
+
+body.FTQuiz2_admin .manage-product-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem .5rem;
+    margin: .5rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+body.FTQuiz2_admin .manage-product-gallery__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    width: 40px;
+    opacity: .55;
+}
+body.FTQuiz2_admin .manage-product-gallery__item.is-set { opacity: 1; }
+body.FTQuiz2_admin .manage-product-gallery__thumb {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    overflow: hidden;
+    border: 1px solid #eee3d8;
+    border-radius: 9px;
+    background: #fbf3e9;
+    color: #c2a88e;
+    font-size: .8rem;
+}
+body.FTQuiz2_admin .manage-product-gallery__thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+body.FTQuiz2_admin .manage-product-gallery__label { color: #7a6a5a; font-size: .62rem; font-weight: 800; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; }

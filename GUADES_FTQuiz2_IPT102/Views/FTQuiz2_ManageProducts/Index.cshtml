@@ -82,6 +82,38 @@
             </div>
         </div>
 
+        <fieldset class="form-field gallery-fieldset">
+            <legend class="form-label">Product page pictures</legend>
+            <p class="form-hint gallery-fieldset__intro">The extra pictures on this product&rsquo;s details page. Each one is optional, JPG, PNG or GIF, up to 5 MB. @(Model.IsEdit ? "Leave a field empty to keep its current picture." : string.Empty)</p>
+            <div class="gallery-slots">
+                @foreach (var slot in Model.GallerySlots)
+                {
+                    <div class="gallery-slot @slot.CssClass">
+                        <span class="gallery-slot__title">@slot.Title</span>
+                        <div class="gallery-slot__preview">
+                            @if (!string.IsNullOrEmpty(slot.CurrentUrl))
+                            {
+                                <img src="@slot.CurrentUrl" alt="Current picture" />
+                            }
+                            else
+                            {
+                                <span class="gallery-slot__empty">@(slot.HasStored ? "File missing" : "Not set")</span>
+                            }
+                        </div>
+                        <input type="file" name="@slot.FileName" class="form-file" accept=".jpg,.jpeg,.png,.gif" aria-label="@slot.Title" />
+                        @if (Model.IsEdit && slot.HasStored)
+                        {
+                            <span class="form-check gallery-slot__remove">
+                                <input type="checkbox" id="@slot.RemoveName" name="@slot.RemoveName" value="true" checked="@(slot.RemoveChecked ? "checked" : null)" />
+                                <label for="@slot.RemoveName">Remove this picture</label>
+                            </span>
+                        }
+                        <p class="form-hint">@slot.Hint</p>
+                    </div>
+                }
+            </div>
+        </fieldset>
+
         <div class="form-field">
             <span class="form-label">Slide background color</span>
             <div class="color-field" data-color-field>
@@ -167,6 +199,28 @@ else if (anyProducts)
                                     <div class="manage-product-copy">
                                         <strong>@product.ProductName</strong>
                                         <p>@FTQuiz2_ContentFormat.Preview(product.ShortDescription, 80)</p>
+                                        @{
+                                            var gallery = new[]
+                                            {
+                                                new { Label = "500 ML", Url = FTQuiz2_ContentFormat.ThumbUrl(product.Image500Path), Set = !string.IsNullOrWhiteSpace(product.Image500Path) },
+                                                new { Label = "Fruit", Url = FTQuiz2_ContentFormat.ThumbUrl(product.FruitImagePath), Set = !string.IsNullOrWhiteSpace(product.FruitImagePath) },
+                                                new { Label = "Cold", Url = FTQuiz2_ContentFormat.ThumbUrl(product.ColdImagePath), Set = !string.IsNullOrWhiteSpace(product.ColdImagePath) },
+                                                new { Label = "Wide", Url = FTQuiz2_ContentFormat.ThumbUrl(product.WideImagePath), Set = !string.IsNullOrWhiteSpace(product.WideImagePath) }
+                                            };
+                                        }
+                                        <ul class="manage-product-gallery" aria-label="Product page pictures">
+                                            @foreach (var g in gallery)
+                                            {
+                                                <li class="@(g.Url.Length > 0 ? "manage-product-gallery__item is-set" : "manage-product-gallery__item")"
+                                                    title="@(g.Url.Length > 0 ? g.Label + " picture is set" : (g.Set ? g.Label + " picture: file missing" : g.Label + " picture: not set"))">
+                                                    <span class="manage-product-gallery__thumb">
+                                                        @if (g.Url.Length > 0) { <img src="@g.Url" alt="@(g.Label + " picture")" loading="lazy" /> }
+                                                        else { <span aria-hidden="true">&ndash;</span> }
+                                                    </span>
+                                                    <span class="manage-product-gallery__label">@g.Label</span>
+                                                </li>
+                                            }
+                                        </ul>
                                     </div>
                                 </td>
                                 <td class="manage-product-variant-cell" data-label="Variant">@FTQuiz2_ContentFormat.OrDash(product.Flavor)</td>
@@ -227,7 +281,7 @@ else if (anyProducts)
                                             @Html.AntiForgeryToken()
                                             <input type="hidden" name="productId" value="@product.ProductId" />
                                             <button type="submit" class="row-btn row-btn-danger manage-product-action-btn"
-                                                    data-confirm="@("Delete " + product.ProductName + "? Its image will be removed too. This can't be undone.")"
+                                                    data-confirm="@("Delete " + product.ProductName + "? Its pictures will be removed too. This can't be undone.")"
                                                     onclick="return confirm(this.getAttribute('data-confirm'));"><span aria-hidden="true"><svg data-mg-icon viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></span> Delete</button>
                                         }
                                     </div>

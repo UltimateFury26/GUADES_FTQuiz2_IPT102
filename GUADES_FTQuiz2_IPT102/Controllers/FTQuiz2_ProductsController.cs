@@ -48,12 +48,14 @@ namespace GUADES_FTQuiz2_IPT102.Controllers
                 BusinessName = FTQuiz2_ChromeViewModel.ForRequest().OwnerName
             };
 
+            FTQuiz2_Product product;
+
             using (var db = new FTQuiz2_Db())
             {
                 var products = new FTQuiz2_ProductRepository(db);
 
                 // Null when the product does not exist or is not published.
-                FTQuiz2_Product product = products.GetPublishedProductById(productId);
+                product = products.GetPublishedProductById(productId);
                 if (product == null) { return ProductNotFound(); }
 
                 model.Product = FTQuiz2_BusinessFormat.ToCard(product);
@@ -65,17 +67,13 @@ namespace GUADES_FTQuiz2_IPT102.Controllers
                 }
             }
 
-            // Gallery pictures from the Mogu Mogu website pack (FTQuiz2_Media/Products/Details/). The flavour key comes from the
-            // bottle file name: product-cotton-candy.png -> "cottoncandy". A flavour with no pictures on disk (e.g. Peach)
-            // keeps the drawn cards; the wide lifestyle photo rotates through four shared photos so every flavour gets one.
-            string flavourKey = System.IO.Path.GetFileNameWithoutExtension(model.Product.ImageUrl ?? string.Empty)
-                .Replace("product-", string.Empty).Replace("-", string.Empty).ToLowerInvariant();
-            if (flavourKey.Length > 0)
-            {
-                model.FruitImageUrl = FTQuiz2_Helpers.FTQuiz2_ImagePath.Resolve("FTQuiz2_Media/Products/Details/" + flavourKey + "-fruit.jpg");
-                model.ColdImageUrl = FTQuiz2_Helpers.FTQuiz2_ImagePath.Resolve("FTQuiz2_Media/Products/Details/" + flavourKey + "-cold.jpg");
-            }
-            model.LifestyleImageUrl = FTQuiz2_Helpers.FTQuiz2_ImagePath.Resolve("FTQuiz2_Media/Products/Details/wide-" + (productId % 4 + 1) + ".jpg");
+            // Gallery pictures come from the database (Products.FruitImagePath / ColdImagePath / WideImagePath, edited in
+            // Admin > Products). A picture that is not set, or is missing on disk, resolves to "" and the page keeps its
+            // drawn card (fruit, cold) or falls back to the brand hero photo (wide). The 500 ML bottle is Image500Path,
+            // already part of model.Product.
+            model.FruitImageUrl = FTQuiz2_Helpers.FTQuiz2_ImagePath.Resolve(product.FruitImagePath);
+            model.ColdImageUrl = FTQuiz2_Helpers.FTQuiz2_ImagePath.Resolve(product.ColdImagePath);
+            model.LifestyleImageUrl = FTQuiz2_Helpers.FTQuiz2_ImagePath.Resolve(product.WideImagePath);
             if (model.LifestyleImageUrl.Length == 0)
             {
                 model.LifestyleImageUrl = FTQuiz2_Helpers.FTQuiz2_ImagePath.Resolve("FTQuiz2_Media/Brand/mogu-mogu-hero.jpg");
