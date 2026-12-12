@@ -6,6 +6,8 @@
     string sortArg = Model.SortField;
     string dirArg = Model.SortField == null ? null : (Model.SortAsc ? "asc" : "desc");
 
+    string media = Url.Content("~/FTQuiz2_Media/Story/");
+
     string[][] columns =
     {
         new[] { "ID", "UserId" },
@@ -23,12 +25,13 @@
 
 <div class="users-page">
     <header class="users-page-head">
+        <img class="users-head-bottle" src="@(media)mango.png" alt="" aria-hidden="true" />
         <div class="users-heading-copy">
             <h1 class="admin-title">Manage Users</h1>
             <p class="admin-sub">Review registered accounts, check access status, and manage account activity.</p>
         </div>
         <div class="users-count-card" aria-live="polite">
-            <span class="users-count-label">REGISTERED ACCOUNTS</span>
+            <span class="users-count-label">Registered accounts</span>
             <strong id="litCount">@Model.CountText</strong>
         </div>
     </header>
@@ -38,8 +41,9 @@
         <div class="users-feedback alert alert-@Model.MessageKind" role="alert">@Model.Message</div>
     }
 
-    <section class="users-list-panel" aria-labelledby="users-list-title">
+    <section class="users-list-panel" aria-labelledby="users-list-title" data-mg-reveal>
         <div class="users-panel-heading">
+            <span class="users-panel-icon" aria-hidden="true"><svg data-mg-icon viewBox="0 0 24 24" focusable="false"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20a6.5 6.5 0 0 1 13 0" /><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4" /><path d="M18 14.2A6.5 6.5 0 0 1 21.5 20" /></svg></span>
             <div>
                 <h2 id="users-list-title">Registered users</h2>
                 <p>Search account details or narrow the list by account status.</p>
@@ -92,15 +96,18 @@
                                 data-phone="@user.Phone" data-status="@user.Status">
                                 <td class="users-id-cell">#@user.UserId</td>
                                 <td class="cell-strong users-name-cell">
-                                    <span>@user.Username</span>
-                                    @if (isSelf) { <span class="you-tag">YOU</span> }
+                                    <div class="users-name">
+                                        <span class="users-avatar" aria-hidden="true">@(string.IsNullOrEmpty(user.Username) ? "?" : user.Username.Substring(0, 1).ToUpperInvariant())</span>
+                                        <span class="users-name-text">@user.Username</span>
+                                        @if (isSelf) { <span class="you-tag">You</span> }
+                                    </div>
                                 </td>
-                                <td class="cell-wrap">@user.Email</td>
-                                <td>@user.Phone</td>
+                                <td class="users-email-cell">@user.Email</td>
+                                <td class="users-nowrap">@user.Phone</td>
                                 <td><span class="@Model.RoleBadgeClass(user.Role)">@user.Role</span></td>
                                 <td><span class="@Model.StatusBadgeClass(user.Status)">@user.Status</span></td>
-                                <td>@Model.FormatDate(user.CreatedAt)</td>
-                                <td>@Model.FormatLastLogin(user.LastLoginAt)</td>
+                                <td class="users-nowrap">@Model.FormatDate(user.CreatedAt)</td>
+                                <td class="users-nowrap">@Model.FormatLastLogin(user.LastLoginAt)</td>
                                 <td class="cell-actions users-actions-cell">
                                     @if (locked)
                                     {

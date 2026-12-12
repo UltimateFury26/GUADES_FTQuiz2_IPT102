@@ -9,7 +9,14 @@
     string media = Url.Content("~/FTQuiz2_Media/Story/");
     string chew = Url.Content("~/FTQuiz2_Media/Chew/");
     // Whole-bottle pictures only. Lychee and mango come from Chew/ (the old Story/ ones were cut off).
-    string[] lineup = { "Story/cotton-candy", "Story/bubblegum", "Chew/chew-lychee", "Story/strawberry", "Chew/chew-mango" };
+    string[][] lineup =
+    {
+        new[] { "Story/cotton-candy", "Cotton Candy" },
+        new[] { "Story/bubblegum", "Bubble Gum" },
+        new[] { "Chew/chew-lychee", "Lychee" },
+        new[] { "Story/strawberry", "Strawberry" },
+        new[] { "Chew/chew-mango", "Mango" }
+    };
 
     // Social cards show the account name ("@MoguMoguManila") instead of the whole address, so it never breaks mid-word.
     // Falls back to the plain address when there is no usable last segment.
@@ -194,18 +201,35 @@
         }
     </section>
 
-    @* 4. Owners and company *@
+    @* 4. Owners and company: pink tile (the strawberry tile) in the same language as the others. Header: yellow pill, tilted
+       title, lead, a wobbling sticker and a floating bottle. Below: one white navy-outlined card per company with a tinted
+       stage, an avatar that overlaps it, role pill, bio and an email button. Two companies get a "+" badge between them.
+       Moving parts: scroll reveal, spinning rings, bobbing bubble/cubes, floating bottle, wobbling sticker, shine sweep on hover. *@
     <section class="mm-ab-team" aria-labelledby="aboutusTeamTitle">
-        <p class="mm-ab-eyebrow mm-ab-eyebrow--blue">The people behind the name</p>
-        <h2 id="aboutusTeamTitle">Owners &amp; company</h2>
-        <p class="mm-ab-lead">Company and representative information supplied by the business.</p>
+        <span class="mm-ab-team__ring" aria-hidden="true"></span>
+        <span class="mm-ab-team__cube mm-ab-team__cube--a" aria-hidden="true"></span>
+        <span class="mm-ab-team__cube mm-ab-team__cube--b" aria-hidden="true"></span>
+        <span class="mm-ab-team__bubble" aria-hidden="true"></span>
+
+        <header class="mm-ab-team__head" data-mg-reveal>
+            <div class="mm-ab-team__titles">
+                <p class="mm-ab-eyebrow-pill">The people behind the name</p>
+                <h2 class="mm-ab-tilt" id="aboutusTeamTitle">Owners &amp; company</h2>
+                <p class="mm-ab-team__lead">Company and representative information supplied by the business.</p>
+            </div>
+            <div class="mm-ab-team__art" aria-hidden="true">
+                <span class="mm-ab-team__sticker"><span>Behind<br />the sip</span></span>
+                <img src="@(media)strawberry.png" alt="" loading="lazy" />
+            </div>
+        </header>
 
         @if (Model.HasOwners)
         {
             <div class="mm-ab-people">
                 @foreach (var owner in Model.Owners)
                 {
-                    <article class="mm-ab-person @(owner.IsPlaceholder ? "mm-ab-person--placeholder" : "")">
+                    <article class="mm-ab-person @(owner.IsPlaceholder ? "mm-ab-person--placeholder" : "")" data-mg-reveal>
+                        <div class="mm-ab-person__stage" aria-hidden="true"></div>
                         <div class="mm-ab-person__avatar" aria-hidden="true">
                             @if (owner.PhotoUrl.Length > 0)
                             {
@@ -232,29 +256,66 @@
                             }
                             @if (owner.Email.Length > 0)
                             {
-                                <a class="mm-ab-person__email" href="@("mailto:" + owner.Email)">@owner.Email</a>
+                                <a class="mm-ab-person__email" href="@("mailto:" + owner.Email)">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="M4 7l8 6 8-6" /></svg>
+                                    <span>@owner.Email</span>
+                                </a>
                             }
                         </div>
                     </article>
+                }
+                @if (Model.Owners.Count == 2)
+                {
+                    <span class="mm-ab-people__plus" aria-hidden="true">+</span>
                 }
             </div>
         }
         else
         {
-            <p class="mm-empty">Company and representative details will appear here when available.</p>
+            <p class="mm-empty mm-ab-team__empty">Company and representative details will appear here when available.</p>
         }
     </section>
 
-    @* 5. Bottle line-up and link to the products *@
+    @* 5. Range: blue tile. Centred pill, tilted title, lead and button, a yellow ribbon of flavour names that never stops
+       scrolling (Motion Library "Kinetic marquee"), then the bottles standing on a white shelf. Every bottle is a link to
+       the products, floats on its own beat, lifts on hover and has its flavour name on the shelf. *@
     <section class="mm-ab-range" aria-labelledby="aboutusRangeTitle">
-        <h2 id="aboutusRangeTitle">Discover the<br />Mogu Mogu range</h2>
-        <p>Explore the published flavours and find the one you want to try next.</p>
-        <a class="mm-ab-btn mm-ab-btn--navy" href="@Url.Action("Index", "FTQuiz2_Products")">Explore products</a>
-        <div class="mm-ab-lineup" aria-hidden="true">
-            @foreach (string flavor in lineup)
-            {
-                <img src="@(Url.Content("~/FTQuiz2_Media/") + flavor).png" alt="" loading="lazy" />
-            }
+        <span class="mm-ab-range__ring mm-ab-range__ring--a" aria-hidden="true"></span>
+        <span class="mm-ab-range__ring mm-ab-range__ring--b" aria-hidden="true"></span>
+        <span class="mm-ab-range__bubble mm-ab-range__bubble--a" aria-hidden="true"></span>
+        <span class="mm-ab-range__bubble mm-ab-range__bubble--b" aria-hidden="true"></span>
+
+        <div class="mm-ab-range__copy" data-mg-reveal>
+            <p class="mm-ab-eyebrow-pill">Pick your flavour</p>
+            <h2 id="aboutusRangeTitle">Discover the<br />Mogu Mogu range</h2>
+            <p class="mm-ab-range__lead">Explore the published flavours and find the one you want to try next.</p>
+            <a class="mm-ab-hero__btn" href="@Url.Action("Index", "FTQuiz2_Products")">Explore products <span aria-hidden="true">&rarr;</span></a>
+        </div>
+
+        <div class="mm-ab-range__stage">
+            <div class="mm-ab-ribbon" aria-hidden="true">
+                <div class="mm-ab-ribbon__track">
+                    @for (int pass = 0; pass < 2; pass++)
+                    {
+                        <span>
+                            @foreach (string[] item in lineup)
+                            {
+                                <b>@item[1]</b><i>&#10022;</i>
+                            }
+                        </span>
+                    }
+                </div>
+            </div>
+
+            <div class="mm-ab-lineup">
+                @for (int i = 0; i < lineup.Length; i++)
+                {
+                    <a class="mm-ab-bottle" href="@Url.Action("Index", "FTQuiz2_Products")" data-mg-reveal style="--mg-delay:@(i * 90)ms; --ab-beat:@(4.6 + i * 0.35)s">
+                        <span class="mm-ab-bottle__stage"><img src="@(Url.Content("~/FTQuiz2_Media/") + lineup[i][0]).png" alt="@lineup[i][1] flavour" loading="lazy" /></span>
+                        <span class="mm-ab-bottle__tag">@lineup[i][1]</span>
+                    </a>
+                }
+            </div>
         </div>
     </section>
 
