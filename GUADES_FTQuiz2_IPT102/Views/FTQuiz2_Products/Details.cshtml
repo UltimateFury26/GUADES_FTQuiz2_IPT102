@@ -13,7 +13,7 @@
 
 <div class="mm-pd" data-mg-reveal style="--pd-main:@Model.MainPanelColor; --pd-deep:@Model.DeepPanelColor;">
     <nav class="mm-pd__crumbs" aria-label="Breadcrumb">
-        <a href="@Url.Action("Index", "FTQuiz2_Products")">Products</a>
+        <a href="@Url.Action("Index", "FTQuiz2_Products")">@(FTQuiz2_Text.Get("nav.products"))</a>
         <span aria-hidden="true">/</span>
         <span aria-current="page" data-pd-crumb>@Model.Product.Name</span>
     </nav>
@@ -58,13 +58,13 @@
             @if (Model.ColdImageUrl.Length > 0)
             {
                 <figure class="mm-pd__tile mm-pd__tile--cold mm-pd__tile--photo">
-                    <img src="@Model.ColdImageUrl" alt="Enjoy me cold!" loading="lazy" decoding="async" />
+                    <img src="@Model.ColdImageUrl" alt="@(FTQuiz2_Text.Get("details.cold"))" loading="lazy" decoding="async" />
                 </figure>
             }
             else
             {
                 <div class="mm-pd__tile mm-pd__tile--cold">
-                    <p class="mm-pd__cold">Enjoy<br />me cold!</p>
+                    <p class="mm-pd__cold">@(FTQuiz2_Text.Lines("details.cold"))</p>
                     <span class="mm-pd__ice" aria-hidden="true"><i></i><i></i><i></i></span>
                 </div>
             }
@@ -72,7 +72,7 @@
             @if (Model.LifestyleImageUrl.Length > 0)
             {
                 <figure class="mm-pd__tile mm-pd__tile--wide">
-                    <img src="@Model.LifestyleImageUrl" alt="Friends enjoying Mogu Mogu" loading="lazy" decoding="async" />
+                    <img src="@Model.LifestyleImageUrl" alt="@(FTQuiz2_Text.Get("details.lifestyleAlt"))" loading="lazy" decoding="async" />
                 </figure>
             }
         </div>
@@ -80,7 +80,7 @@
         @* ---------------- Buy box ---------------- *@
         <div class="mm-pd__info">
             <div data-pd-swap="head">
-                <p class="mm-pd__eyebrow">With nata de coco</p>
+                <p class="mm-pd__eyebrow">@(FTQuiz2_Text.Get("details.eyebrow"))</p>
                 <h1 class="mm-pd__title" id="productTitle">@title</h1>
                 @if (Model.Description.Length > 0)
                 {
@@ -89,7 +89,7 @@
             </div>
 
             <div class="mm-pd__field">
-                <span class="mm-pd__label" id="flavorLabel">Flavor</span>
+                <span class="mm-pd__label" id="flavorLabel">@(FTQuiz2_Text.Get("details.flavorLabel"))</span>
                 <div class="mm-pd__flavors" role="list" aria-labelledby="flavorLabel" data-pd-flavors>
                     @foreach (var p in Model.AllProducts)
                     {
@@ -116,7 +116,7 @@
 
             <div data-pd-swap="buy">
                 <div class="mm-pd__field">
-                    <span class="mm-pd__label" id="sizeLabel">Size</span>
+                    <span class="mm-pd__label" id="sizeLabel">@(FTQuiz2_Text.Get("details.sizeLabel"))</span>
                     <div class="mm-pd__sizes" role="radiogroup" aria-labelledby="sizeLabel" data-pd-sizes>
                         <button type="button" class="mm-pd__size is-active" role="radio" aria-checked="true" data-size="320">320 ML</button>
                         @if (Model.Has500Picture)
@@ -126,12 +126,12 @@
                     </div>
                 </div>
 
-                <a class="mm-pd__checkout" href="@GUADES_FTQuiz2_IPT102.FTQuiz2_ViewModels.FTQuiz2_ProductDetailsViewModel.LazadaUrl"
+                <a class="mm-pd__checkout" href="@(FTQuiz2_Text.Link("link.lazada"))"
                    target="_blank" rel="noopener noreferrer" aria-label="Checkout on Lazada (opens in a new tab)">
-                    <span class="mm-pd__checkout-text">Checkout</span>
+                    <span class="mm-pd__checkout-text">@(FTQuiz2_Text.Get("details.checkout"))</span>
                     <span class="mm-pd__checkout-store">
-                        <small>available at</small>
-                        <b>Lazada</b>
+                        <small>@(FTQuiz2_Text.Get("details.availableAt"))</small>
+                        <b>@(FTQuiz2_Text.Get("details.store"))</b>
                     </span>
                 </a>
             </div>
@@ -183,14 +183,14 @@
         </svg>
         <div class="mm-pd-band__ticker">
             <div class="mm-pd-band__track">
-                <span>You gotta chew</span><span>No.1 nata de coco snack drink worldwide</span>
-                <span>You gotta chew</span><span>No.1 nata de coco snack drink worldwide</span>
-                <span>You gotta chew</span><span>No.1 nata de coco snack drink worldwide</span>
-                <span>You gotta chew</span><span>No.1 nata de coco snack drink worldwide</span>
-                <span>You gotta chew</span><span>No.1 nata de coco snack drink worldwide</span>
-                <span>You gotta chew</span><span>No.1 nata de coco snack drink worldwide</span>
-                <span>You gotta chew</span><span>No.1 nata de coco snack drink worldwide</span>
-                <span>You gotta chew</span><span>No.1 nata de coco snack drink worldwide</span>
+                <span>@(FTQuiz2_Text.Get("details.ticker1"))</span><span>@(FTQuiz2_Text.Get("details.ticker2"))</span>
+                <span>@(FTQuiz2_Text.Get("details.ticker1"))</span><span>@(FTQuiz2_Text.Get("details.ticker2"))</span>
+                <span>@(FTQuiz2_Text.Get("details.ticker1"))</span><span>@(FTQuiz2_Text.Get("details.ticker2"))</span>
+                <span>@(FTQuiz2_Text.Get("details.ticker1"))</span><span>@(FTQuiz2_Text.Get("details.ticker2"))</span>
+                <span>@(FTQuiz2_Text.Get("details.ticker1"))</span><span>@(FTQuiz2_Text.Get("details.ticker2"))</span>
+                <span>@(FTQuiz2_Text.Get("details.ticker1"))</span><span>@(FTQuiz2_Text.Get("details.ticker2"))</span>
+                <span>@(FTQuiz2_Text.Get("details.ticker1"))</span><span>@(FTQuiz2_Text.Get("details.ticker2"))</span>
+                <span>@(FTQuiz2_Text.Get("details.ticker1"))</span><span>@(FTQuiz2_Text.Get("details.ticker2"))</span>
             </div>
         </div>
     </section>

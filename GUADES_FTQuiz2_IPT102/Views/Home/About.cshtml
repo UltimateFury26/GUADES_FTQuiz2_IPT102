@@ -5,7 +5,7 @@
     //   ->  4 Reach (90+ countries, flavour parade)  ->  5 Closing call to action.
     // The story, tagline, mission, vision and About picture still come from SQL Server.
     // Styles: FTQuiz2_Content/FTQuiz2_OurStory.css. Scroll reveal: data-mg-reveal (FTQuiz2_Motion.js).
-    ViewBag.Title = "Our Story";
+    ViewBag.Title = FTQuiz2_Text.Get("nav.story");
 
     string media = Url.Content("~/FTQuiz2_Media/Story/");
     // Whole-bottle pictures only. Story/ holds the 320 ML cut-outs; Chew/ the larger lychee, mango and melon.
@@ -22,20 +22,20 @@
         <span class="mm-os-story__dot" aria-hidden="true"></span>
 
         <div class="mm-os-story__copy" data-mg-reveal>
-            <p class="mm-os-story__eyebrow">Since 2001</p>
-            <h1 id="storyTitle">The brand story</h1>
+            <p class="mm-os-story__eyebrow">@(FTQuiz2_Text.Get("story.eyebrow"))</p>
+            <h1 id="storyTitle">@(FTQuiz2_Text.Get("story.title"))</h1>
             <div class="mm-os-story__card">
                 @if (Model.HasStory)
                 {
                     <p>@Model.BrandStory</p>
                     if (Model.StoryIsPlaceholder)
                     {
-                        <p class="mm-note">This story is still a placeholder in the content records.</p>
+                        <p class="mm-note">@(FTQuiz2_Text.Get("story.placeholderNote"))</p>
                     }
                 }
                 else
                 {
-                    <p>The brand story will be added soon.</p>
+                    <p>@(FTQuiz2_Text.Get("home.story.empty"))</p>
                 }
             </div>
             @if (Model.Tagline.Length > 0)
@@ -70,14 +70,14 @@
         <span class="mm-os-zest__cube mm-os-zest__cube--a" aria-hidden="true"></span>
         <span class="mm-os-zest__cube mm-os-zest__cube--b" aria-hidden="true"></span>
         <span class="mm-os-zest__ring" aria-hidden="true"></span>
-        <img class="mm-os-zest__hand" src="@GUADES_FTQuiz2_IPT102.FTQuiz2_Helpers.FTQuiz2_BrandImages.Url("story-hand")" alt="A hand holding a passion fruit Mogu Mogu" loading="lazy" decoding="async" data-mg-reveal />
+        <img class="mm-os-zest__hand" src="@GUADES_FTQuiz2_IPT102.FTQuiz2_Helpers.FTQuiz2_BrandImages.Url("story-hand")" alt="@(FTQuiz2_Text.Get("story.zest.imageAlt"))" loading="lazy" decoding="async" data-mg-reveal />
         <div class="mm-os-zest__copy" data-mg-reveal>
-            <h2 class="mm-os-tilt" id="zestTitle">Quench with<br />refreshing zest</h2>
-            <p>Fruit juice and nata de coco in one bottle. The jelly is made from coconut water, so every sip comes with something to chew.</p>
-            <ul class="mm-os-zest__chips" aria-label="In every bottle">
-                <li>Fruit juice</li>
-                <li>Nata de coco</li>
-                <li>Coconut water jelly</li>
+            <h2 class="mm-os-tilt" id="zestTitle">@(FTQuiz2_Text.Lines("story.zest.title"))</h2>
+            <p>@(FTQuiz2_Text.Get("story.zest.text"))</p>
+            <ul class="mm-os-zest__chips" aria-label="@(FTQuiz2_Text.Get("story.zest.chipsLabel"))">
+                <li>@(FTQuiz2_Text.Get("story.zest.chip1"))</li>
+                <li>@(FTQuiz2_Text.Get("story.zest.chip2"))</li>
+                <li>@(FTQuiz2_Text.Get("story.zest.chip3"))</li>
             </ul>
         </div>
     </section>
@@ -89,9 +89,9 @@
             <span class="mm-os-purpose__bubble mm-os-purpose__bubble--a" aria-hidden="true"></span>
             <span class="mm-os-purpose__bubble mm-os-purpose__bubble--b" aria-hidden="true"></span>
             <span class="mm-os-purpose__bubble mm-os-purpose__bubble--c" aria-hidden="true"></span>
-            <p class="mm-os-eyebrow" data-mg-reveal>Our purpose</p>
-            <h2 id="purposeTitle" data-mg-reveal>What we stand for</h2>
-            <p class="mm-os-purpose__lead" data-mg-reveal>Two promises behind every sip-and-chew bottle.</p>
+            <p class="mm-os-eyebrow" data-mg-reveal>@(FTQuiz2_Text.Get("story.purpose.eyebrow"))</p>
+            <h2 id="purposeTitle" data-mg-reveal>@(FTQuiz2_Text.Get("story.purpose.title"))</h2>
+            <p class="mm-os-purpose__lead" data-mg-reveal>@(FTQuiz2_Text.Get("story.purpose.lead"))</p>
             <div class="mm-os-cards">
                 @if (Model.Mission.Length > 0)
                 {
@@ -100,10 +100,10 @@
                             <span class="mm-os-card__num" aria-hidden="true">01</span>
                             <span class="mm-os-card__cube mm-os-card__cube--a" aria-hidden="true"></span>
                             <span class="mm-os-card__cube mm-os-card__cube--b" aria-hidden="true"></span>
-                            <img src="@GUADES_FTQuiz2_IPT102.FTQuiz2_Helpers.FTQuiz2_BrandImages.Url("story-coconut")" alt="Coconut Mogu Mogu bottle" loading="lazy" />
+                            <img src="@GUADES_FTQuiz2_IPT102.FTQuiz2_Helpers.FTQuiz2_BrandImages.Url("story-coconut")" alt="@(FTQuiz2_Text.Get("story.purpose.coconutAlt"))" loading="lazy" />
                         </div>
                         <div class="mm-os-card__body">
-                            <h3>Our mission</h3>
+                            <h3>@(FTQuiz2_Text.Get("home.mission.title"))</h3>
                             <p>@Model.Mission</p>
                         </div>
                     </article>
@@ -115,10 +115,10 @@
                             <span class="mm-os-card__num" aria-hidden="true">02</span>
                             <span class="mm-os-card__cube mm-os-card__cube--a" aria-hidden="true"></span>
                             <span class="mm-os-card__cube mm-os-card__cube--b" aria-hidden="true"></span>
-                            <img src="@GUADES_FTQuiz2_IPT102.FTQuiz2_Helpers.FTQuiz2_BrandImages.Url("story-grape")" alt="Grape Mogu Mogu bottle" loading="lazy" />
+                            <img src="@GUADES_FTQuiz2_IPT102.FTQuiz2_Helpers.FTQuiz2_BrandImages.Url("story-grape")" alt="@(FTQuiz2_Text.Get("story.purpose.grapeAlt"))" loading="lazy" />
                         </div>
                         <div class="mm-os-card__body">
-                            <h3>Our vision</h3>
+                            <h3>@(FTQuiz2_Text.Get("home.vision.title"))</h3>
                             <p>@Model.Vision</p>
                         </div>
                     </article>
@@ -133,15 +133,15 @@
         <span class="mm-os-world__ring mm-os-world__ring--b" aria-hidden="true"></span>
         <div class="mm-os-world__head">
             <div class="mm-os-world__title" data-mg-reveal>
-                <p class="mm-os-eyebrow">Around the world</p>
-                <h2 id="worldTitle">Uniting the world<br />through the joy of chewing</h2>
+                <p class="mm-os-eyebrow">@(FTQuiz2_Text.Get("story.world.eyebrow"))</p>
+                <h2 id="worldTitle">@(FTQuiz2_Text.Lines("story.world.title"))</h2>
             </div>
             <div class="mm-os-world__aside" data-mg-reveal>
-                <p>Found in more than 90 countries, Mogu Mogu brings its sip-and-chew fun to every kind of refreshment break.</p>
+                <p>@(FTQuiz2_Text.Get("story.world.text"))</p>
                 <ul class="mm-os-world__stats">
-                    <li><strong>90+</strong><span>countries</span></li>
-                    <li><strong>15</strong><span>flavours</span></li>
-                    <li><strong>2001</strong><span>first sip</span></li>
+                    <li><strong>@(FTQuiz2_Text.Get("stat.countries.number"))</strong><span>@(FTQuiz2_Text.Get("stat.countries.label"))</span></li>
+                    <li><strong>@(FTQuiz2_Text.Get("stat.flavours.number"))</strong><span>@(FTQuiz2_Text.Get("stat.flavours.label"))</span></li>
+                    <li><strong>@(FTQuiz2_Text.Get("stat.year.number"))</strong><span>@(FTQuiz2_Text.Get("stat.year.label"))</span></li>
                 </ul>
             </div>
         </div>
@@ -166,10 +166,10 @@
         <span class="mm-os-next__dot mm-os-next__dot--a" aria-hidden="true"></span>
         <span class="mm-os-next__dot mm-os-next__dot--b" aria-hidden="true"></span>
         <div class="mm-os-next__copy" data-mg-reveal>
-            <p class="mm-os-eyebrow">Ready for a sip?</p>
-            <h2 id="nextTitle">Pick your flavour</h2>
-            <p>Browse the range and find your next chewy favourite, from classic lychee and mango to cotton candy and bubble gum.</p>
-            <a class="mm-os-next__btn" href="@Url.Action("Index", "FTQuiz2_Products")">See the products <span aria-hidden="true">&rarr;</span></a>
+            <p class="mm-os-eyebrow">@(FTQuiz2_Text.Get("story.next.eyebrow"))</p>
+            <h2 id="nextTitle">@(FTQuiz2_Text.Get("story.next.title"))</h2>
+            <p>@(FTQuiz2_Text.Get("story.next.text"))</p>
+            <a class="mm-os-next__btn" href="@Url.Action("Index", "FTQuiz2_Products")">@(FTQuiz2_Text.Get("story.next.button")) <span aria-hidden="true">&rarr;</span></a>
         </div>
         <div class="mm-os-next__bottles" aria-hidden="true">
             <img class="mm-os-next__bottle mm-os-next__bottle--l" src="@(media)strawberry.png" alt="" loading="lazy" />

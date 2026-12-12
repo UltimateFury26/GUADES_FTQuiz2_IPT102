@@ -3,7 +3,7 @@
     // Mogu Mogu homepage. Every piece of content below comes from SQL Server through the controller:
     // business profile (hero, story, mission/vision), latest news and contact information.
     // Apart from the "You gotta chew" shop banner, nothing is hard-coded, and each block hides itself when it has nothing to show.
-    ViewBag.Title = "Home";
+    ViewBag.Title = FTQuiz2_Text.Get("nav.home");
 }
 
 @section FTQuiz2_Head {
@@ -38,15 +38,15 @@
     <div class="mm-hero__inner">
 
         <div class="mm-hero__text">
-            <p class="mm-hero__eyebrow">Nata de coco fruit drink</p>
+            <p class="mm-hero__eyebrow">@(FTQuiz2_Text.Get("home.hero.eyebrow"))</p>
             <h1 class="mm-hero__title" id="heroTitle">@Model.HeadlineText</h1>
             @if (Model.Mission.Length > 0)
             {
                 <p class="mm-hero__lead">@Model.Mission</p>
             }
             <div class="mm-hero__actions">
-                <a class="pill-btn pill-btn-primary" href="@Url.Action("Index", "FTQuiz2_Products")">See our products</a>
-                <a class="pill-btn pill-btn-secondary" href="#our-story">Our story</a>
+                <a class="pill-btn pill-btn-primary" href="@Url.Action("Index", "FTQuiz2_Products")">@(FTQuiz2_Text.Get("home.hero.productsButton"))</a>
+                <a class="pill-btn pill-btn-secondary" href="#our-story">@(FTQuiz2_Text.Get("home.hero.storyButton"))</a>
             </div>
         </div>
 
@@ -54,7 +54,7 @@
         {
             <div class="mm-hero__visual">
                 <img src="@Model.HeroUrl" alt="@Model.BusinessName drinks" decoding="async" />
-                <span class="mm-hero__sticker">You gotta chew</span>
+                <span class="mm-hero__sticker">@(FTQuiz2_Text.Get("home.hero.sticker"))</span>
             </div>
         }
         else
@@ -68,9 +68,9 @@
 
         @* Three short facts, spread across the full width under both columns. *@
         <ul class="mm-hero__facts">
-            <li>Real nata de coco</li>
-            <li>Six fruity flavours</li>
-            <li>Bottled in Manila</li>
+            <li>@(FTQuiz2_Text.Get("home.hero.fact1"))</li>
+            <li>@(FTQuiz2_Text.Get("home.hero.fact2"))</li>
+            <li>@(FTQuiz2_Text.Get("home.hero.fact3"))</li>
         </ul>
 
     </div>
@@ -110,11 +110,11 @@
         }
     </div>
     <div class="mm-chew__panel">
-        <h2 class="mm-chew__title" id="chewTitle">You gotta chew!</h2>
-        <p class="mm-chew__text">Mogu Mogu is available on Shopee and Lazada<br />&mdash; satisfy your cravings and order online today.</p>
+        <h2 class="mm-chew__title" id="chewTitle">@(FTQuiz2_Text.Get("home.shop.title"))</h2>
+        <p class="mm-chew__text">@(FTQuiz2_Text.Lines("home.shop.text"))</p>
         <div class="mm-chew__actions">
-            <a class="mm-chew__btn" href="https://www.lazada.com.ph/shop/gold-river-ph" target="_blank" rel="noopener noreferrer">Shop Lazada</a>
-            <a class="mm-chew__btn" href="https://shopee.ph/mogumoguonline" target="_blank" rel="noopener noreferrer">Shop Shopee</a>
+            <a class="mm-chew__btn" href="@(FTQuiz2_Text.Link("link.lazada"))" target="_blank" rel="noopener noreferrer">@(FTQuiz2_Text.Get("home.shop.lazadaButton"))</a>
+            <a class="mm-chew__btn" href="@(FTQuiz2_Text.Link("link.shopee"))" target="_blank" rel="noopener noreferrer">@(FTQuiz2_Text.Get("home.shop.shopeeButton"))</a>
         </div>
     </div>
 </section>
@@ -135,7 +135,7 @@
             <span class="mm-tales__shape mm-tales__shape--dot1"></span>
             <span class="mm-tales__shape mm-tales__shape--dot2"></span>
             <span class="mm-tales__shape mm-tales__shape--dot3"></span>
-            <span class="mm-tales__hint">Come closer to see our story</span>
+            <span class="mm-tales__hint">@(FTQuiz2_Text.Get("home.story.hint"))</span>
         </div>
         <div class="mm-tales__red">
             <div class="mm-tales__art" aria-hidden="true">
@@ -144,16 +144,16 @@
                 <img class="mm-tales__tilted" src="@GUADES_FTQuiz2_IPT102.FTQuiz2_Helpers.FTQuiz2_BrandImages.Url("home-story")" alt="" loading="lazy" />
             </div>
             <div class="mm-tales__copy">
-                <h2 class="mm-tales__title" id="storyTitle">Our story</h2>
+                <h2 class="mm-tales__title" id="storyTitle">@(FTQuiz2_Text.Get("home.story.title"))</h2>
                 @if (Model.StoryPreview.Length > 0)
                 {
                     <p>@Model.StoryPreview</p>
                 }
                 else
                 {
-                    <p>The brand story will be added soon.</p>
+                    <p>@(FTQuiz2_Text.Get("home.story.empty"))</p>
                 }
-                <a class="mm-tales__btn" href="@Url.Action("About", "Home")">Read our full story</a>
+                <a class="mm-tales__btn" href="@Url.Action("About", "Home")">@(FTQuiz2_Text.Get("home.story.button"))</a>
             </div>
         </div>
     </article>
@@ -165,14 +165,14 @@
             <img class="mm-tales__bottle" src="@GUADES_FTQuiz2_IPT102.FTQuiz2_Helpers.FTQuiz2_BrandImages.Url("home-lineup-3")" alt="" loading="lazy" />
             <img class="mm-tales__bottle" src="@GUADES_FTQuiz2_IPT102.FTQuiz2_Helpers.FTQuiz2_BrandImages.Url("home-lineup-4")" alt="" loading="lazy" />
         </div>
-        <h3 class="mm-tales__name">Chewy little bottles of sunshine</h3>
+        <h3 class="mm-tales__name">@(FTQuiz2_Text.Get("home.story.caption"))</h3>
     </div>
 
     @if (Model.Mission.Length > 0)
     {
         <article class="mm-tales__tile mm-tales__tile--half">
             <img class="mm-tales__single" src="@GUADES_FTQuiz2_IPT102.FTQuiz2_Helpers.FTQuiz2_BrandImages.Url("home-mission")" alt="" loading="lazy" />
-            <h3 class="mm-tales__name">Our mission</h3>
+            <h3 class="mm-tales__name">@(FTQuiz2_Text.Get("home.mission.title"))</h3>
             <p>@Model.Mission</p>
         </article>
     }
@@ -180,7 +180,7 @@
     {
         <article class="mm-tales__tile mm-tales__tile--half">
             <img class="mm-tales__single" src="@GUADES_FTQuiz2_IPT102.FTQuiz2_Helpers.FTQuiz2_BrandImages.Url("home-vision")" alt="" loading="lazy" />
-            <h3 class="mm-tales__name">Our vision</h3>
+            <h3 class="mm-tales__name">@(FTQuiz2_Text.Get("home.vision.title"))</h3>
             <p>@Model.Vision</p>
         </article>
     }
@@ -194,7 +194,7 @@
     <section class="mm-section" aria-labelledby="newsTitle">
         <article class="mp-bulletin" data-mg-reveal>
             <div class="mp-bulletin__date">
-                <span>Latest news</span>
+                <span>@(FTQuiz2_Text.Get("home.news.label"))</span>
                 <time datetime="@newsDate.ToString("yyyy-MM-dd")" aria-label="@Model.LatestPostDate">
                     <strong>@newsDate.ToString("dd", inv)</strong>
                     <em>@newsDate.ToString("MMM yyyy", inv)</em>

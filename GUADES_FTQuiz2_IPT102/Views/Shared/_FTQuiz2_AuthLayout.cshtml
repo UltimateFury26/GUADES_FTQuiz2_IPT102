@@ -2,7 +2,7 @@
     // Centered card on a branded background (Login, Signup, Error).
     // No database access here, so these pages still render when the database is down.
     string pageTitle = ViewBag.Title as string;
-    string fullTitle = string.IsNullOrWhiteSpace(pageTitle) ? "Mogu Mogu" : pageTitle + " | Mogu Mogu";
+    string fullTitle = string.IsNullOrWhiteSpace(pageTitle) ? FTQuiz2_Text.Brand : pageTitle + " | " + FTQuiz2_Text.Brand;
 
     string brandIcon = GUADES_FTQuiz2_IPT102.FTQuiz2_Helpers.FTQuiz2_ImagePath.Resolve("FTQuiz2_Media/Brand/mogu-mogu-favicon.ico");
     if (brandIcon.Length == 0) { brandIcon = GUADES_FTQuiz2_IPT102.FTQuiz2_Helpers.FTQuiz2_ImagePath.Resolve("FTQuiz2_Media/Brand/mogu-mogu-favicon-32.png"); }
@@ -70,7 +70,7 @@
             <div class="login-logo">
                 @if (whiteLogo.Length > 0)
                 {
-                    <img src="@whiteLogo" alt="Mogu Mogu" />
+                    <img src="@whiteLogo" alt="@FTQuiz2_Text.Brand" />
                 }
                 else
                 {
@@ -80,7 +80,7 @@
             <div class="auth-card login-card">
                 @RenderBody()
             </div>
-            <p class="login-copy">&copy; @DateTime.Now.Year MOGUMOGU. All Rights Reserved</p>
+            <p class="login-copy">&copy; @DateTime.Now.Year @(FTQuiz2_Text.Get("login.copyright"))</p>
         </main>
     }
     else

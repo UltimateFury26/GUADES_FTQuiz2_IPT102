@@ -44,6 +44,7 @@ namespace GUADES_FTQuiz2_IPT102.FTQuiz2_Data
         public DbSet<FTQuiz2_ContactInfo> ContactInfos { get; set; }
         public DbSet<FTQuiz2_OwnerInfo> Owners { get; set; }
         public DbSet<FTQuiz2_Product> Products { get; set; }
+        public DbSet<FTQuiz2_SiteText> SiteTexts { get; set; }
 
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
@@ -57,6 +58,7 @@ namespace GUADES_FTQuiz2_IPT102.FTQuiz2_Data
             modelBuilder.Configurations.Add(new FTQuiz2_ContactInfoConfiguration());
             modelBuilder.Configurations.Add(new FTQuiz2_OwnerInfoConfiguration());
             modelBuilder.Configurations.Add(new FTQuiz2_ProductConfiguration());
+            modelBuilder.Configurations.Add(new FTQuiz2_SiteTextConfiguration());
 
             base.OnModelCreating(modelBuilder);
         }

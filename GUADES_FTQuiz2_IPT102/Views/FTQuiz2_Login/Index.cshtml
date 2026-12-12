@@ -8,8 +8,8 @@
 }
 
 <div class="auth-page auth-page--login">
-    <h1 class="auth-title">Login</h1>
-    <p class="auth-sub">Earn &amp; burn your points here</p>
+    <h1 class="auth-title">@(FTQuiz2_Text.Get("login.title"))</h1>
+    <p class="auth-sub">@(FTQuiz2_Text.Get("login.subtitle"))</p>
 
     @Html.Partial("_FTQuiz2_Notices")
 
@@ -50,14 +50,14 @@
             @Html.ValidationMessageFor(m => m.Password, "", new { @class = "form-error" })
         </div>
 
-        <p class="login-forgot">Forgot your password ? <a href="#" onclick="return false;" title="Not available in this project">Reset password</a></p>
+        <p class="login-forgot">@(FTQuiz2_Text.Get("login.forgot")) <a href="#" onclick="return false;" title="Not available in this project">@(FTQuiz2_Text.Get("login.reset"))</a></p>
 
-        <button type="submit" class="pill-btn pill-btn-primary auth-submit">Sign In</button>
+        <button type="submit" class="pill-btn pill-btn-primary auth-submit">@(FTQuiz2_Text.Get("login.button"))</button>
     }
 
     <p class="auth-foot">
-        Don't have an account ?<br />
-        <a href="~/FTQuiz2_Signup">Sign Up</a>
+        @(FTQuiz2_Text.Get("login.noAccount"))<br />
+        <a href="~/FTQuiz2_Signup">@(FTQuiz2_Text.Get("signup.title"))</a>
     </p>
 </div>
 

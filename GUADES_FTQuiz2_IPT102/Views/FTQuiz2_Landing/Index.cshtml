@@ -3,7 +3,7 @@
     // the database is set up. Styles: FTQuiz2_Content/FTQuiz2_Landing.css (everything scoped to body.mm-landing).
     Layout = null;
 
-    string fullTitle = "Welcome | Mogu Mogu";
+    string fullTitle = FTQuiz2_Text.Get("welcome.tabTitle");
     string brandIcon = GUADES_FTQuiz2_IPT102.FTQuiz2_Helpers.FTQuiz2_ImagePath.Resolve("FTQuiz2_Media/Brand/mogu-mogu-favicon.ico");
     if (brandIcon.Length == 0) { brandIcon = Url.Content("~/favicon.ico"); }
     string whiteLogo = GUADES_FTQuiz2_IPT102.FTQuiz2_Helpers.FTQuiz2_BrandImages.Url("logo-white");
@@ -12,7 +12,8 @@
     string loginUrl = Url.Content("~/FTQuiz2_Login") + "?entry=landing";
     string signupUrl = Url.Content("~/FTQuiz2_Signup");
 
-    string[] words = { "You", "gotta", "chew!" };
+    string headline = FTQuiz2_Text.Get("welcome.headline");
+    string[] words = headline.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
     int letter = 0;
 }
 <!DOCTYPE html>
@@ -23,7 +24,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#151f6d" />
-    <meta name="description" content="Mogu Mogu: nata de coco fruit drinks, bottled in Manila. Log in or sign up to explore the range." />
+    <meta name="description" content="@(FTQuiz2_Text.Get("welcome.metaDescription"))" />
     <link rel="preload" href="@Url.Content("~/FTQuiz2_Media/Fonts/mogu-display.woff2")" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="@Url.Content("~/FTQuiz2_Media/Fonts/jost-variable.woff2")" as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/x-icon" href="@brandIcon" />
@@ -53,10 +54,10 @@
     <div class="ld-page">
 
         <header class="ld-top">
-            <a class="ld-logo" href="@Url.Content("~/")" aria-label="Mogu Mogu">
+            <a class="ld-logo" href="@Url.Content("~/")" aria-label="@FTQuiz2_Text.Brand">
                 @if (whiteLogo.Length > 0)
                 {
-                    <img src="@whiteLogo" alt="Mogu Mogu" />
+                    <img src="@whiteLogo" alt="@FTQuiz2_Text.Brand" />
                 }
                 else
                 {
@@ -64,37 +65,36 @@
                 }
             </a>
             <nav class="ld-top__actions" aria-label="Account">
-                <a class="ld-link" href="@loginUrl">Log in</a>
-                <a class="ld-btn ld-btn--small" href="@signupUrl">Sign up</a>
+                <a class="ld-link" href="@loginUrl">@(FTQuiz2_Text.Get("button.login"))</a>
+                <a class="ld-btn ld-btn--small" href="@signupUrl">@(FTQuiz2_Text.Get("button.signup"))</a>
             </nav>
         </header>
 
         <main class="ld-hero">
 
             <section class="ld-copy">
-                <p class="ld-eyebrow">Nata de coco fruit drinks</p>
+                <p class="ld-eyebrow">@(FTQuiz2_Text.Get("welcome.eyebrow"))</p>
 
-                <h1 class="ld-title" aria-label="You gotta chew!">
+                <h1 class="ld-title" aria-label="@headline">
                     @foreach (string word in words)
                     {
-                        <span class="@(word == "chew!" ? "ld-word ld-word--accent" : "ld-word")" aria-hidden="true">@foreach (char c in word){<span class="ld-char" style="--i:@(letter++)">@c</span>}</span>
+                        <span class="@(word == words[words.Length - 1] ? "ld-word ld-word--accent" : "ld-word")" aria-hidden="true">@foreach (char c in word){<span class="ld-char" style="--i:@(letter++)">@c</span>}</span>
                     }
                 </h1>
 
                 <p class="ld-lead">
-                    Real nata de coco, bottled in Manila. Every sip is full of fruity flavour and chewy goodness.
-                    Log in to explore the full range, or create a free account to join in.
+                    @(FTQuiz2_Text.Get("welcome.lead"))
                 </p>
 
                 <div class="ld-actions">
-                    <a class="ld-btn ld-btn--primary" href="@loginUrl">Log in</a>
-                    <a class="ld-btn ld-btn--ghost" href="@signupUrl">Create an account</a>
+                    <a class="ld-btn ld-btn--primary" href="@loginUrl">@(FTQuiz2_Text.Get("button.login"))</a>
+                    <a class="ld-btn ld-btn--ghost" href="@signupUrl">@(FTQuiz2_Text.Get("welcome.createButton"))</a>
                 </div>
 
                 <ul class="ld-points">
-                    <li>Real nata de coco</li>
-                    <li>Six fruity flavours</li>
-                    <li>Chewy in every sip</li>
+                    <li>@(FTQuiz2_Text.Get("home.hero.fact1"))</li>
+                    <li>@(FTQuiz2_Text.Get("home.hero.fact2"))</li>
+                    <li>@(FTQuiz2_Text.Get("about.who.chip3"))</li>
                 </ul>
             </section>
 
@@ -107,13 +107,13 @@
                 <img class="ld-bottle ld-bottle--left"  src="@Url.Content("~/FTQuiz2_Media/Chew/chew-melon.png")"  alt="" />
                 <img class="ld-bottle ld-bottle--right" src="@Url.Content("~/FTQuiz2_Media/Chew/chew-lychee.png")" alt="" />
                 <img class="ld-bottle ld-bottle--main"  src="@Url.Content("~/FTQuiz2_Media/Chew/chew-mango.png")"  alt="" />
-                <span class="ld-sticker"><span>Chewy in<br />every sip</span></span>
+                <span class="ld-sticker"><span>@(FTQuiz2_Text.Lines("welcome.sticker"))</span></span>
             </section>
 
         </main>
 
         <footer class="ld-foot">
-            <p>&copy; @DateTime.Now.Year MOGUMOGU. Academic project; brand names and images belong to their respective owners.</p>
+            <p>&copy; @DateTime.Now.Year @(FTQuiz2_Text.Get("footer.copyright"))</p>
         </footer>
     </div>
 

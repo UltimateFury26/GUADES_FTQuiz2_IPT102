@@ -5,6 +5,7 @@
     bool adminSectionActive = Model.ActiveClass("FTQuiz2_ManageUsers") != string.Empty
         || Model.ActiveClass("FTQuiz2_ManageContent") != string.Empty
         || Model.ActiveClass("FTQuiz2_ManageProducts") != string.Empty
+        || Model.ActiveClass("FTQuiz2_ManageText") != string.Empty
         || Model.ActiveClass("FTQuiz2_ManagePosts") != string.Empty
         || Model.ActiveClass("FTQuiz2_Reports") != string.Empty;
 }
@@ -18,10 +19,10 @@
         </a>
 
         <nav class="mm-nav" id="mmNav" aria-label="Primary">
-            <a class="@("mm-nav__link" + Model.HomeActiveClass())" aria-current="@current(Model.HomeActiveClass())" href="@Url.Content("~/Home")">Home</a>
-            <a class="@("mm-nav__link" + Model.ActiveClass("Home", "About"))" aria-current="@current(Model.ActiveClass("Home", "About"))" href="@Url.Action("About", "Home")">Our Story</a>
-            <a class="@("mm-nav__link" + Model.ActiveClass("FTQuiz2_Products"))" aria-current="@current(Model.ActiveClass("FTQuiz2_Products"))" href="@Url.Action("Index", "FTQuiz2_Products")">Products</a>
-            <a class="@("mm-nav__link" + Model.ActiveClass("Home", "AboutUs"))" aria-current="@current(Model.ActiveClass("Home", "AboutUs"))" href="@Url.Action("AboutUs", "Home")">About Us</a>
+            <a class="@("mm-nav__link" + Model.HomeActiveClass())" aria-current="@current(Model.HomeActiveClass())" href="@Url.Content("~/Home")">@(FTQuiz2_Text.Get("nav.home"))</a>
+            <a class="@("mm-nav__link" + Model.ActiveClass("Home", "About"))" aria-current="@current(Model.ActiveClass("Home", "About"))" href="@Url.Action("About", "Home")">@(FTQuiz2_Text.Get("nav.story"))</a>
+            <a class="@("mm-nav__link" + Model.ActiveClass("FTQuiz2_Products"))" aria-current="@current(Model.ActiveClass("FTQuiz2_Products"))" href="@Url.Action("Index", "FTQuiz2_Products")">@(FTQuiz2_Text.Get("nav.products"))</a>
+            <a class="@("mm-nav__link" + Model.ActiveClass("Home", "AboutUs"))" aria-current="@current(Model.ActiveClass("Home", "AboutUs"))" href="@Url.Action("AboutUs", "Home")">@(FTQuiz2_Text.Get("nav.about"))</a>
 
             @if (Model.IsAdmin)
             {
@@ -33,6 +34,7 @@
                     <div class="mm-menu__panel">
                         <a class="@("mm-menu__item" + Model.ActiveClass("FTQuiz2_ManageUsers"))" aria-current="@current(Model.ActiveClass("FTQuiz2_ManageUsers"))" href="@Url.Content("~/FTQuiz2_Admin/FTQuiz2_ManageUsers")">Users</a>
                         <a class="@("mm-menu__item" + Model.ActiveClass("FTQuiz2_ManageContent"))" aria-current="@current(Model.ActiveClass("FTQuiz2_ManageContent"))" href="@Url.Content("~/FTQuiz2_Admin/FTQuiz2_ManageContent")">Content</a>
+                        <a class="@("mm-menu__item" + Model.ActiveClass("FTQuiz2_ManageText"))" aria-current="@current(Model.ActiveClass("FTQuiz2_ManageText"))" href="@Url.Content("~/FTQuiz2_Admin/FTQuiz2_ManageText")">Site Text</a>
                         <a class="@("mm-menu__item" + Model.ActiveClass("FTQuiz2_ManageProducts"))" aria-current="@current(Model.ActiveClass("FTQuiz2_ManageProducts"))" href="@Url.Content("~/FTQuiz2_Admin/FTQuiz2_ManageProducts")">Products</a>
                         <a class="@("mm-menu__item" + Model.ActiveClass("FTQuiz2_ManagePosts"))" aria-current="@current(Model.ActiveClass("FTQuiz2_ManagePosts"))" href="@Url.Content("~/FTQuiz2_Admin/FTQuiz2_ManagePosts")">Posts</a>
                         <a class="@("mm-menu__item" + Model.ActiveClass("FTQuiz2_Reports"))" aria-current="@current(Model.ActiveClass("FTQuiz2_Reports"))" href="@Url.Content("~/FTQuiz2_Admin/FTQuiz2_Reports")">Reports</a>

@@ -5,11 +5,11 @@
 
 <div class="mm-notfound">
     <span class="mm-notfound__mark" aria-hidden="true">?</span>
-    <h1 class="mm-page-head__title">Product not found</h1>
-    <p class="mm-page-head__lead">That product doesn&rsquo;t exist or isn&rsquo;t available right now.</p>
+    <h1 class="mm-page-head__title">@(FTQuiz2_Text.Get("notfound.title"))</h1>
+    <p class="mm-page-head__lead">@(FTQuiz2_Text.Get("notfound.text"))</p>
 
     <div class="mm-actions">
-        <a class="pill-btn pill-btn-primary" href="@Url.Action("Index", "FTQuiz2_Products")">See all products</a>
-        <a class="pill-btn pill-btn-secondary" href="@Url.Content("~/Home")">Back to home</a>
+        <a class="pill-btn pill-btn-primary" href="@Url.Action("Index", "FTQuiz2_Products")">@(FTQuiz2_Text.Get("notfound.all"))</a>
+        <a class="pill-btn pill-btn-secondary" href="@Url.Content("~/Home")">@(FTQuiz2_Text.Get("notfound.home"))</a>
     </div>
 </div>

@@ -1,0 +1,44 @@
+﻿@{
+    ViewBag.Title = "Site Text";
+    ViewBag.FTQuiz2_HideTicker = true;
+    string group = ViewBag.Group;
+}
+
+@Html.Partial("_FTQuiz2_AdminNav")
+
+<div class="admin-head">
+    <div>
+        <h1 class="admin-title">Site Text</h1>
+        <p class="admin-sub">Edit the wording on the public pages. Leave a box blank to restore the original.</p>
+    </div>
+</div>
+
+<nav class="mc-tabs" aria-label="Page sections">
+    @foreach (string name in ViewBag.Groups)
+    {
+        <a class="mc-tab@(name == group ? " active" : "")" href="@Url.Action("Index", "FTQuiz2_ManageText", new { group = name })">
+            <span><strong>@name</strong></span>
+        </a>
+    }
+</nav>
+
+@using (Html.BeginForm("Save", "FTQuiz2_ManageText", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="group" value="@group" />
+    int n = 0;
+    foreach (string[] item in FTQuiz2_SiteTextCatalog.Items.Where(i => i[1] == group))
+    {
+        n++;
+        <div class="form-field">
+            <label class="form-label" for="text@(n)">@n. @item[2]</label>
+            <input type="hidden" name="keys" value="@item[0]" />
+            <textarea class="form-input" id="text@(n)" name="values" rows="2" maxlength="1000">@FTQuiz2_Text.Get(item[0])</textarea>
+        </div>
+    }
+    <button type="submit" class="pill-btn pill-btn-primary">Save changes</button>
+}
+
+@section FTQuiz2_Head {
+    <link rel="stylesheet" href="@Url.Content("~/FTQuiz2_Content/FTQuiz2_ContentPages.css")" />
+}

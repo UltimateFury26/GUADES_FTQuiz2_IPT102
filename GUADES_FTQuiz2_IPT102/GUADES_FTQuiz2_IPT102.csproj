@@ -124,6 +124,12 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Controllers\FTQuiz2_Admin\FTQuiz2_ManageTextController.cs" />
+    <Compile Include="FTQuiz2_Models\FTQuiz2_SiteText.cs" />
+    <Compile Include="FTQuiz2_Data\FTQuiz2_SiteTextRepository.cs" />
+    <Compile Include="FTQuiz2_Data\FTQuiz2_Configurations\FTQuiz2_SiteTextConfiguration.cs" />
+    <Compile Include="FTQuiz2_Helpers\FTQuiz2_Text.cs" />
+    <Compile Include="FTQuiz2_Helpers\FTQuiz2_SiteTextCatalog.cs" />
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
@@ -202,6 +208,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="favicon.ico" />
+    <Content Include="Views\FTQuiz2_ManageText\Index.cshtml" />
     <Content Include="FTQuiz2_Content\FTQuiz2_MoguMogu.css" />
     <Content Include="FTQuiz2_Scripts\FTQuiz2_MoguMogu.js" />
     <Content Include="FTQuiz2_Content\FTQuiz2_MoguRefresh.css" />

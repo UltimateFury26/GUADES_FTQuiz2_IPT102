@@ -4,7 +4,7 @@
     // Hovering (or tapping on touch screens) a card turns it into the flavor's colour, lifts the bottle and
     // slides up a wavy panel with the flavor name, description and a button. The colour comes from the
     // product's BackgroundColor (Admin > Products); every card still links to this project's own details page.
-    ViewBag.Title = "Mogu Mogu Flavors";
+    ViewBag.Title = FTQuiz2_Text.Get("products.heading");
 }
 
 <div class="mm-flavors-page mm-pg-page" data-mg-product-grid>
@@ -25,16 +25,16 @@
         <span class="mm-pbanner__ring mm-pbanner__ring--b" aria-hidden="true"></span>
         <div class="mm-pbanner__head">
             <div class="mm-pbanner__intro">
-                <p class="mm-pbanner__eyebrow">Our products</p>
-                <h2 class="mm-pbanner__title" id="pbannerTitle">Discover<br />your taste</h2>
+                <p class="mm-pbanner__eyebrow">@(FTQuiz2_Text.Get("products.banner.eyebrow"))</p>
+                <h2 class="mm-pbanner__title" id="pbannerTitle">@(FTQuiz2_Text.Lines("products.banner.title"))</h2>
             </div>
             <div class="mm-pbanner__aside">
-                <p class="mm-pbanner__pick">Pick your flavor</p>
-                <p class="mm-pbanner__sub">Fruity juice, chewy nata de coco, one bottle at a time. Scroll down and tap a flavor to see it up close.</p>
+                <p class="mm-pbanner__pick">@(FTQuiz2_Text.Get("products.banner.pick"))</p>
+                <p class="mm-pbanner__sub">@(FTQuiz2_Text.Get("products.banner.text"))</p>
                 <ul class="mm-pbanner__chips">
-                    <li><strong>@flavorCount</strong><span>@(flavorCount == 1 ? "flavor" : "flavors")</span></li>
-                    <li><strong>320/500</strong><span>mL bottles</span></li>
-                    <li><strong>100%</strong><span>chewy fun</span></li>
+                    <li><strong>@flavorCount</strong><span>@(flavorCount == 1 ? FTQuiz2_Text.Get("products.chip.flavor") : FTQuiz2_Text.Get("products.chip.flavors"))</span></li>
+                    <li><strong>@(FTQuiz2_Text.Get("products.chip.sizes"))</strong><span>@(FTQuiz2_Text.Get("products.chip.sizesLabel"))</span></li>
+                    <li><strong>@(FTQuiz2_Text.Get("products.chip.fun"))</strong><span>@(FTQuiz2_Text.Get("products.chip.funLabel"))</span></li>
                 </ul>
             </div>
         </div>
@@ -56,15 +56,15 @@
 
     <header class="mm-flavors-heading">
         <div class="mm-flavors-heading__main">
-            <p class="mm-flavors-heading__eyebrow">Find your favourite</p>
-            <h1 class="mm-flavors-heading__title">Mogu Mogu Flavors</h1>
+            <p class="mm-flavors-heading__eyebrow">@(FTQuiz2_Text.Get("products.eyebrow"))</p>
+            <h1 class="mm-flavors-heading__title">@(FTQuiz2_Text.Get("products.heading"))</h1>
         </div>
-        <p class="mm-flavors-heading__lead">Real fruit flavour, chewy nata de coco, and a little something to make every sip more fun. Hover or tap a bottle to see what makes it special.</p>
+        <p class="mm-flavors-heading__lead">@(FTQuiz2_Text.Get("products.lead"))</p>
     </header>
 
     @if (Model.Products.Count == 0)
     {
-        <p class="mm-empty">Our products are being updated. Please check back soon.</p>
+        <p class="mm-empty">@(FTQuiz2_Text.Get("products.empty"))</p>
     }
     else
     {
@@ -110,7 +110,7 @@
                             {
                                 <p class="mm-pcard__desc">@product.ShortDescription</p>
                             }
-                            <a class="mm-pcard__btn" href="@detailsUrl">Discover now</a>
+                            <a class="mm-pcard__btn" href="@detailsUrl">@(FTQuiz2_Text.Get("products.card.button"))</a>
                         </div>
                     </div>
                 </li>

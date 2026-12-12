@@ -10,7 +10,7 @@
 }
 
 <div class="auth-page auth-page--signup">
-    <h1 class="auth-title">Sign Up</h1>
+    <h1 class="auth-title">@(FTQuiz2_Text.Get("signup.title"))</h1>
 
     @Html.Partial("_FTQuiz2_Notices")
 
@@ -18,7 +18,7 @@
     {
         @Html.AntiForgeryToken()
 
-        <h2 class="signup-section">Account Info</h2>
+        <h2 class="signup-section">@(FTQuiz2_Text.Get("signup.accountHeading"))</h2>
 
         <div class="form-field">
             <label class="form-label sr-only" for="Username">Username</label>
@@ -34,7 +34,7 @@
             @Html.ValidationMessageFor(m => m.Username, "", new { @class = "form-error" })
         </div>
 
-        <h2 class="signup-section">Contact Info</h2>
+        <h2 class="signup-section">@(FTQuiz2_Text.Get("signup.contactHeading"))</h2>
 
         <div class="form-field">
             <label class="form-label sr-only" for="Phone">Phone number</label>
@@ -120,12 +120,12 @@
             @Html.ValidationMessageFor(m => m.ConfirmPassword, "", new { @class = "form-error" })
         </div>
 
-        <button type="submit" class="pill-btn pill-btn-primary auth-submit">Sign Up</button>
+        <button type="submit" class="pill-btn pill-btn-primary auth-submit">@(FTQuiz2_Text.Get("signup.title"))</button>
     }
 
     <p class="auth-foot">
-        Already have an account ?<br />
-        <a href="~/FTQuiz2_Login">Sign In</a>
+        @(FTQuiz2_Text.Get("signup.haveAccount"))<br />
+        <a href="~/FTQuiz2_Login">@(FTQuiz2_Text.Get("login.button"))</a>
     </p>
 </div>
 
