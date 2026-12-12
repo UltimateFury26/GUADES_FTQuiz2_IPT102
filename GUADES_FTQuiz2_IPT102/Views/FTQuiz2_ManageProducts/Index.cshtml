@@ -1,4 +1,4 @@
-@model GUADES_FTQuiz2_IPT102.FTQuiz2_ViewModels.FTQuiz2_ManageProductsViewModel
+﻿@model GUADES_FTQuiz2_IPT102.FTQuiz2_ViewModels.FTQuiz2_ManageProductsViewModel
 @using GUADES_FTQuiz2_IPT102.FTQuiz2_ViewModels
 @{
     // Manage Products: the whole product catalogue (published and unpublished). The list is in display
@@ -12,15 +12,21 @@
 @Html.Partial("_FTQuiz2_AdminNav")
 
 <div class="admin-head manage-products-head">
+    <img class="mc-bottle mc-bottle-a" src="@Url.Content("~/FTQuiz2_Media/Story/grape.png")" alt="" />
+    <img class="mc-bottle mc-bottle-b" src="@Url.Content("~/FTQuiz2_Media/Story/strawberry.png")" alt="" />
     <div>
         <h1 class="admin-title">Manage Products</h1>
         <p class="admin-sub">The Mogu Mogu product catalogue. Only published products appear on Home and the Products page; drafts stay hidden.</p>
     </div>
     <div class="admin-head-actions">
-        <span class="admin-count">@Model.CountText</span>
         @if (!Model.ShowForm)
         {
+            <span class="admin-count">@Model.CountText</span>
             <a class="pill-btn pill-btn-primary" href="@addUrl">Add product</a>
+        }
+        else
+        {
+            <a class="pill-btn pill-btn-primary" href="@listUrl">Back to products</a>
         }
     </div>
 </div>
@@ -32,220 +38,182 @@
 
 @if (Model.ShowForm)
 {
-    <!-- ADD / EDIT FORM -->
     using (Html.BeginForm("Save", "FTQuiz2_ManageProducts", FormMethod.Post,
-        new { @class = "editor-card editor-form", enctype = "multipart/form-data" }))
+        new { @class = "mc-panel", enctype = "multipart/form-data", data_mc_form = "" }))
     {
         @Html.AntiForgeryToken()
         @Html.HiddenFor(m => m.ProductId)
-        <h2>@Model.FormTitle</h2>
+        <header class="mc-head"><h2>@Model.FormTitle</h2><p>The preview updates as you type. Nothing changes on the site until you save.</p></header>
 
-        <div class="form-row">
-            <div class="form-field">
+        <div class="mc-layout">
+            <div class="mc-main">
+                <section class="mc-group">
+                    <h3>Details</h3>
+                    <div class="mc-two">
+                        <div class="form-field">
                 <label class="form-label" for="ProductName">Product name</label>
                 @Html.TextBoxFor(m => m.ProductName, new { @class = "form-input", maxlength = 100 })
                 @Html.ValidationMessageFor(m => m.ProductName, "", new { @class = "form-error" })
             </div>
-
-            <div class="form-field">
+                        <div class="form-field">
                 <label class="form-label" for="Flavor">Flavor / variant (optional)</label>
                 @Html.TextBoxFor(m => m.Flavor, new { @class = "form-input", maxlength = 50 })
                 @Html.ValidationMessageFor(m => m.Flavor, "", new { @class = "form-error" })
             </div>
-        </div>
-
-        <div class="form-field">
-            <label class="form-label" for="ShortDescription">Short description (optional)</label>
-            @Html.TextBoxFor(m => m.ShortDescription, new { @class = "form-input", maxlength = 250 })
-            @Html.ValidationMessageFor(m => m.ShortDescription, "", new { @class = "form-error" })
-            <p class="form-hint">One line shown on the product card. Up to 250 characters.</p>
-        </div>
-
-        <div class="form-field">
-            <label class="form-label" for="FullDescription">Full description (optional)</label>
-            @Html.TextAreaFor(m => m.FullDescription, 6, 20, new { @class = "form-input form-textarea", maxlength = 4000 })
-            @Html.ValidationMessageFor(m => m.FullDescription, "", new { @class = "form-error" })
-            <p class="form-hint">Shown on the product details page. Up to 4000 characters. Only add facts you have verified.</p>
-        </div>
-
-        <div class="form-field">
-            <span class="form-label">Product image (optional)</span>
-            <div class="avatar-edit">
-                @if (!string.IsNullOrEmpty(Model.CurrentPhotoUrl))
-                {
-                    <div><img class="photo-preview thumb-product-preview" src="@Model.CurrentPhotoUrl" alt="Current product image" /></div>
-                }
-                <div class="avatar-controls">
-                    <input type="file" name="image" class="form-file" accept=".jpg,.jpeg,.png,.gif" />
-                    <p class="form-hint">@Model.ImageHint</p>
-                </div>
-            </div>
-        </div>
-
-        <fieldset class="form-field gallery-fieldset">
-            <legend class="form-label">Product page pictures</legend>
-            <p class="form-hint gallery-fieldset__intro">The extra pictures on this product&rsquo;s details page. Each one is optional, JPG, PNG or GIF, up to 5 MB. @(Model.IsEdit ? "Leave a field empty to keep its current picture." : string.Empty)</p>
-            <div class="gallery-slots">
-                @foreach (var slot in Model.GallerySlots)
-                {
-                    <div class="gallery-slot @slot.CssClass">
-                        <span class="gallery-slot__title">@slot.Title</span>
-                        <div class="gallery-slot__preview">
-                            @if (!string.IsNullOrEmpty(slot.CurrentUrl))
-                            {
-                                <img src="@slot.CurrentUrl" alt="Current picture" />
-                            }
-                            else
-                            {
-                                <span class="gallery-slot__empty">@(slot.HasStored ? "File missing" : "Not set")</span>
-                            }
-                        </div>
-                        <input type="file" name="@slot.FileName" class="form-file" accept=".jpg,.jpeg,.png,.gif" aria-label="@slot.Title" />
-                        @if (Model.IsEdit && slot.HasStored)
-                        {
-                            <span class="form-check gallery-slot__remove">
-                                <input type="checkbox" id="@slot.RemoveName" name="@slot.RemoveName" value="true" checked="@(slot.RemoveChecked ? "checked" : null)" />
-                                <label for="@slot.RemoveName">Remove this picture</label>
-                            </span>
-                        }
-                        <p class="form-hint">@slot.Hint</p>
                     </div>
-                }
+                    <div class="form-field">
+                <label class="form-label" for="ShortDescription">Short description (optional)</label>
+                @Html.TextBoxFor(m => m.ShortDescription, new { @class = "form-input", maxlength = 250 })
+                @Html.ValidationMessageFor(m => m.ShortDescription, "", new { @class = "form-error" })
+                <p class="form-hint">One line shown on the product card.</p>
             </div>
-        </fieldset>
-
-        <div class="form-field">
-            <span class="form-label">Slide background color</span>
-            <div class="color-field" data-color-field>
-                <input type="color" id="BackgroundColor" name="BackgroundColor" class="color-field__picker"
-                       value="@Model.PickerColor" disabled="@(Model.UseDefaultBackground ? "disabled" : null)"
-                       aria-label="Slide background color" data-color-picker />
-                <code class="color-field__hex" data-color-hex>@(Model.UseDefaultBackground ? "Automatic" : Model.PickerColor)</code>
-                <span class="form-check color-field__auto">
-                    @Html.CheckBoxFor(m => m.UseDefaultBackground, new { data_color_auto = "1" })
-                    <label for="UseDefaultBackground">Use automatic color</label>
-                </span>
+                    <div class="form-field">
+                <label class="form-label" for="FullDescription">Full description (optional)</label>
+                @Html.TextAreaFor(m => m.FullDescription, 6, 20, new { @class = "form-input form-textarea", maxlength = 4000 })
+                @Html.ValidationMessageFor(m => m.FullDescription, "", new { @class = "form-error" })
+                <p class="form-hint">Shown on the product details page. Only add facts you have verified.</p>
             </div>
-            @Html.ValidationMessageFor(m => m.BackgroundColor, "", new { @class = "form-error" })
-            <p class="form-hint">Sets the background behind this drink on the Products page carousel, so it can match the bottle. Light, soft colors work best. Automatic uses the site&rsquo;s default pastel rotation.</p>
+                </section>
+
+                <section class="mc-group">
+                    <h3>Pictures</h3>
+                    <p class="form-hint">All optional. JPG, PNG or GIF, up to 5 MB each and 10 MB per save.</p>
+                    <div class="mc-pics">
+                        <div class="mc-pic" data-mc-drop>
+                            <h4>Product image</h4>
+                            <div class="mc-frame">
+                                <img src="@Model.CurrentPhotoUrl" alt="Product image" data-mc-img="image" @(string.IsNullOrEmpty(Model.CurrentPhotoUrl) ? "hidden" : "") />
+                                @if (string.IsNullOrEmpty(Model.CurrentPhotoUrl)) { <span data-mc-empty>Not set</span> }
+                                <span class="mc-chip" data-mc-state>Main</span>
+                            </div>
+                            <label class="mc-drop" for="image"><strong data-mc-name>Drop or browse</strong></label>
+                            <input id="image" type="file" name="image" class="mc-file" accept=".jpg,.jpeg,.png,.gif" />
+                            <p class="form-hint">@Model.ImageHint</p>
+                        </div>
+                        @foreach (var slot in Model.GallerySlots)
+                        {
+                            bool missing = slot.HasStored && string.IsNullOrEmpty(slot.CurrentUrl);
+                            <div class="mc-pic @(slot.FileName == "wideImage" ? "mc-pic-wide" : "")" data-mc-drop>
+                                <h4>@slot.Title.Replace(" (optional)", "")</h4>
+                                <div class="mc-frame">
+                                    <img src="@slot.CurrentUrl" alt="@slot.Title" data-mc-img="@slot.FileName" @(string.IsNullOrEmpty(slot.CurrentUrl) ? "hidden" : "") />
+                                    @if (string.IsNullOrEmpty(slot.CurrentUrl)) { <span data-mc-empty>@(missing ? "File missing" : "Not set")</span> }
+                                    <span class="mc-chip" data-mc-state>Optional</span>
+                                </div>
+                                <label class="mc-drop" for="@slot.FileName"><strong data-mc-name>Drop or browse</strong></label>
+                                <input id="@slot.FileName" type="file" name="@slot.FileName" class="mc-file" accept=".jpg,.jpeg,.png,.gif" />
+                                @if (Model.IsEdit && slot.HasStored)
+                                {
+                                    <label class="mc-reset"><input type="checkbox" name="@slot.RemoveName" value="true" checked="@(slot.RemoveChecked ? "checked" : null)" /> Remove this picture</label>
+                                }
+                                <p class="form-hint">@slot.Hint</p>
+                            </div>
+                        }
+                    </div>
+                </section>
+            </div>
+
+            <aside class="mc-side">
+                <div class="mc-preview mc-product">
+                    <div class="mc-stage" data-stage style="background-color:@(Model.UseDefaultBackground ? FTQuiz2_ManageProductsViewModel.DefaultPickerColor : Model.PickerColor)">
+                        <img src="@Model.CurrentPhotoUrl" alt="Preview" data-mc-mirror="image" @(string.IsNullOrEmpty(Model.CurrentPhotoUrl) ? "hidden" : "") />
+                    </div>
+                    <h4 data-mc-bind="ProductName" data-empty="Product name">@Model.ProductName</h4>
+                    <p class="mc-role" data-mc-bind="Flavor" data-empty="Flavor">@Model.Flavor</p>
+                    <p class="mc-clamp" data-mc-bind="ShortDescription" data-empty="Short description">@Model.ShortDescription</p>
+                    <span class="mc-chip" data-publish-chip>@Model.StatusText(Model.IsPublished)</span>
+                </div>
+
+                <div class="mc-group mc-settings">
+                    <span class="form-label">Slide background color</span>
+                    <div class="color-field" data-color-field>
+                        <input type="color" id="BackgroundColor" name="BackgroundColor" class="color-field__picker"
+                               value="@Model.PickerColor" disabled="@(Model.UseDefaultBackground ? "disabled" : null)"
+                               aria-label="Slide background color" data-color-picker />
+                        <code class="color-field__hex" data-color-hex>@(Model.UseDefaultBackground ? "Automatic" : Model.PickerColor)</code>
+                        <span class="form-check color-field__auto">
+                            @Html.CheckBoxFor(m => m.UseDefaultBackground, new { data_color_auto = "1" })
+                            <label for="UseDefaultBackground">Automatic</label>
+                        </span>
+                    </div>
+                    @Html.ValidationMessageFor(m => m.BackgroundColor, "", new { @class = "form-error" })
+                    <div class="form-field">
+                <label class="form-label" for="SortOrder">Display order (optional)</label>
+                @Html.TextBoxFor(m => m.SortOrder, new { @class = "form-input", maxlength = 4, inputmode = "numeric" })
+                @Html.ValidationMessageFor(m => m.SortOrder, "", new { @class = "form-error" })
+                <p class="form-hint">Lower numbers come first.</p>
+            </div>
+                    <span class="form-check">
+                        @Html.CheckBoxFor(m => m.IsPublished)
+                        <label for="IsPublished">Publish (visible to users)</label>
+                    </span>
+                </div>
+            </aside>
         </div>
 
-        <div class="form-field form-field-narrow">
-            <label class="form-label" for="SortOrder">Display order (optional)</label>
-            @Html.TextBoxFor(m => m.SortOrder, new { @class = "form-input", maxlength = 4, inputmode = "numeric" })
-            @Html.ValidationMessageFor(m => m.SortOrder, "", new { @class = "form-error" })
-            <p class="form-hint">Lower numbers come first. Empty puts a new product last, or keeps the current position when editing. You can also use the arrows in the list.</p>
-        </div>
-
-        <div class="form-field">
-            <span class="form-check">
-                @Html.CheckBoxFor(m => m.IsPublished)
-                <label for="IsPublished">Publish (visible to users)</label>
-            </span>
-            <p class="form-hint">Leave unchecked to save as a draft. You can publish it later from the list.</p>
-        </div>
-
-        <div class="editor-actions">
-            <button type="submit" class="pill-btn pill-btn-primary">Save product</button>
+        <div class="mc-savebar">
+            <p class="mc-status" data-mc-status aria-live="polite">No changes yet</p>
+            <button type="reset" class="pill-btn pill-btn-secondary">Undo changes</button>
             <a class="pill-btn pill-btn-secondary" href="@listUrl">Cancel</a>
+            <button type="submit" class="pill-btn pill-btn-primary">Save product</button>
         </div>
     }
 }
 else if (anyProducts)
 {
-    <!-- PRODUCT CATALOGUE -->
-    <section class="manage-products-list" aria-labelledby="manage-products-list-title">
-        <div class="manage-products-list-head">
-            <div>
-                <h2 id="manage-products-list-title">Product inventory</h2>
-                <p>Review product details, publication status, and the order shown to visitors.</p>
-            </div>
-            <span class="manage-products-total">@Model.Products.Count @(Model.Products.Count == 1 ? "item" : "items")</span>
+    <section class="mc-panel" aria-labelledby="products-title">
+        <div class="mc-head mc-head-row">
+            <div><h2 id="products-title">Product inventory</h2><p>Cards are in the order visitors see them. Use the arrows to reorder.</p></div>
+            <span class="manage-products-total" data-product-count aria-live="polite">@Model.Products.Count @(Model.Products.Count == 1 ? "item" : "items")</span>
         </div>
 
-        <div class="manage-products-table-shell">
-            <div class="table-scroll">
-                <table class="data-table manage-products-table">
-                    <thead>
-                        <tr>
-                            <th scope="col">Image</th>
-                            <th scope="col">Product</th>
-                            <th scope="col">Variant</th>
-                            <th scope="col">Background</th>
-                            <th scope="col">Status</th>
-                            <th scope="col">Display order</th>
-                            <th scope="col">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @for (int i = 0; i < Model.Products.Count; i++)
+        <div class="mc-toolbar">
+            <label class="mc-search">Search products
+                <input type="search" class="form-input" placeholder="Name or flavor" data-product-search />
+            </label>
+            <div class="mc-filters" role="group" aria-label="Filter by status">
+                <button type="button" class="row-btn" data-product-filter="" aria-pressed="true">All</button>
+                <button type="button" class="row-btn" data-product-filter="published" aria-pressed="false">Published</button>
+                <button type="button" class="row-btn" data-product-filter="draft" aria-pressed="false">Drafts</button>
+            </div>
+        </div>
+
+        <div class="mc-cards">
+            @for (int i = 0; i < Model.Products.Count; i++)
+            {
+                var product = Model.Products[i];
+                bool isFirst = i == 0;
+                bool isLast = i == Model.Products.Count - 1;
+                string thumb = FTQuiz2_ContentFormat.ThumbUrl(product.ImagePath);
+                string rowColor = FTQuiz2_BusinessFormat.SafeColor(product.BackgroundColor);
+                var gallery = new[]
+                {
+                    new { Label = "500 ML", Path = product.Image500Path },
+                    new { Label = "Fruit", Path = product.FruitImagePath },
+                    new { Label = "Cold", Path = product.ColdImagePath },
+                    new { Label = "Wide", Path = product.WideImagePath }
+                };
+                <article class="mc-card mc-item" data-product-card
+                         data-name="@(product.ProductName + " " + product.Flavor)"
+                         data-status="@(product.IsPublished ? "published" : "draft")">
+                    <span class="mc-order" title="Display order">@product.SortOrder</span>
+                    <div class="mc-stage" style="background-color:@(rowColor.Length > 0 ? rowColor : FTQuiz2_ManageProductsViewModel.DefaultPickerColor)">
+                        @if (thumb.Length > 0) { <img src="@thumb" alt="@product.ProductName" loading="lazy" /> }
+                        else { <span>No image</span> }
+                    </div>
+                    <h3>@product.ProductName</h3>
+                    <p class="mc-role">@FTQuiz2_ContentFormat.OrDash(product.Flavor)</p>
+                    <span class="@Model.StatusBadgeClass(product.IsPublished)">@Model.StatusText(product.IsPublished)</span>
+                    <p class="mc-bio">@FTQuiz2_ContentFormat.Preview(product.ShortDescription, 80)</p>
+                    <ul class="mc-tags" aria-label="Product page pictures">
+                        @foreach (var g in gallery)
                         {
-                            var product = Model.Products[i];
-                            bool isFirst = i == 0;
-                            bool isLast = i == Model.Products.Count - 1;
-                            string thumb = FTQuiz2_ContentFormat.ThumbUrl(product.ImagePath);
-                            <tr class="manage-product-row">
-                                <td class="manage-product-image-cell" data-label="Image">
-                                    @if (thumb.Length == 0)
-                                    {
-                                        <span class="manage-product-thumb manage-product-thumb-empty" aria-label="No product image"><span aria-hidden="true"><svg data-mg-icon viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="2"/></svg></span></span>
-                                    }
-                                    else
-                                    {
-                                        <img class="manage-product-thumb" src="@thumb" alt="@product.ProductName" />
-                                    }
-                                </td>
-                                <td class="manage-product-name-cell" data-label="Product">
-                                    <div class="manage-product-copy">
-                                        <strong>@product.ProductName</strong>
-                                        <p>@FTQuiz2_ContentFormat.Preview(product.ShortDescription, 80)</p>
-                                        @{
-                                            var gallery = new[]
-                                            {
-                                                new { Label = "500 ML", Url = FTQuiz2_ContentFormat.ThumbUrl(product.Image500Path), Set = !string.IsNullOrWhiteSpace(product.Image500Path) },
-                                                new { Label = "Fruit", Url = FTQuiz2_ContentFormat.ThumbUrl(product.FruitImagePath), Set = !string.IsNullOrWhiteSpace(product.FruitImagePath) },
-                                                new { Label = "Cold", Url = FTQuiz2_ContentFormat.ThumbUrl(product.ColdImagePath), Set = !string.IsNullOrWhiteSpace(product.ColdImagePath) },
-                                                new { Label = "Wide", Url = FTQuiz2_ContentFormat.ThumbUrl(product.WideImagePath), Set = !string.IsNullOrWhiteSpace(product.WideImagePath) }
-                                            };
-                                        }
-                                        <ul class="manage-product-gallery" aria-label="Product page pictures">
-                                            @foreach (var g in gallery)
-                                            {
-                                                <li class="@(g.Url.Length > 0 ? "manage-product-gallery__item is-set" : "manage-product-gallery__item")"
-                                                    title="@(g.Url.Length > 0 ? g.Label + " picture is set" : (g.Set ? g.Label + " picture: file missing" : g.Label + " picture: not set"))">
-                                                    <span class="manage-product-gallery__thumb">
-                                                        @if (g.Url.Length > 0) { <img src="@g.Url" alt="@(g.Label + " picture")" loading="lazy" /> }
-                                                        else { <span aria-hidden="true">&ndash;</span> }
-                                                    </span>
-                                                    <span class="manage-product-gallery__label">@g.Label</span>
-                                                </li>
-                                            }
-                                        </ul>
-                                    </div>
-                                </td>
-                                <td class="manage-product-variant-cell" data-label="Variant">@FTQuiz2_ContentFormat.OrDash(product.Flavor)</td>
-                                <td class="manage-product-color-cell" data-label="Background">
-                                    @{ string rowColor = FTQuiz2_BusinessFormat.SafeColor(product.BackgroundColor); }
-                                    @if (rowColor.Length > 0)
-                                    {
-                                        <span class="color-chip"><span class="color-chip__swatch" style="background:@rowColor" aria-hidden="true"></span>@rowColor</span>
-                                    }
-                                    else
-                                    {
-                                        <span class="color-chip color-chip--auto">Automatic</span>
-                                    }
-                                </td>
-                                <td class="manage-product-status-cell" data-label="Status">
-                                    <span class="manage-product-status @Model.StatusBadgeClass(product.IsPublished)">
-                                        <span class="manage-product-status-dot" aria-hidden="true"></span>
-                                        @Model.StatusText(product.IsPublished)
-                                    </span>
-                                </td>
-                                <td class="manage-product-order-cell" data-label="Display order">
-                                    <div class="manage-product-order">
-                                        <span class="manage-product-order-number">@product.SortOrder</span>
-                                        <div class="manage-product-order-actions" aria-label="Change display order">
-                                            @using (Html.BeginForm("Move", "FTQuiz2_ManageProducts", FormMethod.Post, new { @class = "inline-form" }))
+                            bool set = FTQuiz2_ContentFormat.ThumbUrl(g.Path).Length > 0;
+                            <li class="@(set ? "set" : "")" title="@(g.Label + (set ? " picture is set" : " picture is not set"))">@(set ? "\u2713 " : "")@g.Label</li>
+                        }
+                    </ul>
+                    <div class="mc-actions mc-move">
+                        @using (Html.BeginForm("Move", "FTQuiz2_ManageProducts", FormMethod.Post, new { @class = "inline-form" }))
                                             {
                                                 @Html.AntiForgeryToken()
                                                 <input type="hidden" name="productId" value="@product.ProductId" />
@@ -259,12 +227,9 @@ else if (anyProducts)
                                                 <input type="hidden" name="direction" value="down" />
                                                 <button type="submit" class="row-btn manage-product-icon-btn" aria-label="@("Move " + product.ProductName + " down")" disabled="@(isLast ? "disabled" : null)"><svg data-mg-icon viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19L5 7h14z"/></svg></button>
                                             }
-                                        </div>
-                                    </div>
-                                </td>
-                                <td class="cell-actions manage-product-actions-cell" data-label="Actions">
-                                    <div class="manage-product-actions">
-                                        @using (Html.BeginForm("Index", "FTQuiz2_ManageProducts", FormMethod.Get, new { @class = "inline-form" }))
+                    </div>
+                    <div class="mc-actions">
+                        @using (Html.BeginForm("Index", "FTQuiz2_ManageProducts", FormMethod.Get, new { @class = "inline-form" }))
                                         {
                                             <input type="hidden" name="edit" value="@product.ProductId" />
                                             <button type="submit" class="row-btn manage-product-action-btn">Edit</button>
@@ -284,45 +249,81 @@ else if (anyProducts)
                                                     data-confirm="@("Delete " + product.ProductName + "? Its pictures will be removed too. This can't be undone.")"
                                                     onclick="return confirm(this.getAttribute('data-confirm'));"><span aria-hidden="true"><svg data-mg-icon viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></span> Delete</button>
                                         }
-                                    </div>
-                                </td>
-                            </tr>
-                        }
-                    </tbody>
-                </table>
-            </div>
+                    </div>
+                </article>
+            }
         </div>
-        <p class="manage-products-footnote">Changes to publication and display order take effect through the existing product management actions.</p>
+        <p class="mc-empty" data-product-none hidden>No products match your search.</p>
     </section>
 }
 else if (!Model.LoadFailed)
 {
-    <!-- EMPTY CATALOGUE STATE -->
-    <section class="manage-products-empty" aria-labelledby="manage-products-empty-title">
-        <div class="manage-products-empty-icon" aria-hidden="true"><svg data-mg-icon viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></div>
-        <h2 id="manage-products-empty-title">No products yet</h2>
-        <p>There are no products in the catalogue. Add your first product to start building the collection. Products remain hidden from visitors until published.</p>
-        <a class="pill-btn pill-btn-primary" href="@addUrl">Add your first product</a>
+    <section class="mc-panel">
+        <div class="mc-empty">
+            <h3>No products yet</h3>
+            <p>Add your first product. It stays hidden from visitors until published.</p>
+            <a class="pill-btn pill-btn-primary" href="@addUrl">Add your first product</a>
+        </div>
     </section>
+}
+
+@section FTQuiz2_Head {
+    <link rel="stylesheet" href="@Url.Content("~/FTQuiz2_Content/FTQuiz2_ContentPages.css")" />
 }
 
 @section FTQuiz2_Scripts {
     @Scripts.Render("~/bundles/jqueryval")
+    <script src="@Url.Content("~/FTQuiz2_Scripts/FTQuiz2_ContentPages.js")"></script>
     <script>
         (function () {
             var field = document.querySelector("[data-color-field]");
-            if (!field) { return; }
-            var picker = field.querySelector("[data-color-picker]");
-            var hex = field.querySelector("[data-color-hex]");
-            var auto = field.querySelector("[data-color-auto]");
-            function sync() {
-                // A disabled input is not posted, so "automatic" is simply "no colour sent".
-                picker.disabled = auto.checked;
-                hex.textContent = auto.checked ? "Automatic" : picker.value.toUpperCase();
+            if (field) {
+                var picker = field.querySelector("[data-color-picker]");
+                var hex = field.querySelector("[data-color-hex]");
+                var auto = field.querySelector("[data-color-auto]");
+                var stage = document.querySelector("[data-stage]");
+                var publish = document.getElementById("IsPublished");
+                var chip = document.querySelector("[data-publish-chip]");
+                var sync = function () {
+                    // A disabled input is not posted, so "automatic" is simply "no colour sent".
+                    picker.disabled = auto.checked;
+                    hex.textContent = auto.checked ? "Automatic" : picker.value.toUpperCase();
+                    stage.style.backgroundColor = auto.checked ? "@FTQuiz2_ManageProductsViewModel.DefaultPickerColor" : picker.value;
+                    chip.textContent = publish.checked ? "Published" : "Draft";
+                };
+                var form = field.closest("form");
+                form.addEventListener("input", sync);
+                form.addEventListener("change", sync);
+                form.addEventListener("reset", function () { setTimeout(sync, 0); });
+                sync();
             }
-            picker.addEventListener("input", sync);
-            auto.addEventListener("change", sync);
-            sync();
+
+            var search = document.querySelector("[data-product-search]");
+            if (!search) { return; }
+            var cards = Array.prototype.slice.call(document.querySelectorAll("[data-product-card]"));
+            var filters = Array.prototype.slice.call(document.querySelectorAll("[data-product-filter]"));
+            var status = "";
+            var apply = function () {
+                var term = search.value.trim().toLowerCase();
+                var shown = 0;
+                cards.forEach(function (card) {
+                    var match = card.getAttribute("data-name").toLowerCase().indexOf(term) >= 0 &&
+                        (!status || card.getAttribute("data-status") === status);
+                    card.hidden = !match;
+                    if (match) { shown++; }
+                });
+                document.querySelector("[data-product-count]").textContent = shown + (shown === 1 ? " item" : " items");
+                document.querySelector("[data-product-none]").hidden = shown > 0;
+            };
+            search.addEventListener("input", apply);
+            filters.forEach(function (button) {
+                button.addEventListener("click", function () {
+                    status = button.getAttribute("data-product-filter");
+                    filters.forEach(function (b) { b.setAttribute("aria-pressed", String(b === button)); });
+                    apply();
+                });
+            });
+            apply();
         })();
     </script>
 }

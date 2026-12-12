@@ -33,7 +33,8 @@
     function mark() {
         dirty = fields.some(function (f) { return f.value !== f.defaultValue; }) ||
                 files.some(function (f) { return f.files.length > 0; }) ||
-                all('input[type="checkbox"]').some(function (c) { return c.checked; });
+                all('input[type="checkbox"]').some(function (c) { return c.checked !== c.defaultChecked; }) ||
+                all('input[type="color"]').some(function (c) { return c.value !== c.defaultValue; });
         if (status) {
             status.textContent = dirty ? "You have unsaved changes" : "No changes yet";
             status.classList.toggle("dirty", dirty);
@@ -57,6 +58,10 @@
         var empty = zone.querySelector("[data-mc-empty]");
         var old = { src: img.getAttribute("src"), hidden: img.hidden, name: name.textContent, state: state && state.textContent };
 
+        var mirrors = all('[data-mc-mirror="' + input.id + '"]');
+        function mirror() {
+            mirrors.forEach(function (m) { m.setAttribute("src", img.getAttribute("src") || ""); m.hidden = img.hidden; });
+        }
         function restore() {
             img.setAttribute("src", old.src || "");
             img.hidden = old.hidden;
@@ -64,6 +69,7 @@
             if (state) { state.textContent = old.state; }
             if (empty) { empty.hidden = false; }
             label.classList.remove("bad");
+            mirror();
         }
         function show() {
             var file = input.files[0];
@@ -76,7 +82,7 @@
                 return;
             }
             var reader = new FileReader();
-            reader.onload = function () { img.src = reader.result; img.hidden = false; };
+            reader.onload = function () { img.src = reader.result; img.hidden = false; mirror(); };
             reader.readAsDataURL(file);
             name.textContent = file.name;
             if (state) { state.textContent = "New, not saved yet"; }

@@ -72,3 +72,33 @@ body.mm-main-page.FTQuiz2_admin .mc-slot .mc-frame img{box-sizing:border-box;pad
 body.mm-main-page.FTQuiz2_admin .mc-slot .mc-frame.mc-frame-dark{background:var(--ad-navy)}
 body.mm-main-page.FTQuiz2_admin .mc-slot .mc-drop{padding:10px}
 body.mm-main-page.FTQuiz2_admin .mc-reset{display:flex;gap:8px;margin-top:10px;font-weight:600;cursor:pointer}
+body.mm-main-page.FTQuiz2_admin .mc-pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px;margin-top:12px}
+body.mm-main-page.FTQuiz2_admin .mc-pic{padding:14px;border:1px solid var(--ad-line);border-radius:18px}
+body.mm-main-page.FTQuiz2_admin .mc-pic h4{margin:0;font-size:15px}
+body.mm-main-page.FTQuiz2_admin .mc-pic-wide{grid-column:1/-1}
+body.mm-main-page.FTQuiz2_admin .mc-pic-wide .mc-frame{aspect-ratio:4/1}
+body.mm-main-page.FTQuiz2_admin .mc-pic .mc-frame{aspect-ratio:1}
+body.mm-main-page.FTQuiz2_admin .mc-pic-wide.mc-pic .mc-frame{aspect-ratio:4/1}
+body.mm-main-page.FTQuiz2_admin .mc-pic .mc-frame img{box-sizing:border-box;padding:8px}
+body.mm-main-page.FTQuiz2_admin .mc-pic .mc-drop{padding:10px}
+body.mm-main-page.FTQuiz2_admin .mc-settings{margin:0}
+body.mm-main-page.FTQuiz2_admin .mc-stage{display:grid;place-items:center;width:100%;height:210px;border:2px solid var(--ad-navy);border-radius:18px;overflow:hidden}
+body.mm-main-page.FTQuiz2_admin .mc-stage img{width:100%;height:100%;box-sizing:border-box;padding:12px;object-fit:contain;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+body.mm-main-page.FTQuiz2_admin .mc-stage img[hidden]{display:none}
+body.mm-main-page.FTQuiz2_admin .mc-item:hover .mc-stage img{transform:scale(1.08) rotate(-5deg)}
+body.mm-main-page.FTQuiz2_admin .mc-product{text-align:center}
+body.mm-main-page.FTQuiz2_admin .mc-item[hidden]{display:none}
+body.mm-main-page.FTQuiz2_admin .mc-item{animation:mcIn .45s backwards}
+body.mm-main-page.FTQuiz2_admin .mc-item .mc-order{z-index:1;top:36px;right:30px}
+body.mm-main-page.FTQuiz2_admin .mc-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 14px;padding:0;list-style:none}
+body.mm-main-page.FTQuiz2_admin .mc-tags li{padding:2px 9px;border:1px dashed var(--ad-navy);border-radius:99px;font-size:11.5px;opacity:.55}
+body.mm-main-page.FTQuiz2_admin .mc-tags li.set{border-style:solid;background:var(--ad-sky);font-weight:700;opacity:1}
+body.mm-main-page.FTQuiz2_admin .mc-actions{flex-wrap:wrap;justify-content:center}
+body.mm-main-page.FTQuiz2_admin .mc-move{margin-bottom:10px}
+body.mm-main-page.FTQuiz2_admin .mc-toolbar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px;margin-bottom:22px;padding:18px;border:2px dashed var(--ad-cyan);border-radius:22px;background:var(--ad-sky)}
+body.mm-main-page.FTQuiz2_admin .mc-search{flex:1 1 260px;font-weight:700}
+body.mm-main-page.FTQuiz2_admin .mc-search .form-input{display:block;width:100%;margin-top:6px;box-sizing:border-box}
+body.mm-main-page.FTQuiz2_admin .mc-filters{display:flex;gap:10px}
+body.mm-main-page.FTQuiz2_admin .mc-filters .row-btn[aria-pressed=true]{background:var(--ad-yellow)}
+body.mm-main-page.FTQuiz2_admin .mc-empty[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.mc-item,.mc-stage img{animation:none!important;transition:none!important}}
