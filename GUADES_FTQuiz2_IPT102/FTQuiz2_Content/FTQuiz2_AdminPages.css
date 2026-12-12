@@ -660,3 +660,10 @@ body.mm-main-page.FTQuiz2_admin .editor-actions { padding-bottom: 4px; overflow:
     body.mm-main-page.FTQuiz2_admin .users-page > .users-page-head,
     body.mm-main-page.FTQuiz2_admin .posts-page > .posts-head { flex-direction: row; align-items: center; justify-content: flex-start; }
 }
+
+/* Admin section tabs span the full page width, in equal columns, on every admin page. */
+body.mm-main-page.FTQuiz2_admin .mg-admin-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(8px, 1.4vw, 20px); width: auto; padding: 4px 0 8px; }
+body.mm-main-page.FTQuiz2_admin .mg-admin-tabs__link { justify-content: center; min-height: 52px; }
+@media (max-width: 700px) {
+    body.mm-main-page.FTQuiz2_admin .mg-admin-tabs { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+}

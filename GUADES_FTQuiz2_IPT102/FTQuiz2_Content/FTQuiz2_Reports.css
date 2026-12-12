@@ -41,3 +41,50 @@ body.FTQuiz2_admin ol.rp-chart { display: flex; gap: clamp(3px, .8vw, 10px); mar
 @media (max-width: 900px) { .rp-split { grid-template-columns: minmax(0, 1fr); } body.FTQuiz2_admin .rp-bottle { display: none; } }
 @media (max-width: 640px) { .rp-chart small { font-size: 9px; } .rp-tabs { border-radius: 22px; } }
 @media (prefers-reduced-motion: reduce) { .rp-track i, .rp-donut, body.FTQuiz2_admin .rp-bottle { animation: none; } }
+
+/* FTQuiz2_Admin.css forces every admin table to 640px, which made this two-column one scroll sideways. */
+body.FTQuiz2_admin .rp .data-table-compact { width: 100%; min-width: 0; }
+body.FTQuiz2_admin .rp .data-table-compact td { white-space: normal; }
+
+.rp-attention { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 16px 24px; border: 2px dashed #151f6d; border-radius: 22px; background: #fff7cc; }
+body.FTQuiz2_admin .rp .rp-attention h2 { margin: 0; font-size: 20px; }
+.rp-attention ul { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+body.FTQuiz2_admin .rp-attention a { display: block; padding: 7px 16px; border: 2px solid #151f6d; border-radius: 999px; background: #fff; color: #151f6d; font-weight: 600; text-decoration: none; box-shadow: 3px 3px 0 #151f6d; transition: translate .2s; }
+body.FTQuiz2_admin .rp-attention a:hover { translate: 0 -3px; }
+
+/* Topic tabs and "Needs attention": always one line, equal height, together filling the full width.
+   Sizes follow the width of the row itself (container queries), so zoom and window shape are covered. */
+.rp-bar { display: flex; align-items: stretch; gap: 16px; container-type: inline-size; }
+body.FTQuiz2_admin .rp-bar .rp-tabs { flex: 0 0 auto; flex-wrap: nowrap; align-items: center; margin: 0; padding: 5px; border-radius: 999px; }
+body.FTQuiz2_admin .rp-bar .rp-tabs a { padding: 8px 18px; white-space: nowrap; }
+body.FTQuiz2_admin .rp-bar .rp-attention { flex: 1 1 0; min-width: 0; flex-wrap: nowrap; gap: 14px; margin: 0; padding: 5px 8px 5px 20px; border: 2px solid #151f6d; border-radius: 999px; box-shadow: 4px 4px 0 #ffd400; }
+body.FTQuiz2_admin .rp .rp-bar .rp-attention h2 { flex: 0 0 auto; margin: 0; font-size: 15px; white-space: nowrap; }
+.rp-bar .rp-attention ul { display: flex; flex: 1 1 0; flex-wrap: nowrap; gap: 8px; min-width: 0; margin: 0; padding: 0; }
+.rp-bar .rp-attention li { flex: 1 1 auto; min-width: 0; }
+body.FTQuiz2_admin .rp-bar .rp-attention a { padding: 7px 10px; font-size: 14px; text-align: center; white-space: nowrap; }
+.rp-short { display: none; }
+@container (max-width: 1180px) {
+    .rp-bar .rp-long { display: none; }
+    .rp-bar .rp-short { display: inline; }
+}
+@container (max-width: 860px) {
+    body.FTQuiz2_admin .rp-bar .rp-tabs a { padding: 7px 10px; font-size: 13px; }
+    body.FTQuiz2_admin .rp-bar .rp-attention { padding-left: 8px; }
+    /* heading stays available to screen readers */
+    body.FTQuiz2_admin .rp .rp-bar .rp-attention h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    body.FTQuiz2_admin .rp-bar .rp-attention a { padding: 6px 6px; font-size: 12px; }
+}
+/* phones only: there is not room for both on one line */
+@media (max-width: 640px) {
+    .rp-bar { flex-direction: column; }
+    body.FTQuiz2_admin .rp-bar .rp-tabs { justify-content: center; }
+    body.FTQuiz2_admin .rp-bar .rp-attention { flex: 0 0 auto; }
+}
+
+/* Hover text */
+.rp-tip { position: fixed; z-index: 1000; transform: translate(-50%, calc(-100% - 16px)); padding: 8px 16px; border: 2px solid #151f6d; border-radius: 14px; background: #ffd400; box-shadow: 4px 4px 0 #151f6d; color: #151f6d; font: 600 14px/1.5 var(--mm-type-body, "Jost", sans-serif); white-space: pre; pointer-events: none; }
+.rp-tip[hidden] { display: none; }
+.rp-chart li, .rp-donut { cursor: pointer; }
+.rp-chart li:hover b { color: #e40046; }
+.rp-chart li:focus-visible, .rp-donut:focus-visible { outline: 3px solid #0b9bd3; outline-offset: 3px; border-radius: 16px; }
+.rp-donut:focus-visible { border-radius: 50%; }

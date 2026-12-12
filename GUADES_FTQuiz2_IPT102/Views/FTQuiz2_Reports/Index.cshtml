@@ -5,10 +5,10 @@
 }
 
 @section FTQuiz2_Head {
-    <link rel="stylesheet" href="@Url.Content("~/FTQuiz2_Content/FTQuiz2_Reports.css")?v=1" />
+    <link rel="stylesheet" href="@Url.Content("~/FTQuiz2_Content/FTQuiz2_Reports.css")?v=4" />
 }
 @section FTQuiz2_Scripts {
-    <script src="@Url.Content("~/FTQuiz2_Scripts/FTQuiz2_Reports.js")?v=1"></script>
+    <script src="@Url.Content("~/FTQuiz2_Scripts/FTQuiz2_Reports.js")?v=4"></script>
 }
 
 @helper Chart(System.Collections.Generic.List<FTQuiz2_ReportBar> bars, string label)
@@ -22,7 +22,7 @@
         <ol class="rp-chart" aria-label="@label">
             @foreach (FTQuiz2_ReportBar bar in bars)
             {
-                <li title="@bar.Tooltip">
+                <li data-tip="@bar.Tooltip" tabindex="0" aria-label="@bar.Tooltip">
                     <b>@bar.Value</b>
                     <span class="rp-track"><i style="height: @(bar.Value == 0 ? 0 : bar.HeightPercent)%"></i></span>
                     <small>@bar.Month<br />@bar.Year</small>
@@ -54,19 +54,59 @@ else
     int totalProducts = Model.ProductSummary.TotalProducts;
     int publishedPercent = totalProducts == 0 ? 0 : (int)Math.Round(Model.ProductSummary.PublishedProducts * 100.0 / totalProducts);
 
-    <div class="rp">
-        <section aria-label="At a glance" class="rp-tiles">
-            <article class="rp-tile rp-tile--navy"><strong data-rp-count>@FTQuiz2_ReportsViewModel.Number(Model.Summary.TotalUsers)</strong><span>Total users</span><small>All registered accounts</small></article>
-            <article class="rp-tile rp-tile--red"><strong data-rp-count>@FTQuiz2_ReportsViewModel.Number(Model.Summary.NewThisMonth)</strong><span>New registrations</span><small>This month</small></article>
-            <article class="rp-tile rp-tile--sky"><strong data-rp-count>@FTQuiz2_ReportsViewModel.Number(Model.VisitSummary.VisitsThisMonth)</strong><span>Home visits</span><small>This month, signed-in users</small></article>
-            <article class="rp-tile rp-tile--yellow"><strong data-rp-count>@FTQuiz2_ReportsViewModel.Number(Model.ProductSummary.PublishedProducts)</strong><span>Published products</span><small>Visible on the website</small></article>
-        </section>
+    // Extra insights, worked out from figures the page already loads.
+    Func<System.Collections.Generic.List<FTQuiz2_ReportBar>, string> change = bars =>
+    {
+        if (bars.Count < 2) { return "This month"; }
+        int difference = bars[bars.Count - 1].Value - bars[bars.Count - 2].Value;
+        if (difference == 0) { return "Same as last month"; }
+        return (difference > 0 ? "Up " : "Down ") + Math.Abs(difference) + " from last month";
+    };
+    int members = Model.Summary.TotalUsers - Model.Summary.AdminUsers;
+    int reach = members <= 0 ? 0 : Math.Min(100, (int)Math.Round(Model.VisitSummary.UniqueVisitors * 100.0 / members));
+    string perVisitor = Model.VisitSummary.UniqueVisitors == 0 ? "0"
+        : (Model.VisitSummary.TotalVisits / (double)Model.VisitSummary.UniqueVisitors).ToString("0.#");
+    int drafts = 0;
+    foreach (var item in Model.Content)
+    {
+        if (item.Section != null && item.Section.IndexOf("draft", StringComparison.OrdinalIgnoreCase) >= 0) { drafts += item.Items; }
+    }
 
+    <div class="rp">
+        <div class="rp-bar">
         <nav class="rp-tabs" aria-label="Report topics">
             <a href="#accounts">Accounts</a>
             <a href="#visits">Visits</a>
             <a href="#catalogue">Products &amp; content</a>
         </nav>
+        @if (Model.ProductSummary.UnpublishedProducts > 0 || drafts > 0 || Model.Summary.InactiveUsers > 0)
+        {
+            <section class="rp-attention" aria-labelledby="attentionHeading">
+                <h2 id="attentionHeading">Needs attention</h2>
+                <ul>
+                    @if (Model.ProductSummary.UnpublishedProducts > 0)
+                    {
+                        <li><a href="@Url.Content("~/FTQuiz2_Admin/FTQuiz2_ManageProducts")">Unpublished<span class="rp-long"> products</span>: <b>@Model.ProductSummary.UnpublishedProducts</b></a></li>
+                    }
+                    @if (drafts > 0)
+                    {
+                        <li><a href="@Url.Content("~/FTQuiz2_Admin/FTQuiz2_ManagePosts")">Draft<span class="rp-long"> announcements</span><span class="rp-short">s</span>: <b>@drafts</b></a></li>
+                    }
+                    @if (Model.Summary.InactiveUsers > 0)
+                    {
+                        <li><a href="@Url.Content("~/FTQuiz2_Admin/FTQuiz2_ManageUsers")">Inactive<span class="rp-long"> accounts</span>: <b>@Model.Summary.InactiveUsers</b></a></li>
+                    }
+                </ul>
+            </section>
+        }
+        </div>
+
+        <section aria-label="At a glance" class="rp-tiles">
+            <article class="rp-tile rp-tile--navy"><strong data-rp-count>@FTQuiz2_ReportsViewModel.Number(Model.Summary.TotalUsers)</strong><span>Total users</span><small>All registered accounts</small></article>
+            <article class="rp-tile rp-tile--red"><strong data-rp-count>@FTQuiz2_ReportsViewModel.Number(Model.Summary.NewThisMonth)</strong><span>New registrations</span><small>@change(Model.Signups)</small></article>
+            <article class="rp-tile rp-tile--sky"><strong data-rp-count>@FTQuiz2_ReportsViewModel.Number(Model.VisitSummary.VisitsThisMonth)</strong><span>Home visits</span><small>@change(Model.Visits)</small></article>
+            <article class="rp-tile rp-tile--yellow"><strong data-rp-count>@FTQuiz2_ReportsViewModel.Number(Model.ProductSummary.PublishedProducts)</strong><span>Published products</span><small>Visible on the website</small></article>
+        </section>
 
         <section class="rp-view" id="accounts" aria-label="Accounts">
             <h2>Accounts</h2>
@@ -77,7 +117,7 @@ else
                 </div>
                 <div class="rp-card">
                     <header class="rp-head"><h3>Account status</h3><p>Share of all registered accounts.</p></header>
-                    <div class="rp-donut" style="--p: @Model.ActivePercent; --rest: #e40046"><span><strong>@(Model.ActivePercent)%</strong>active</span></div>
+                    <div class="rp-donut" style="--p: @Model.ActivePercent; --rest: #e40046" tabindex="0" data-p="@Model.ActivePercent" data-a="@Model.ActiveTooltip" data-b="@Model.InactiveTooltip" aria-label="@Model.ActiveTooltip. @Model.InactiveTooltip"><span><strong>@(Model.ActivePercent)%</strong>active</span></div>
                     <dl class="rp-facts">
                         <div><dt>Active</dt><dd>@Model.ActiveLegend</dd></div>
                         <div><dt>Inactive</dt><dd>@Model.InactiveLegend</dd></div>
@@ -122,6 +162,8 @@ else
             <article class="rp-tile rp-tile--sky"><strong data-rp-count>@FTQuiz2_ReportsViewModel.Number(Model.VisitSummary.VisitsThisMonth)</strong><span>Visits this month</span><small>Current month</small></article>
             <article class="rp-tile rp-tile--navy"><strong data-rp-count>@FTQuiz2_ReportsViewModel.Number(Model.VisitSummary.TotalVisits)</strong><span>Total visits</span><small>All recorded</small></article>
             <article class="rp-tile rp-tile--yellow"><strong data-rp-count>@FTQuiz2_ReportsViewModel.Number(Model.VisitSummary.UniqueVisitors)</strong><span>Distinct users</span><small>Accounts that visited</small></article>
+            <article class="rp-tile rp-tile--sky"><strong>@(reach)%</strong><span>User reach</span><small>Of non-admin accounts that have visited</small></article>
+            <article class="rp-tile rp-tile--red"><strong>@perVisitor</strong><span>Visits per user</span><small>Average among those who visited</small></article>
             </div>
             <div class="rp-card">
                 <header class="rp-head"><h3>Visits per month</h3><p>@Model.VisitsTotalText</p></header>
@@ -155,7 +197,7 @@ else
                 </div>
                 <div class="rp-card">
                     <header class="rp-head"><h3>Product publication</h3><p>Share of the catalogue visitors can see.</p></header>
-                    <div class="rp-donut" style="--p: @publishedPercent; --rest: #ffd400"><span><strong>@(publishedPercent)%</strong>published</span></div>
+                    <div class="rp-donut" style="--p: @publishedPercent; --rest: #ffd400" tabindex="0" data-p="@publishedPercent" data-a="Published: @Model.ProductSummary.PublishedProducts (@(publishedPercent)%)" data-b="Unpublished: @Model.ProductSummary.UnpublishedProducts (@(100 - publishedPercent)%)" aria-label="@(publishedPercent)% of products are published"><span><strong>@(publishedPercent)%</strong>published</span></div>
                     <dl class="rp-facts">
                         <div><dt>Published</dt><dd>@FTQuiz2_ReportsViewModel.Number(Model.ProductSummary.PublishedProducts)</dd></div>
                         <div><dt>Unpublished</dt><dd>@FTQuiz2_ReportsViewModel.Number(Model.ProductSummary.UnpublishedProducts)</dd></div>
