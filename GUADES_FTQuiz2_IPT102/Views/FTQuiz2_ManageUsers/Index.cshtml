@@ -68,6 +68,16 @@
                     <option value="Inactive">Inactive</option>
                 </select>
             </div>
+            <div class="users-sort-wrap">
+                <label class="users-control-label" for="userSortSelect">Sort by</label>
+                <select id="userSortSelect" class="form-input filter-select" aria-label="Sort users">
+                    <option value="@listUrl">Default order</option>
+                    @foreach (string[] col in columns)
+                    {
+                        <option value="@(listUrl + "?sort=" + col[1] + "&dir=" + Model.NextDir(col[1]))" selected="@(Model.SortField == col[1])">@Model.SortHeaderText(col[0], col[1])</option>
+                    }
+                </select>
+            </div>
         </div>
 
         @if (Model.Loaded && Model.Users.Count > 0)
@@ -78,9 +88,12 @@
                         <tr>
                             @foreach (string[] col in columns)
                             {
-                                <th scope="col"><a class="@Model.SortHeaderClass(col[1])" href="@(listUrl + "?sort=" + col[1] + "&dir=" + Model.NextDir(col[1]))">@Model.SortHeaderText(col[0], col[1])</a></th>
+                                if (col[1] == "Username" || col[1] == "Email" || col[1] == "Role" || col[1] == "Status")
+                                {
+                                    <th scope="col" class="@(col[1] == "Email" ? "users-col-email" : col[1] == "Role" ? "users-col-role" : "")"><a class="@Model.SortHeaderClass(col[1])" href="@(listUrl + "?sort=" + col[1] + "&dir=" + Model.NextDir(col[1]))">@Model.SortHeaderText(col[0], col[1])</a></th>
+                                }
                             }
-                            <th scope="col">Actions</th>
+                            <th scope="col" class="users-col-actions">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -92,9 +105,11 @@
                             bool isActive = user.Status == "Active";
                             string reason = isSelf ? "You can't change your own account." : "Admin accounts can't be changed or deleted.";
 
-                            <tr data-username="@user.Username" data-email="@user.Email"
-                                data-phone="@user.Phone" data-status="@user.Status">
-                                <td class="users-id-cell">#@user.UserId</td>
+                            <tr class="users-row" tabindex="0" title="Click for details"
+                                data-username="@user.Username" data-email="@user.Email"
+                                data-phone="@user.Phone" data-status="@user.Status"
+                                data-userid="@user.UserId" data-role="@user.Role" data-self="@(isSelf ? "1" : "0")"
+                                data-joined="@Model.FormatDate(user.CreatedAt)" data-lastlogin="@Model.FormatLastLogin(user.LastLoginAt)">
                                 <td class="cell-strong users-name-cell">
                                     <div class="users-name">
                                         <span class="users-avatar" aria-hidden="true">@(string.IsNullOrEmpty(user.Username) ? "?" : user.Username.Substring(0, 1).ToUpperInvariant())</span>
@@ -102,13 +117,11 @@
                                         @if (isSelf) { <span class="you-tag">You</span> }
                                     </div>
                                 </td>
-                                <td class="users-email-cell">@user.Email</td>
-                                <td class="users-nowrap">@user.Phone</td>
-                                <td><span class="@Model.RoleBadgeClass(user.Role)">@user.Role</span></td>
+                                <td class="users-email-cell users-col-email">@user.Email</td>
+                                <td class="users-col-role"><span class="@Model.RoleBadgeClass(user.Role)">@user.Role</span></td>
                                 <td><span class="@Model.StatusBadgeClass(user.Status)">@user.Status</span></td>
-                                <td class="users-nowrap">@Model.FormatDate(user.CreatedAt)</td>
-                                <td class="users-nowrap">@Model.FormatLastLogin(user.LastLoginAt)</td>
                                 <td class="cell-actions users-actions-cell">
+                                    <button type="button" class="row-btn users-view-btn" data-user-open>Details</button>
                                     @if (locked)
                                     {
                                         <button type="button" class="row-btn" disabled title="@reason">@(isActive ? "Deactivate" : "Reactivate")</button>
@@ -167,3 +180,94 @@
         </p>
     </section>
 </div>
+
+@* User details modal. Opened by clicking a row (or its Details button); filled from the row's data-* attributes.
+   The row's own Deactivate / Delete forms are copied in, so the actions, anti-forgery tokens and confirm prompts still work. *@
+<dialog id="userModal" class="users-modal" aria-labelledby="userModalName">
+    <div class="users-modal__card">
+        <button type="button" class="users-modal__close" data-user-close aria-label="Close details">
+            <svg data-mg-icon viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+        <div class="users-modal__top">
+            <span class="users-modal__avatar" id="umAvatar" aria-hidden="true"></span>
+            <div class="users-modal__who">
+                <h3 id="userModalName"></h3>
+                <div class="users-modal__badges"><span id="umRole"></span><span id="umStatus"></span><span class="you-tag" id="umYou" hidden>You</span></div>
+            </div>
+        </div>
+        <dl class="users-modal__grid">
+            <div><dt>User ID</dt><dd id="umId"></dd></div>
+            <div><dt>Phone</dt><dd id="umPhone"></dd></div>
+            <div class="users-modal__wide"><dt>Email</dt><dd id="umEmail"></dd></div>
+            <div><dt>Joined</dt><dd id="umJoined"></dd></div>
+            <div><dt>Last login</dt><dd id="umLogin"></dd></div>
+        </dl>
+        <p class="users-modal__note" id="umNote" hidden></p>
+        <div class="users-modal__actions" id="umActions"></div>
+    </div>
+</dialog>
+
+@section FTQuiz2_Scripts {
+    <script>
+        (function () {
+            var modal = document.getElementById("userModal");
+            var table = document.getElementById("pnlResults");
+            var sort = document.getElementById("userSortSelect");
+            if (sort) { sort.addEventListener("change", function () { window.location.href = sort.value; }); }
+            if (!modal || !table || typeof modal.showModal !== "function") { return; }
+
+            function $(id) { return document.getElementById(id); }
+            function put(id, text) { $(id).textContent = text && text.length ? text : "—"; }
+
+            function open(row) {
+                var name = row.getAttribute("data-username") || "";
+                $("umAvatar").textContent = name ? name.charAt(0).toUpperCase() : "?";
+                $("userModalName").textContent = name;
+                put("umId", "#" + row.getAttribute("data-userid"));
+                put("umPhone", row.getAttribute("data-phone"));
+                put("umEmail", row.getAttribute("data-email"));
+                put("umJoined", row.getAttribute("data-joined"));
+                put("umLogin", row.getAttribute("data-lastlogin"));
+                $("umYou").hidden = row.getAttribute("data-self") !== "1";
+
+                var badges = row.querySelectorAll(".badge");
+                [["umRole", badges[0]], ["umStatus", badges[1]]].forEach(function (pair) {
+                    var el = $(pair[0]);
+                    el.className = pair[1] ? pair[1].className : "";
+                    el.textContent = pair[1] ? pair[1].textContent : "";
+                });
+
+                var actions = row.querySelector(".users-actions-cell");
+                var box = $("umActions");
+                box.innerHTML = actions ? actions.innerHTML : "";
+                var opener = box.querySelector("[data-user-open]");
+                if (opener) { opener.parentNode.removeChild(opener); }
+
+                var locked = box.querySelector("button[disabled]");
+                var note = $("umNote");
+                note.hidden = !locked;
+                note.textContent = locked ? (locked.getAttribute("title") || "") : "";
+
+                modal.showModal();
+                document.documentElement.classList.add("users-modal-open");
+            }
+
+            table.addEventListener("click", function (e) {
+                var row = e.target.closest("tr.users-row");
+                if (!row || e.target.closest(".inline-form, th a")) { return; }
+                open(row);
+            });
+            table.addEventListener("keydown", function (e) {
+                if (e.key !== "Enter" && e.key !== " ") { return; }
+                var row = e.target.closest("tr.users-row");
+                if (!row || e.target !== row) { return; }
+                e.preventDefault();
+                open(row);
+            });
+            modal.addEventListener("click", function (e) {
+                if (e.target === modal || e.target.closest("[data-user-close]")) { modal.close(); }
+            });
+            modal.addEventListener("close", function () { document.documentElement.classList.remove("users-modal-open"); });
+        })();
+    </script>
+}

@@ -359,7 +359,7 @@ body.mm-main-page.FTQuiz2_admin .users-panel-heading p { margin: 6px 0 0; font-s
 
 body.mm-main-page.FTQuiz2_admin .users-toolbar {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(220px, 300px);
+    grid-template-columns: minmax(0, 1fr) minmax(190px, 240px) minmax(190px, 240px);
     gap: 18px 24px;
     margin: 0 0 22px;
     padding: 18px 22px 22px;
@@ -374,7 +374,8 @@ body.mm-main-page.FTQuiz2_admin .users-search-control { position: relative; }
 body.mm-main-page.FTQuiz2_admin .users-search-icon { position: absolute; top: 50%; left: 18px; z-index: 1; display: grid; transform: translateY(-50%); color: var(--ad-navy); pointer-events: none; }
 body.mm-main-page.FTQuiz2_admin .users-search-icon svg { width: 19px; height: 19px; stroke-width: 2.2; }
 body.mm-main-page.FTQuiz2_admin .users-search-control .form-input,
-body.mm-main-page.FTQuiz2_admin .users-status-wrap .form-input {
+body.mm-main-page.FTQuiz2_admin .users-status-wrap .form-input,
+body.mm-main-page.FTQuiz2_admin .users-sort-wrap .form-input {
     width: 100%;
     min-height: 48px;
     border-radius: 999px;
@@ -385,7 +386,8 @@ body.mm-main-page.FTQuiz2_admin .users-status-wrap .form-input {
 }
 body.mm-main-page.FTQuiz2_admin .users-search-control .form-input { padding: 0 20px 0 48px; }
 body.mm-main-page.FTQuiz2_admin .users-search-control .form-input::placeholder { color: #8189b0; font-weight: 500; }
-body.mm-main-page.FTQuiz2_admin .users-status-wrap .form-input {
+body.mm-main-page.FTQuiz2_admin .users-status-wrap .form-input,
+body.mm-main-page.FTQuiz2_admin .users-sort-wrap .form-input {
     padding: 0 46px 0 20px;
     appearance: none;
     -webkit-appearance: none;
@@ -396,9 +398,17 @@ body.mm-main-page.FTQuiz2_admin .users-status-wrap .form-input {
     background-size: 16px;
 }
 body.mm-main-page.FTQuiz2_admin .users-search-control .form-input:focus,
-body.mm-main-page.FTQuiz2_admin .users-status-wrap .form-input:focus { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ad-yellow); }
+body.mm-main-page.FTQuiz2_admin .users-status-wrap .form-input:focus,
+body.mm-main-page.FTQuiz2_admin .users-sort-wrap .form-input:focus { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ad-yellow); }
 
-body.mm-main-page.FTQuiz2_admin .users-table { min-width: 1180px; }
+/* Only the essentials stay in the table (name, email, role, status, actions) so it fits without sideways scrolling.
+   ID, phone, joined and last login are in the details modal that opens when a row is clicked. */
+body.mm-main-page.FTQuiz2_admin .users-table { width: 100%; min-width: 0; }
+body.mm-main-page.FTQuiz2_admin .users-row { cursor: pointer; }
+body.mm-main-page.FTQuiz2_admin .users-row:focus-visible { outline: 3px solid var(--ad-blue); outline-offset: -3px; }
+body.mm-main-page.FTQuiz2_admin .users-actions-cell { text-align: right; }
+body.mm-main-page.FTQuiz2_admin .users-col-actions { text-align: right; }
+body.mm-main-page.FTQuiz2_admin .users-view-btn { background: var(--ad-cyan); margin-right: 6px; }
 body.mm-main-page.FTQuiz2_admin .users-table td { font-size: 14.5px; font-weight: 500; }
 body.mm-main-page.FTQuiz2_admin .users-id-cell { font-family: var(--mm-type-display); font-size: 15px; color: var(--ad-blue); white-space: nowrap; }
 body.mm-main-page.FTQuiz2_admin .users-nowrap { white-space: nowrap; }
@@ -443,6 +453,7 @@ body.mm-main-page.FTQuiz2_admin .users-actions-cell { min-width: 0; }
 body.mm-main-page.FTQuiz2_admin .users-actions-cell .inline-form { display: inline-flex; margin: 0 4px 0 0; }
 body.mm-main-page.FTQuiz2_admin .users-actions-cell .row-btn { min-height: 34px; padding: 6px 15px; font-size: 13px; }
 body.mm-main-page.FTQuiz2_admin .users-actions-cell > .row-btn { margin-right: 6px; }
+body.mm-main-page.FTQuiz2_admin .users-actions-cell .inline-form:last-child { margin-right: 0; }
 
 body.mm-main-page.FTQuiz2_admin .users-empty-state,
 body.mm-main-page.FTQuiz2_admin .users-no-matches {
@@ -474,9 +485,118 @@ body.mm-main-page.FTQuiz2_admin .reports-stat-primary .stat-value,
 body.mm-main-page.FTQuiz2_admin .reports-stat-primary .stat-label { color: #fff; }
 body.mm-main-page.FTQuiz2_admin .reports-bar-chart .bar-fill { background: linear-gradient(180deg, #55caf5, #0b9bd3); }
 
+/* ---------------------------------------------------------- User details modal
+   Native <dialog>: blue dotted header with the avatar, badges, info tiles and the row's actions.
+   Pops in with a small spring; the backdrop fades and blurs. */
+html.users-modal-open { overflow: hidden; }
+dialog.users-modal {
+    width: min(540px, calc(100vw - 32px));
+    max-height: none;
+    padding: 0;
+    border: 0;
+    overflow: visible;
+    background: transparent;
+    color: #151f6d;
+}
+dialog.users-modal::backdrop { background: rgba(21, 31, 109, .55); backdrop-filter: blur(3px); animation: adFade .25s ease both; }
+dialog.users-modal[open] { animation: adPop .4s cubic-bezier(.34, 1.56, .64, 1) both; }
+@keyframes adFade { from { opacity: 0; } }
+@keyframes adPop { from { opacity: 0; transform: translateY(18px) scale(.92); } }
+.users-modal__card {
+    position: relative;
+    max-height: calc(100vh - 40px);
+    overflow: auto;
+    border: 2px solid #151f6d;
+    border-radius: 28px;
+    background: #fff;
+    box-shadow: 8px 8px 0 #5bcbf6;
+}
+.users-modal__top {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 30px 64px 30px 28px;
+    border-bottom: 2px solid #151f6d;
+    background:
+        radial-gradient(circle, rgba(255, 255, 255, .18) 1.5px, transparent 1.6px) 0 0 / 22px 22px,
+        linear-gradient(125deg, #5bcbf6 0%, #22abe2 55%, #0a8ccd 100%);
+    overflow: hidden;
+}
+.users-modal__top::before { content: ""; position: absolute; right: -50px; top: -70px; width: 200px; height: 200px; border: 2px dashed rgba(255, 255, 255, .45); border-radius: 50%; animation: adSpin 60s linear infinite; }
+.users-modal__avatar {
+    position: relative;
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    border: 3px solid #151f6d;
+    border-radius: 50%;
+    background: #ffd400;
+    box-shadow: 4px 4px 0 #151f6d;
+    font-family: var(--mm-type-display);
+    font-size: 34px;
+    color: #151f6d;
+}
+.users-modal__who { position: relative; min-width: 0; }
+body.mm-main-page.FTQuiz2_admin .users-modal__who h3 { margin: 0 0 10px; color: #fff; font-size: clamp(24px, 4vw, 32px); line-height: 1.05; text-transform: uppercase; text-shadow: 3px 3px 0 #151f6d; overflow-wrap: anywhere; }
+.users-modal__badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.users-modal__badges [hidden] { display: none; }
+.users-modal__close {
+    position: absolute;
+    top: 14px; right: 14px;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: 38px; height: 38px;
+    padding: 0;
+    border: 2px solid #151f6d;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 2px 2px 0 #151f6d;
+    color: #151f6d;
+    cursor: pointer;
+    transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+.users-modal__close svg { width: 18px; height: 18px; stroke-width: 2.4; }
+.users-modal__close:hover { background: #ffd400; transform: rotate(90deg); }
+.users-modal__close:focus-visible { outline: 3px solid #151f6d; outline-offset: 2px; }
+.users-modal__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 24px 28px 8px; }
+.users-modal__grid > div { min-width: 0; padding: 12px 16px; border: 2px solid #d8e8f4; border-radius: 18px; background: #f4fbff; }
+.users-modal__wide { grid-column: 1 / -1; }
+.users-modal__grid dt { margin: 0 0 3px; font-family: var(--mm-type-display); font-size: 12px; font-weight: 400; letter-spacing: .1em; text-transform: uppercase; color: #0b9bd3; }
+.users-modal__grid dd { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.4; color: #151f6d; overflow-wrap: anywhere; }
+.users-modal__note { margin: 8px 28px 0; padding: 10px 16px; border: 2px dashed #151f6d; border-radius: 16px; background: #fff7cc; font-size: 14px; font-weight: 600; color: #151f6d; }
+.users-modal__actions { display: flex; flex-wrap: wrap; gap: 10px; padding: 20px 28px 26px; }
+.users-modal__actions .inline-form { display: inline-flex; margin: 0; }
+body.mm-main-page.FTQuiz2_admin .users-modal__actions .row-btn { min-height: 40px; padding: 8px 22px; font-size: 14px; }
+.users-modal__actions:empty { display: none; }
+@media (prefers-reduced-motion: reduce) {
+    dialog.users-modal[open], dialog.users-modal::backdrop, .users-modal__top::before { animation: none; }
+}
+@media (max-width: 480px) {
+    .users-modal__top { padding: 24px 58px 24px 20px; gap: 14px; }
+    .users-modal__avatar { width: 62px; height: 62px; font-size: 28px; }
+    .users-modal__grid { grid-template-columns: minmax(0, 1fr); padding: 20px 20px 6px; }
+    .users-modal__actions { padding: 16px 20px 22px; }
+    .users-modal__note { margin: 8px 20px 0; }
+}
+
 /* ------------------------------------------------------------- Responsive */
 @media (max-width: 1100px) {
     body.mm-main-page.FTQuiz2_admin .users-page-head > .users-head-bottle { display: none; }
+    body.mm-main-page.FTQuiz2_admin .users-toolbar { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    body.mm-main-page.FTQuiz2_admin .users-search-wrap { grid-column: 1 / -1; }
+}
+@media (max-width: 900px) {
+    /* keep the table narrow: email and the quick Deactivate / Delete buttons move into the modal */
+    body.mm-main-page.FTQuiz2_admin .users-col-email { display: none; }
+    body.mm-main-page.FTQuiz2_admin .users-actions-cell .inline-form,
+    body.mm-main-page.FTQuiz2_admin .users-actions-cell > .row-btn:not(.users-view-btn) { display: none; }
+}
+@media (max-width: 560px) {
+    body.mm-main-page.FTQuiz2_admin .users-col-role { display: none; }
 }
 @media (max-width: 760px) {
     body.mm-main-page.FTQuiz2_admin .users-toolbar { grid-template-columns: minmax(0, 1fr); }
