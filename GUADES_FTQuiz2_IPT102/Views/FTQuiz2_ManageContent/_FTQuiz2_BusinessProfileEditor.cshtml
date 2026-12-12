@@ -1,22 +1,9 @@
-@model GUADES_FTQuiz2_IPT102.FTQuiz2_ViewModels.FTQuiz2_BusinessProfileEditorViewModel
+﻿@model GUADES_FTQuiz2_IPT102.FTQuiz2_ViewModels.FTQuiz2_BusinessProfileEditorViewModel
 
-@* Business Profile: one row, one form, no list. Feeds the Home hero text, Our Story and the site name. *@
-@using (Html.BeginForm("SaveBusinessProfile", "FTQuiz2_ManageContent", FormMethod.Post, new { @class = "editor-card" }))
+@using (Html.BeginForm("SaveBusinessProfile", "FTQuiz2_ManageContent", FormMethod.Post, new { @class = "mc-panel", data_mc_form = "" }))
 {
     @Html.AntiForgeryToken()
-
-    <div class="business-editor-heading">
-        <div class="business-editor-heading-copy">
-            <h2>Business Profile</h2>
-            <p class="editor-intro">Manage the core brand details displayed across your public website. Changes appear on Home and Our Story after they are saved.</p>
-        </div>
-    </div>
-
-    <div class="business-editor-note" role="note">
-        <strong>Before you save</strong>
-        <span>Use approved, accurate information. Keep the brand story factual; use the Brand Media tab to update homepage and About images.</span>
-    </div>
-
+    <header class="mc-head"><h2>Business Profile</h2><p>The core brand details shown on Home and Our Story.</p></header>
     if (!string.IsNullOrWhiteSpace(Model.Message))
     {
         <div class="@(Model.MessageKind == "success" ? "alert alert-success" : "alert alert-error")" role="alert">@Model.Message</div>
@@ -24,68 +11,68 @@
 
     if (Model.StoryIsPlaceholder)
     {
-        <div class="alert alert-error" role="note">The brand story is still the placeholder text. Replace it with the approved Mogu Mogu story.</div>
+        <div class="alert alert-error" role="note">The brand story is still the placeholder text. Replace it with the approved story.</div>
     }
-
-    <div class="business-editor-fields">
-    <section class="business-field-group" aria-labelledby="business-identity-title">
-        <div class="business-field-group-heading">
-            <span class="business-field-number">01</span>
-            <div><h3 id="business-identity-title">Brand identity</h3><p>How your business is identified across the website.</p></div>
+    <div class="mc-layout">
+        <div class="mc-main">
+            <section class="mc-group">
+                <h3>Brand identity</h3>
+                <div class="form-field ">
+                <label class="form-label" for="BusinessName">Business name</label>
+                @Html.TextBoxFor(m => m.BusinessName, new { @class = "form-input", maxlength = 100 })
+                @Html.ValidationMessageFor(m => m.BusinessName, "", new { @class = "form-error" })
+                
+            </div>
+                <div class="form-field ">
+                <label class="form-label" for="Tagline">Tagline</label>
+                @Html.TextBoxFor(m => m.Tagline, new { @class = "form-input", maxlength = 200 })
+                @Html.ValidationMessageFor(m => m.Tagline, "", new { @class = "form-error" })
+                <p class="form-hint">One short line. It is the headline on the Home page.</p>
+            </div>
+            </section>
+            <section class="mc-group">
+                <h3>Brand story</h3>
+                <div class="form-field ">
+                <label class="form-label" for="BrandStory">Story</label>
+                @Html.TextAreaFor(m => m.BrandStory, 8, 20, new { @class = "form-input form-textarea", maxlength = 4000 })
+                @Html.ValidationMessageFor(m => m.BrandStory, "", new { @class = "form-error" })
+                <p class="form-hint">Use only approved, verified brand information.</p>
+            </div>
+            </section>
+            <section class="mc-group">
+                <h3>Mission and vision</h3>
+                <div class="mc-two">
+                    <div class="form-field ">
+                <label class="form-label" for="Mission">Mission (optional)</label>
+                @Html.TextAreaFor(m => m.Mission, 4, 20, new { @class = "form-input form-textarea", maxlength = 500 })
+                @Html.ValidationMessageFor(m => m.Mission, "", new { @class = "form-error" })
+                
+            </div>
+                    <div class="form-field ">
+                <label class="form-label" for="Vision">Vision (optional)</label>
+                @Html.TextAreaFor(m => m.Vision, 4, 20, new { @class = "form-input form-textarea", maxlength = 500 })
+                @Html.ValidationMessageFor(m => m.Vision, "", new { @class = "form-error" })
+                
+            </div>
+                </div>
+            </section>
         </div>
-    <div class="form-field">
-        <label class="form-label" for="BusinessName">Business name</label>
-        @Html.TextBoxFor(m => m.BusinessName, new { @class = "form-input", maxlength = 100 })
-        @Html.ValidationMessageFor(m => m.BusinessName, "", new { @class = "form-error" })
+        <aside class="mc-side">
+            <div class="mc-preview mc-preview-blue">
+                <span class="mc-chip">Live preview</span>
+                <h4 data-mc-bind="BusinessName" data-empty="Business name">@Model.BusinessName</h4>
+                <p class="mc-lead" data-mc-bind="Tagline" data-empty="Your tagline appears here">@Model.Tagline</p>
+                <p class="mc-clamp" data-mc-bind="BrandStory" data-empty="Your brand story appears here">@Model.BrandStory</p>
+            </div>
+            <div class="mc-meter">
+                <p data-mc-meter-text>Profile completeness</p>
+                <div class="mc-track"><span data-mc-meter></span></div>
+            </div>
+        </aside>
     </div>
-
-    <div class="form-field">
-        <label class="form-label" for="Tagline">Tagline</label>
-        @Html.TextBoxFor(m => m.Tagline, new { @class = "form-input", maxlength = 200 })
-        @Html.ValidationMessageFor(m => m.Tagline, "", new { @class = "form-error" })
-        <p class="form-hint">One short line. It is the headline on the Home page.</p>
-    </div>
-
-    </section>
-
-    <section class="business-field-group" aria-labelledby="business-story-title">
-        <div class="business-field-group-heading">
-            <span class="business-field-number">02</span>
-            <div><h3 id="business-story-title">Brand story</h3><p>Share the background and information visitors should know.</p></div>
-        </div>
-    <div class="form-field">
-        <label class="form-label" for="BrandStory">Brand story</label>
-        @Html.TextAreaFor(m => m.BrandStory, 8, 20, new { @class = "form-input form-textarea", maxlength = 4000 })
-        @Html.ValidationMessageFor(m => m.BrandStory, "", new { @class = "form-error" })
-        <p class="form-hint">Up to 4000 characters. Use only approved, verified brand information.</p>
-    </div>
-
-    </section>
-
-    <section class="business-field-group" aria-labelledby="business-direction-title">
-        <div class="business-field-group-heading">
-            <span class="business-field-number">03</span>
-            <div><h3 id="business-direction-title">Mission &amp; vision</h3><p>Optional statements describing your business purpose and direction.</p></div>
-        </div>
-    <div class="form-row">
-        <div class="form-field">
-            <label class="form-label" for="Mission">Mission (optional)</label>
-            @Html.TextAreaFor(m => m.Mission, 3, 20, new { @class = "form-input form-textarea", maxlength = 500 })
-            @Html.ValidationMessageFor(m => m.Mission, "", new { @class = "form-error" })
-        </div>
-
-        <div class="form-field">
-            <label class="form-label" for="Vision">Vision (optional)</label>
-            @Html.TextAreaFor(m => m.Vision, 3, 20, new { @class = "form-input form-textarea", maxlength = 500 })
-            @Html.ValidationMessageFor(m => m.Vision, "", new { @class = "form-error" })
-        </div>
-    </div>
-
-    </section>
-    </div>
-
-    <div class="business-editor-footer">
-        <p>Review your changes before saving. Existing public content will remain unchanged until you submit this form.</p>
-        <button type="submit" class="pill-btn pill-btn-primary settings-submit">Save business profile</button>
+    <div class="mc-savebar">
+        <p class="mc-status" data-mc-status aria-live="polite">No changes yet</p>
+        <button type="reset" class="pill-btn pill-btn-secondary">Undo changes</button>
+        <button type="submit" class="pill-btn pill-btn-primary">Save business profile</button>
     </div>
 }
