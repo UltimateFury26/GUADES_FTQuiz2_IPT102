@@ -4,7 +4,7 @@
 **Stack:** ASP.NET MVC 5 (.NET Framework 4.8) · Entity Framework 6 (Code First) · Microsoft SQL Server
 
 A Mogu Mogu brand website with a public side (Home, Our Story, Products, About Us), user sign up / login,
-a My Account page, and an Admin area (Users, Content, Products, Posts, Reports).
+a My Account page, and an Admin area (Users, Content, Site Text, Products, Posts, Reports).
 
 ---
 
@@ -88,6 +88,7 @@ On the Welcome page click **Log in** (or **Sign up** to create an account), then
 - **My Account** — update email and phone, and change the password.
 - **Admin → Users** — activate / deactivate / delete users.
 - **Admin → Content** — edit the business profile, contact details, owners and brand images.
+- **Admin → Site Text** — edit the wording of the public pages (menu links, footer, Home, Our Story, Products, Product details, About Us, Welcome page, Login / Sign up, moving ticker). Pick a page tab, change the text, and press **Save**; visitors see it right away. Clear a box and save to restore its original wording.
 - **Admin → Products** — add, edit, publish / unpublish, reorder and delete products.
 - **Admin → Posts** — write and publish announcements.
 - **Admin → Reports** — user, product, content and visit summaries with monthly charts.
@@ -104,9 +105,9 @@ rows back into objects. Saving is done with `SaveChanges()`.
 
 | Piece | Where | What it does |
 |---|---|---|
-| Entities | `FTQuiz2_Models/` | One plain C# class per table (`FTQuiz2_Product`, `FTQuiz2_Post`, `FTQuiz2_OwnerInfo`, ...). |
+| Entities | `FTQuiz2_Models/` | One plain C# class per table (`FTQuiz2_Product`, `FTQuiz2_Post`, `FTQuiz2_OwnerInfo`, `FTQuiz2_SiteText`, ...). |
 | Mappings (Fluent API) | `FTQuiz2_Data/FTQuiz2_Configurations/` | Tell EF which table and columns each class maps to (`ToTable`, `HasKey`, `HasMaxLength`, relationships). |
-| DbContext | `FTQuiz2_Data/FTQuiz2_PortfolioDbContext.cs` | The connection to `MoguMogu_DB`. It exposes one `DbSet` per table: `Users`, `Products`, `Posts`, `BusinessProfiles`, `ContactInfos`, `Owners`, `PageVisits`. |
+| DbContext | `FTQuiz2_Data/FTQuiz2_PortfolioDbContext.cs` | The connection to `MoguMogu_DB`. It exposes one `DbSet` per table: `Users`, `Users`, `Products`, `Posts`, `BusinessProfiles`, `ContactInfos`, `Owners`, `PageVisits`, `SiteTexts`. |
 | Repositories | `FTQuiz2_Data/*Repository.cs` | The only classes that talk to the database. Controllers call them and never touch SQL. |
 | Connection string | `Web.config` (`FTQuiz2_PortfolioDb`) | Points EF at `MoguMogu_DB`. |
 
@@ -133,6 +134,7 @@ context.SaveChanges();                                                // EF writ
 | Feature | How |
 |---|---|
 | Products, Posts (announcements), Business profile, Contact info, Owners | EF: LINQ over the DbSets, `Add`, `Remove` and `SaveChanges()` (create, read, update, delete). |
+| Site Text (Admin → Site Text) | EF: `FTQuiz2_SiteTextRepository` reads every saved wording with LINQ and saves all changed texts (insert or update) in one `SaveChanges()`. Public pages read the wording through `FTQuiz2_Text.Get(key)`. |
 | Page visit recording | EF: checks the user's role, then adds a `PageVisit`. |
 | User list and account lookup | EF: LINQ query that never selects the password hash or salt. |
 | Admin activate / deactivate / delete user | EF: the admin rules are checked with LINQ, then only the `Status` column is updated, or the row is removed. |
@@ -142,6 +144,7 @@ context.SaveChanges();                                                // EF writ
 Notes:
 - Announcements join to `Users` through the `Post.Author` relationship, so the author name comes from EF's generated JOIN.
 - Month-by-month report totals are grouped by EF; empty months are filled in with C#.
+- Site Text keeps one row per wording in `dbo.SiteText` (key and value). The list of editable wordings and their original text is in `FTQuiz2_Helpers/FTQuiz2_SiteTextCatalog.cs`; if a row is missing, the page shows the original wording.
 - Singleton tables (`BusinessProfile`, `ContactInfo`) always use row id 1.
 - All values are sent as parameters, so there is no SQL injection risk.
 
@@ -152,6 +155,7 @@ Notes:
 | Problem | Fix |
 |---|---|
 | *"Cannot open database MoguMogu_DB"* or *"A network-related error…"* | Run the SQL script in section 2, and check the `Data Source` in section 3 matches your SQL Server name. |
+| *"We couldn't save" on Admin → Site Text* | The `SiteText` table is missing. Run the SQL script in section 2 again (it is safe to repeat). |
 | *Login fails for `admin`* | Make sure the SQL script in section 2 finished with no errors, then try again. |
 | Page shows no styles or the build fails on missing packages | Restore NuGet packages (section 4, step 2) and rebuild. |
 | Port 44351 is already in use | Close other IIS Express sites, or change the port in the project's **Properties → Web** tab. |
