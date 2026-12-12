@@ -1,5 +1,6 @@
 @model GUADES_FTQuiz2_IPT102.FTQuiz2_ViewModels.FTQuiz2_ManagePostsViewModel
 @using GUADES_FTQuiz2_IPT102.FTQuiz2_ViewModels
+@using System.Linq
 @{
     // Presentation-only refresh of the existing Manage Posts screen.
     // Sorting, routes, form names, POST actions, and anti-forgery protection are unchanged.
@@ -9,13 +10,26 @@
     string dirArg = Model.SortField == null ? null : (Model.SortAsc ? "asc" : "desc");
     bool anyPosts = Model.Loaded && Model.Posts.Count > 0;
 
+    int total = Model.Posts.Count;
+    int live = Model.Posts.Count(x => x.IsPublished);
+    var editing = Model.Posts.FirstOrDefault(x => x.PostId == Model.Form.PostId);
+    DateTime previewDate = editing != null ? editing.CreatedAt : DateTime.Now;
+    var inv = System.Globalization.CultureInfo.InvariantCulture;
+
     string[][] columns =
     {
-        new[] { "Announcement", "Title" },
+        new[] { "Title", "Title" },
         new[] { "Status", "IsPublished" },
-        new[] { "Posted", "CreatedAt" },
+        new[] { "Date posted", "CreatedAt" },
         new[] { "Author", "AuthorName" }
     };
+}
+
+@section FTQuiz2_Head {
+    <link rel="stylesheet" href="@Url.Content("~/FTQuiz2_Content/FTQuiz2_Posts.css")?v=1" />
+}
+@section FTQuiz2_Scripts {
+    <script src="@Url.Content("~/FTQuiz2_Scripts/FTQuiz2_Posts.js")?v=1"></script>
 }
 
 @Html.Partial("_FTQuiz2_AdminNav")
@@ -26,13 +40,19 @@
             <h1 class="admin-title">Manage Posts</h1>
             <p class="admin-sub">Create and manage announcements for your community. Published posts appear on Home; drafts remain private.</p>
         </div>
+        <img class="mp-bottle" src="@Url.Content("~/FTQuiz2_Media/Products/product-strawberry.png")" alt="" aria-hidden="true" />
         <div class="admin-head-actions posts-head-actions">
-            <span class="admin-count">@Model.CountText</span>
+            @if (Model.Loaded)
+            {
+                <div class="mp-count">
+                    <span>Live on Home</span>
+                    <strong data-mp-count="@live">@live</strong>
+                    <small>@Model.CountText</small>
+                </div>
+            }
             @if (!Model.ShowForm)
             {
-                <a class="pill-btn pill-btn-primary posts-create-btn" href="@Url.Action("Index", new { add = "1", sort = sortArg, dir = dirArg })">
-                    New announcement
-                </a>
+                <a class="pill-btn pill-btn-primary" href="@Url.Action("Index", new { add = "1", sort = sortArg, dir = dirArg })">New announcement</a>
             }
         </div>
     </header>
@@ -52,6 +72,7 @@
                 </div>
             </div>
 
+            <div class="mp-editor">
             @using (Html.BeginForm("Save", "FTQuiz2_ManagePosts", FormMethod.Post, new { @class = "editor-card editor-form posts-form" }))
             {
                 @Html.AntiForgeryToken()
@@ -61,16 +82,16 @@
 
                 <div class="form-field posts-field">
                     <label class="form-label" for="Title">Announcement title <span class="posts-required">Required</span></label>
-                    @Html.TextBox("Title", Model.Form.Title, new { @class = "form-input", maxlength = 150, autofocus = "autofocus", placeholder = "e.g. New store hours this week" })
+                    @Html.TextBox("Title", Model.Form.Title, new { @class = "form-input", maxlength = 150, data_mp_input = "Title", autofocus = "autofocus", placeholder = "e.g. New store hours this week" })
                     @Html.ValidationMessage("Title", "", new { @class = "form-error" })
-                    <p class="form-hint">Use a short, descriptive title (up to 150 characters).</p>
+                    <p class="form-hint">Keep it short. <span class="mp-counter" data-mp-counter="Title"></span></p>
                 </div>
 
                 <div class="form-field posts-field">
                     <label class="form-label" for="Body">Message <span class="posts-required">Required</span></label>
-                    @Html.TextArea("Body", Model.Form.Body, 7, 20, new { @class = "form-input form-textarea posts-message-input", placeholder = "Share the details of your announcement..." })
+                    @Html.TextArea("Body", Model.Form.Body, 7, 20, new { @class = "form-input form-textarea posts-message-input", maxlength = 4000, data_mp_input = "Body", placeholder = "Share the details of your announcement..." })
                     @Html.ValidationMessage("Body", "", new { @class = "form-error" })
-                    <p class="form-hint">Up to 4,000 characters. Line breaks are kept when the post is shown.</p>
+                    <p class="form-hint">Line breaks are kept. <span class="mp-counter" data-mp-counter="Body"></span></p>
                 </div>
 
                 <div class="posts-publish-option">
@@ -80,6 +101,7 @@
                     </div>
                     <label class="posts-publish-check" for="IsPublished">
                         @Html.CheckBox("IsPublished", Model.Form.IsPublished)
+                        <i class="mp-switch" aria-hidden="true"></i>
                         <span>Publish now</span>
                     </label>
                 </div>
@@ -90,47 +112,63 @@
                     <a class="pill-btn pill-btn-secondary" href="@Url.Action("Index", new { sort = sortArg, dir = dirArg })">Cancel</a>
                 </div>
             }
+            <aside class="mp-preview" aria-label="Preview on Home">
+                <h3>How it looks on Home</h3>
+                <article class="mp-bulletin mp-bulletin--mini">
+                    <div class="mp-bulletin__date"><span>Latest news</span><strong>@previewDate.ToString("dd", inv)</strong><em>@previewDate.ToString("MMM yyyy", inv)</em></div>
+                    <div class="mp-bulletin__copy">
+                        <h4 class="mp-bulletin__title" data-mp-preview="Title" data-empty="Your title">@(string.IsNullOrEmpty(Model.Form.Title) ? "Your title" : Model.Form.Title)</h4>
+                        <p class="mp-bulletin__body" data-mp-preview="Body" data-empty="Your message appears here.">@(string.IsNullOrEmpty(Model.Form.Body) ? "Your message appears here." : Model.Form.Body)</p>
+                    </div>
+                </article>
+            </aside>
+            </div>
         </section>
     }
     else if (anyPosts)
     {
-        <section class="posts-list-panel" aria-label="Announcements list">
-            <div class="posts-list-heading">
+        <section class="posts-list-panel mp-list" aria-labelledby="mp-list-title">
+            <div class="users-panel-heading">
+                <span class="users-panel-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 10v4h4l9 5V5L7 10H3z" /><path d="M19.5 9a4 4 0 0 1 0 6" /></svg></span>
                 <div>
-                    <h2>All announcements</h2>
-                    <p>Review publication status, update content, or manage visibility.</p>
+                    <h2 id="mp-list-title">All announcements</h2>
+                    <p>Search, filter and control what visitors can see.</p>
                 </div>
-                <span class="posts-list-count">@Model.CountText</span>
             </div>
-            <div class="table-scroll posts-table-scroll">
-                <table class="data-table posts-table">
-                    <thead>
-                        <tr>
-                            @foreach (string[] col in columns)
-                            {
-                                <th scope="col"><a class="posts-sort-link @Model.SortHeaderClass(col[1])" href="@(listUrl + "?sort=" + col[1] + "&dir=" + Model.NextDir(col[1]))">@Model.SortHeaderText(col[0], col[1])</a></th>
-                            }
-                            <th scope="col">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
+
+            <div class="mp-toolbar">
+                <div class="mp-tabs" role="group" aria-label="Filter by status" data-mp-tabs hidden>
+                    <span class="mp-tabs__glider" aria-hidden="true"></span>
+                    <button type="button" data-mp-filter="all" aria-pressed="true">All <b>@total</b></button>
+                    <button type="button" data-mp-filter="live" aria-pressed="false">Published <b>@live</b></button>
+                    <button type="button" data-mp-filter="draft" aria-pressed="false">Drafts <b>@(total - live)</b></button>
+                </div>
+                <input type="search" class="form-input mp-search" placeholder="Search announcements" aria-label="Search announcements" data-mp-search hidden />
+                <nav class="mp-sort" aria-label="Sort announcements">
+                    <span>Sort by</span>
+                    @foreach (string[] col in columns)
+                    {
+                        <a class="@Model.SortHeaderClass(col[1])" href="@(listUrl + "?sort=" + col[1] + "&dir=" + Model.NextDir(col[1]))">@Model.SortHeaderText(col[0], col[1])</a>
+                    }
+                </nav>
+            </div>
+
+            <ul class="mp-cards">
                         @foreach (var post in Model.Posts)
                         {
-                            <tr>
-                                <td class="cell-wrap posts-announcement-cell">
-                                    <p class="post-title posts-row-title">@post.Title</p>
-                                    <p class="post-preview posts-row-preview">@FTQuiz2_ManagePostsViewModel.Preview(post.Body)</p>
-                                </td>
-                                <td><span class="@Model.StatusBadgeClass(post.IsPublished) posts-status">@Model.StatusText(post.IsPublished)</span></td>
-                                <td class="posts-date-cell">
-                                    <span>@Model.FormatDateTime(post.CreatedAt)</span>
-                                    @if (post.UpdatedAt.HasValue)
-                                    {
-                                        <p class="post-meta posts-updated-meta">Updated @Model.FormatDateTime(post.UpdatedAt.Value)</p>
-                                    }
-                                </td>
-                                <td class="posts-author-cell">@post.AuthorName</td>
-                                <td class="cell-actions posts-actions-cell">
+                            <li class="mp-card @(post.IsPublished ? "is-live" : "is-draft")" data-mp-state="@(post.IsPublished ? "live" : "draft")" data-mp-text="@(post.Title + " " + post.Body + " " + post.AuthorName)">
+                                <time class="mp-card__date" datetime="@post.CreatedAt.ToString("s")" title="@Model.FormatDateTime(post.CreatedAt)">
+                                    <strong>@post.CreatedAt.ToString("dd", inv)</strong>
+                                    <span>@post.CreatedAt.ToString("MMM yyyy", inv)</span>
+                                </time>
+                                <div class="mp-card__copy">
+                                    <div class="mp-card__head">
+                                        <h3>@post.Title</h3>
+                                        <span class="@Model.StatusBadgeClass(post.IsPublished)">@Model.StatusText(post.IsPublished)</span>
+                                    </div>
+                                    <p>@FTQuiz2_ManagePostsViewModel.Preview(post.Body)</p>
+                                    <small>By @post.AuthorName, @Model.FormatDateTime(post.CreatedAt)@(post.UpdatedAt.HasValue ? ". Updated " + Model.FormatDateTime(post.UpdatedAt.Value) : "")</small>
+                                </div>
                                     <div class="posts-action-group">
                                         <a class="row-btn posts-action-btn" href="@Url.Action("Index", new { edit = post.PostId, sort = sortArg, dir = dirArg })">Edit</a>
 
@@ -155,18 +193,16 @@
                                                     onclick="return confirm(this.getAttribute('data-confirm'));">Delete</button>
                                         }
                                     </div>
-                                </td>
-                            </tr>
+                            </li>
                         }
-                    </tbody>
-                </table>
-            </div>
-            <p class="posts-table-note">Tip: Select a column heading to sort the announcement list.</p>
+            </ul>
+            <p class="mp-none" data-mp-none hidden>No announcements match. Try another word or filter.</p>
         </section>
     }
     else if (Model.Loaded)
     {
         <section class="posts-empty-state" aria-labelledby="posts-empty-title">
+            <img class="mp-empty-bottle" src="@Url.Content("~/FTQuiz2_Media/Products/product-melon.png")" alt="" />
             <h2 id="posts-empty-title">No announcements yet</h2>
             <p>Keep your visitors informed by creating your first announcement. You can save it as a draft or publish it when it is ready.</p>
             <a class="pill-btn pill-btn-primary" href="@Url.Action("Index", new { add = "1", sort = sortArg, dir = dirArg })">Create your first announcement</a>

@@ -6,6 +6,10 @@
     ViewBag.Title = "Home";
 }
 
+@section FTQuiz2_Head {
+    <link rel="stylesheet" href="@Url.Content("~/FTQuiz2_Content/FTQuiz2_Posts.css")?v=1" />
+}
+
 <!-- HERO: one full-bleed stage on the mogumogu.com blue background (same moving layer as the login page,
      plus the floating cubes and balls of the "Join the Mogu Mogu fun" section). Styles: FTQuiz2_HomeHero.css -->
 <section class="mm-hero mm-hero--blue" aria-labelledby="heroTitle">
@@ -185,12 +189,23 @@
 <!-- LATEST NEWS (hidden when nothing is published) -->
 @if (Model.LatestPost != null)
 {
-    <section class="mm-section" aria-label="Latest news">
-        <article class="announcement-card mm-news">
-            <p class="announcement-label">Latest news</p>
-            <h2 class="announcement-title">@Model.LatestPost.Title</h2>
-            <p class="announcement-date">@Model.LatestPostDate</p>
-            <p class="announcement-body">@Model.LatestPost.Body</p>
+    var newsDate = Model.LatestPost.CreatedAt;
+    var inv = System.Globalization.CultureInfo.InvariantCulture;
+    <section class="mm-section" aria-labelledby="newsTitle">
+        <article class="mp-bulletin" data-mg-reveal>
+            <div class="mp-bulletin__date">
+                <span>Latest news</span>
+                <time datetime="@newsDate.ToString("yyyy-MM-dd")" aria-label="@Model.LatestPostDate">
+                    <strong>@newsDate.ToString("dd", inv)</strong>
+                    <em>@newsDate.ToString("MMM yyyy", inv)</em>
+                </time>
+                <i aria-hidden="true"></i><i aria-hidden="true"></i>
+            </div>
+            <div class="mp-bulletin__copy">
+                <h2 class="mp-bulletin__title" id="newsTitle">@Model.LatestPost.Title</h2>
+                <p class="mp-bulletin__body">@Model.LatestPost.Body</p>
+            </div>
+            <img class="mp-bulletin__bottle" src="@Url.Content("~/FTQuiz2_Media/Products/product-mango.png")" alt="" loading="lazy" />
         </article>
     </section>
 }

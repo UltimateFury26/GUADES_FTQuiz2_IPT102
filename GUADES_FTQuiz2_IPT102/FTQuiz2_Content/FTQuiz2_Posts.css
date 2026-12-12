@@ -1,0 +1,96 @@
+/* FTQuiz2_Posts.css - Manage Posts screen and the Home "Latest news" bulletin. */
+
+/* ---------- Bulletin (Home + editor preview) ---------- */
+body.mm-main-page .mp-bulletin { position: relative; display: grid; grid-template-columns: minmax(180px, 250px) minmax(0, 1fr); border: 2px solid #151f6d; border-radius: 32px; background: #fff; box-shadow: 8px 8px 0 #5bcbf6; overflow: hidden; }
+body.mm-main-page .mp-bulletin__date { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 30px 18px; color: #fff; text-align: center; border-right: 2px solid #151f6d; overflow: hidden;
+    background: radial-gradient(circle, rgba(255,255,255,.18) 1.5px, transparent 1.6px) 0 0 / 22px 22px, linear-gradient(135deg, #5bcbf6, #0a8ccd); }
+body.mm-main-page .mp-bulletin__date > span { padding: 5px 16px; border: 2px solid #151f6d; border-radius: 999px; background: #ffd400; color: #151f6d; font-family: var(--mm-type-display); box-shadow: 3px 3px 0 #151f6d; transform: rotate(-4deg); }
+.mp-bulletin__date strong { display: block; font: 400 72px/1 var(--mm-type-display); text-shadow: 4px 4px 0 #151f6d; }
+.mp-bulletin__date em { font-style: normal; font-weight: 700; color: #151f6d; }
+.mp-bulletin__date i { position: absolute; width: 150px; height: 150px; border: 2px dashed rgba(255,255,255,.55); border-radius: 50%; top: -60px; left: -55px; animation: mpSpin 40s linear infinite; }
+.mp-bulletin__date i + i { width: 34px; height: 34px; border-style: solid; top: auto; left: auto; right: 18px; bottom: 16px; animation: mpBob 6s ease-in-out infinite; }
+.mp-bulletin__copy { min-width: 0; padding: clamp(24px, 3vw, 46px); overflow-wrap: anywhere; }
+body.mm-main-page .mp-bulletin__title { margin: 0 0 14px; color: #151f6d; font-family: var(--mm-type-display); font-weight: 400; font-size: clamp(26px, 3.2vw, 44px); line-height: 1.08; text-transform: uppercase; }
+body.mm-main-page .mp-bulletin__body { max-width: 66ch; margin: 0; color: #0b1245; font-size: 18px; line-height: 1.65; white-space: pre-line; }
+.mp-bulletin__bottle { position: absolute; right: 26px; bottom: -34px; height: 180px; rotate: 12deg; filter: drop-shadow(0 12px 10px rgba(11,18,69,.25)); animation: mpBob 5s ease-in-out infinite; pointer-events: none; }
+body.mm-main-page .mp-bulletin:has(.mp-bulletin__bottle) .mp-bulletin__copy { padding-right: 150px; }
+body.mm-main-page .mp-bulletin--mini { grid-template-columns: minmax(0, 1fr); border-radius: 24px; box-shadow: 6px 6px 0 #ffd400; }
+body.mm-main-page .mp-bulletin--mini .mp-bulletin__date { flex-direction: row; justify-content: flex-start; border-right: 0; border-bottom: 2px solid #151f6d; padding: 14px 18px; }
+.mp-bulletin--mini .mp-bulletin__date strong { font-size: 34px; }
+body.mm-main-page .mp-bulletin--mini .mp-bulletin__title { font-size: 24px; }
+body.mm-main-page .mp-bulletin--mini .mp-bulletin__body { font-size: 15px; max-height: 260px; overflow: auto; }
+
+/* ---------- Banner extras ---------- */
+body.FTQuiz2_admin .mp-bottle { position: absolute !important; z-index: 1; right: 36%; bottom: -34px; height: 180px; rotate: 12deg; animation: mpBob 5s ease-in-out infinite; pointer-events: none; }
+.mp-count { display: flex; flex-direction: column; align-items: center; min-width: 190px; padding: 14px 24px; border: 2px solid #151f6d; border-radius: 24px; background: #fff; box-shadow: 6px 6px 0 #151f6d; color: #151f6d; transform: rotate(2deg); }
+.mp-count span, .mp-count small { font-weight: 700; font-size: 13px; }
+.mp-count strong { font: 400 40px/1.1 var(--mm-type-display); }
+
+/* ---------- Toolbar ---------- */
+.mp-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-bottom: 22px; padding: 18px 22px; border: 2px dashed #5bcbf6; border-radius: 22px; background: #eaf7fd; }
+.mp-tabs { position: relative; display: flex; padding: 4px; border: 2px solid #151f6d; border-radius: 999px; background: #fff; }
+.mp-tabs[hidden] { display: none; }
+.mp-tabs button { position: relative; z-index: 1; padding: 8px 18px; border: 0; background: none; color: #151f6d; font: 400 14px var(--mm-type-display); cursor: pointer; border-radius: 999px; }
+.mp-tabs__glider { position: absolute; top: 4px; bottom: 4px; left: 0; border-radius: 999px; background: #ffd400; transition: transform .35s cubic-bezier(.34,1.4,.64,1), width .35s; }
+body.FTQuiz2_admin .mp-toolbar .mp-search { flex: 1 1 220px; width: auto; min-height: 44px; padding: 0 20px; border-radius: 999px; box-shadow: 3px 3px 0 #151f6d; }
+.mp-sort { display: flex; flex-wrap: wrap; gap: 6px 14px; flex: 1 0 100%; font-size: 14px; color: #151f6d; }
+.mp-sort a { color: #151f6d; font-weight: 700; text-decoration: none; border-bottom: 2px solid transparent; }
+.mp-sort a:hover, .mp-sort a.active { border-color: #e40046; }
+
+/* ---------- Cards ---------- */
+body.FTQuiz2_admin ul.mp-cards { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+body.FTQuiz2_admin .mp-card { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; gap: 20px; align-items: center; padding: 16px 20px 16px 16px; border: 2px solid #151f6d; border-radius: 22px; background: #fff; box-shadow: 4px 4px 0 #151f6d; color: #151f6d; animation: mpIn .45s both; transition: translate .2s, box-shadow .2s; }
+body.FTQuiz2_admin .mp-card[hidden] { display: none; }
+.mp-card:nth-child(2) { animation-delay: .07s !important; } .mp-card:nth-child(3) { animation-delay: .14s !important; } .mp-card:nth-child(n+4) { animation-delay: .2s !important; }
+.mp-card:hover { translate: -2px -2px; box-shadow: 7px 7px 0 #5bcbf6; }
+.mp-card__date { display: grid; justify-items: center; padding: 12px 4px; border: 2px solid #151f6d; border-radius: 18px; background: #fff3a6; transition: rotate .25s; }
+.mp-card.is-live .mp-card__date { background: #5bcbf6; }
+.mp-card:hover .mp-card__date { rotate: -5deg; }
+.mp-card__date strong { font: 400 32px/1 var(--mm-type-display); }
+.mp-card__date span { font-size: 12px; font-weight: 700; }
+.mp-card__copy { min-width: 0; overflow-wrap: anywhere; }
+.mp-card__head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+body.FTQuiz2_admin .mp-card h3 { margin: 0; font-size: 20px; }
+.mp-card p { margin: 6px 0; color: #454d7d; }
+.mp-card small { color: #5f6490; }
+body.FTQuiz2_admin .mp-none { margin: 16px 0 0; padding: 22px; border: 2px dashed #151f6d; border-radius: 18px; text-align: center; font-weight: 600; }
+.mp-empty-bottle { height: 130px; animation: mpBob 4s ease-in-out infinite; }
+body.FTQuiz2_admin .posts-empty-state { text-align: center; }
+
+/* ---------- Editor ---------- */
+.mp-editor { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+.mp-preview { position: sticky; top: 110px; min-width: 0; }
+.mp-counter { float: right; font-weight: 700; }
+body.FTQuiz2_admin .posts-publish-check { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; }
+.posts-publish-check input[type=checkbox] { position: absolute; opacity: 0; }
+.mp-switch { position: relative; width: 52px; height: 30px; border: 2px solid #151f6d; border-radius: 999px; background: #fff; transition: background .2s; }
+.mp-switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #151f6d; transition: translate .25s cubic-bezier(.34,1.56,.64,1); }
+.posts-publish-check input:checked ~ .mp-switch { background: #9be37c; }
+.posts-publish-check input:checked ~ .mp-switch::after { translate: 22px 0; }
+.posts-publish-check input:focus-visible ~ .mp-switch { outline: 3px solid #0b9bd3; outline-offset: 3px; }
+
+@keyframes mpSpin { to { rotate: 360deg; } }
+@keyframes mpBob { 50% { translate: 0 -10px; } }
+@keyframes mpIn { from { opacity: 0; transform: translateY(18px); } }
+
+@media (max-width: 1100px) { body.FTQuiz2_admin .mp-bottle { display: none; } }
+@media (max-width: 900px) {
+    .mp-editor { grid-template-columns: minmax(0, 1fr); }
+    .mp-preview { position: static; }
+    body.FTQuiz2_admin .mp-card { grid-template-columns: 76px minmax(0, 1fr); }
+    .mp-card .posts-action-group { grid-column: 1 / -1; flex-wrap: wrap !important; }
+}
+@media (max-width: 640px) {
+    body.mm-main-page .mp-bulletin { grid-template-columns: minmax(0, 1fr); }
+    body.mm-main-page .mp-bulletin__date { border-right: 0; border-bottom: 2px solid #151f6d; }
+    .mp-bulletin__bottle { display: none; }
+    body.mm-main-page .mp-bulletin:has(.mp-bulletin__bottle) .mp-bulletin__copy { padding-right: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .mp-bulletin__date i, .mp-bulletin__bottle, body.FTQuiz2_admin .mp-bottle, .mp-empty-bottle, body.FTQuiz2_admin .mp-card { animation: none; }
+    .mp-tabs__glider { transition: none; }
+}
+
+/* Older .posts-list-panel / .th-sort rules in FTQuiz2_Admin.css would otherwise restyle these. */
+body.mm-main-page.FTQuiz2_admin section.mp-list > div.users-panel-heading { justify-content: flex-start; margin: 0 0 22px; padding: 0; border: 0; background: none; text-align: left; }
+body.mm-main-page.FTQuiz2_admin .mp-sort a { padding: 0; background: none; font-size: 14px; letter-spacing: 0; text-transform: none; vertical-align: baseline; }
