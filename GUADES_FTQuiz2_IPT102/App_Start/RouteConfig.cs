@@ -9,6 +9,10 @@ namespace GUADES_FTQuiz2_IPT102
         {
             routes.IgnoreRoute("{resource}.axd/{*pathInfo}");
 
+            // Welcome (landing) page: public, leads into Login / Sign Up.
+            routes.MapRoute("FTQuiz2_Landing", "Welcome",
+                new { controller = "FTQuiz2_Landing", action = "Index" });
+
             // Original page names: Login.aspx, Signup.aspx, Error.aspx, logout link.
             routes.MapRoute("FTQuiz2_Login", "FTQuiz2_Login",
                 new { controller = "FTQuiz2_Login", action = "Index" });

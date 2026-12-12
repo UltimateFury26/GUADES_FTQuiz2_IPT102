@@ -66,12 +66,14 @@ Keep `Initial Catalog=MoguMogu_DB` as it is.
 2. Wait for the NuGet packages to restore (status bar at the bottom). If it does not start by itself:
    **Tools → NuGet Package Manager → Restore NuGet Packages**.
 3. Press **F5** (or the green ▶ **IIS Express** button). The site opens in your browser at
-   `https://localhost:44351/`.
+   `https://localhost:44351/`, which shows the **Welcome page**. Click **Log in** there to reach the login page.
 4. If the browser warns about the development certificate, choose **Yes / Trust** when Visual Studio asks to trust the IIS Express certificate.
 
 ---
 
 ## 5. Sign in
+
+On the Welcome page click **Log in** (or **Sign up** to create an account), then sign in with:
 
 | Role | Username | Password |
 |---|---|---|

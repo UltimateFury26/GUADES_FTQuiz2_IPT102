@@ -15,6 +15,8 @@ namespace GUADES_FTQuiz2_IPT102.Controllers
     {
         private const string HomePath = "~/";
         private const string ReturnUrlKey = "ReturnUrl";
+        private const string EntryKey = "entry";          // the Welcome page's buttons add ?entry=landing
+        private const string WelcomePath = "~/Welcome";
 
         private const string InvalidCredentialsMessage = "That username, email or password isn't right. Check them and try again.";
         private const string InactiveMessage = "This account has been deactivated. Ask the site admin to turn it back on.";
@@ -34,6 +36,14 @@ namespace GUADES_FTQuiz2_IPT102.Controllers
         [HttpGet]
         public ActionResult Index()
         {
+            // Opening the site while signed out: forms authentication sends the visitor here with ReturnUrl=/
+            // (the home page). Show the Welcome page first; its buttons come back with ?entry=landing, so this
+            // does not loop. Any other ReturnUrl (a page the visitor asked for) still goes straight to the form.
+            if (Request.QueryString[ReturnUrlKey] == "/" && string.IsNullOrEmpty(Request.QueryString[EntryKey]))
+            {
+                return Redirect(WelcomePath);
+            }
+
             // Source ShowIncomingNotice: only "signedup" and "deactivated" are shown on Login.
             // (NoticeFilter has already filled them in; "noaccess" is not a Login notice.)
             string notice = Request.QueryString[FTQuiz2_Constants.Notices.Key];
