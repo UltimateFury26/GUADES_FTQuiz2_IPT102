@@ -691,9 +691,7 @@ body.mm-main-page .mm-flavors-heading__lead {
 
 /* ---------- buy box ---------- */
 .mm-pd__info {
-    position: sticky;
     align-self: start;
-    top: calc(var(--mm-header-h, 72px) + 24px);
     padding-top: 26px;
 }
 /* ---------- gallery card design (matches the Our Story / Products pages: navy outline, hard offset shadow,
@@ -767,40 +765,15 @@ body.mm-main-page .mm-flavors-heading__lead {
 }
 .mm-pd__tile--wide img { object-position: 50% 36%; }
 
-/* Desktop: the gallery cards AND the buy box stay pinned together while the page scrolls. The gallery is sized to fit
-   the screen (so every card is visible at once) and both columns span an extra "pin" row, because a sticky box can only
-   travel inside its own grid area. Phones/tablets (<= 900px) keep the normal stacked, scrolling layout. */
+/* Desktop: a plain two-column layout. The gallery is a mosaic (big bottle card = 2 columns x 2 rows, the two square
+   pictures stacked beside it, the wide photo underneath) and the buy box sits next to it. Nothing is pinned or pulled
+   over anything else, so the whole product scrolls as one block and the bottom design simply follows it. */
 @media (min-width: 901px) {
-    .mm-pd {
-        --pd-top: calc(var(--mm-header-h, 72px) + 24px);
-        --pd-fit: max(420px, calc(100vh - var(--pd-top) - 90px));   /* room for the breadcrumb so the whole gallery is in view on arrival */
-        --pd-pin: clamp(140px, 30vh, 300px);                        /* how long the cards stay pinned after the page has started scrolling */
-        /* Gallery width = its column, but never wider than the screen height allows; its height follows from that. */
-        --pd-gw: min(calc((min(1180px, 100vw) - 2 * clamp(16px, 3vw, 32px) - clamp(28px, 5vw, 64px)) / 2), calc(var(--pd-fit) * 1.07));
-        --pd-gh: calc(var(--pd-gw) * .93 + 10px);
-    }
-    .mm-pd__layout {
-        grid-template-rows: var(--pd-gh) var(--pd-pin);
-        margin-bottom: 0;
-    }
-    .mm-pd__gallery,
-    .mm-pd__info {
-        position: sticky;
-        top: var(--pd-top);
-        align-self: start;
-        grid-row: 1 / span 2;
-    }
-    /* Mosaic that fits one screen: big bottle card (2 columns x 2 rows), the two square pictures stacked beside it,
-       wide photo underneath. */
+    .mm-pd__layout { margin-bottom: clamp(40px, 5vw, 72px); }
     .mm-pd__gallery {
-        grid-column: 1;
-        width: min(100%, calc(var(--pd-fit) * 1.07));
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 14px;
     }
-    /* The bottom design slides up over the pinned area, so no empty gap is left under the product. */
-    .mm-pd .mm-pd-band { margin-top: calc(-1 * var(--pd-pin) + 24px); }
-    .mm-pd__info { grid-column: 2; }
     .mm-pd__gallery .mm-pd__tile--main { grid-column: 1 / 3; grid-row: 1 / 3; aspect-ratio: auto; min-height: 0; }
     .mm-pd__gallery .mm-pd__tile--flavor { grid-column: 3; grid-row: 1; aspect-ratio: 1 / 1; }
     .mm-pd__gallery .mm-pd__tile--cold { grid-column: 3; grid-row: 2; aspect-ratio: 1 / 1; }
@@ -809,17 +782,18 @@ body.mm-main-page .mm-flavors-heading__lead {
     .mm-pd__tile--cold:not(.mm-pd__tile--photo) .mm-pd__cold { font-size: clamp(1.1rem, 1.8vw, 1.5rem); margin-bottom: 22px; }
 }
 
-/* ---------- bottom design: purple shapes + marshmallow + red ticker (as at the foot of mogumogu.com/products/details) ---------- */
+/* ---------- bottom design: shapes + marshmallow + red ticker (as at the foot of mogumogu.com/products/details) ----------
+   Normal flow, full width, directly under the product. The artwork is drawn entirely inside its viewBox and scaled
+   with "meet", so no shape is ever cropped, whatever the screen width. */
 .mm-pd-band {
     --pd-band: color-mix(in srgb, var(--pd-main, #b36fbb) 86%, #7b3f98);
     position: relative;
     width: 100vw;
-    z-index: 3;
     background: var(--mg-cream, #fef9f3);
-    margin: clamp(8px, 2vw, 28px) 0 calc(-1 * clamp(40px, 6vw, 80px)) calc(50% - 50vw);
+    margin: 0 0 calc(-1 * clamp(40px, 6vw, 80px)) calc(50% - 50vw);
     overflow: hidden;
 }
-.mm-pd-band__art { display: block; width: 100%; height: auto; aspect-ratio: 1440 / 300; min-height: 150px; }
+.mm-pd-band__art { display: block; width: 100%; height: auto; }
 .mm-pd-band__fill { fill: var(--pd-band); }
 /* The site-wide icon rule paints every plain <svg> as a navy outline; this artwork is flat colour, so switch that off. */
 body.mm-site svg.mm-pd-band__art:not([data-mg-icon]):not(.mm-logo-img) { stroke: none; }
@@ -842,10 +816,26 @@ body.mm-site svg.mm-pd-band__art:not([data-mg-icon]):not(.mm-logo-img) { stroke:
 }
 .mm-pd-band__track span::after { content: "\2022"; margin: 0 22px; opacity: .9; }
 @keyframes mm-pd-tick { to { transform: translateX(-50%); } }
+
+/* Motion (Motion Library patterns: scroll-triggered reveal + gentle looping float). The band fades up when it scrolls
+   into view (data-mg-reveal, handled by FTQuiz2_Motion.js); once it is in, the marshmallow bobs and the loose dots drift. */
+.mm-pd-band__bob,
+.mm-pd-band__drift { transform-box: fill-box; transform-origin: 50% 100%; }
+.mm-pd-band.is-in .mm-pd-band__bob { animation: mm-pd-bob 3.2s ease-in-out infinite; }
+.mm-pd-band.is-in .mm-pd-band__drift { animation: mm-pd-drift 4.6s ease-in-out infinite; }
+.mm-pd-band.is-in .mm-pd-band__drift:nth-of-type(2n) { animation-duration: 5.4s; animation-delay: -1.3s; }
+.mm-pd-band.is-in .mm-pd-band__drift:nth-of-type(3n) { animation-duration: 6.2s; animation-delay: -2.6s; }
+@keyframes mm-pd-bob { 0%, 100% { transform: translateY(0) rotate(-1.2deg); } 50% { transform: translateY(-7px) rotate(1.2deg); } }
+@keyframes mm-pd-drift { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
 /* The band is wider than the page column, so clip it at the page edge (no sideways scrollbar), and let it meet the footer. */
 .page-inner:has(.mm-pd-band) { overflow-x: clip; }
 body.mm-site:has(.mm-pd-band) .mm-footer { margin-top: 0; }
-@media (prefers-reduced-motion: reduce) { .mm-pd-band__track { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+    .mm-pd-band__track,
+    .mm-pd-band.is-in .mm-pd-band__bob,
+    .mm-pd-band.is-in .mm-pd-band__drift { animation: none; }
+}
 .mm-pd__eyebrow {
     margin: 0 0 10px;
     color: var(--pd-red);

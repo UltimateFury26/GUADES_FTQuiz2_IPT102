@@ -22,6 +22,8 @@
     // header, ticker and type (FTQuiz2_Header.css / FTQuiz2_Typography.css). Login / Sign Up use the Auth layout.
     string bodyClass = ViewBag.FTQuiz2_BodyClass as string;
     bool isMainPage = true;
+    // A page can switch the top ticker off (the product details page has its own ticker at the bottom).
+    bool showTicker = !(ViewBag.FTQuiz2_HideTicker is bool && (bool)ViewBag.FTQuiz2_HideTicker);
 }
 <!DOCTYPE html>
 
@@ -60,9 +62,9 @@
     @Html.Partial("_FTQuiz2_Chrome", chrome)
 
     @* Marquee ticker: the moving brand strip borrowed from the Mogu Mogu look. Shown on every page of this layout.
-       This is the ONLY band on the site. FTQuiz2_Motion.js sets a negative animation-delay from the wall clock,
+       Pages can opt out with ViewBag.FTQuiz2_HideTicker. FTQuiz2_Motion.js sets a negative animation-delay from the wall clock,
        so the strip keeps its position across page loads instead of restarting from the left edge. *@
-    @if (isMainPage)
+    @if (isMainPage && showTicker)
     {
         <div class="mg-ticker" data-mg-marquee data-mg-duration="34000" aria-hidden="true">
             <div class="mg-ticker__track">
